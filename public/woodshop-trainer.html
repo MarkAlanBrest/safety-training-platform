@@ -81,7 +81,7 @@
         <div class="flex items-center gap-2 bg-walnut-800 border border-walnut-600 px-3 py-1.5 rounded-xl">
           <span class="text-emerald-400 text-sm">✔</span>
           <span class="text-xs text-oak-200 font-medium hidden sm:inline">Total Mastered:</span>
-          <span id="global-mastery-text" class="font-mono font-bold text-sm text-emerald-300">0 / 36</span>
+          <span id="global-mastery-text" class="font-mono font-bold text-sm text-emerald-300">0 / 60</span>
         </div>
 
         <!-- Cheat Sheet Button -->
@@ -115,10 +115,10 @@
       <button type="button" data-section="1" class="section-tab text-left bg-white rounded-2xl p-4 border-2 border-stone-200 hover:border-amber-500 shadow-sm transition-all flex flex-col justify-between gap-3 cursor-pointer">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">Part 1 · 12 Concepts</span>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">Part 1 · 20 Concepts</span>
             <h2 class="font-bold text-stone-900 text-base mt-1.5 leading-snug">Woodshop Safety &amp; Machine Guides</h2>
           </div>
-          <span id="sec1-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 shrink-0">0/12</span>
+          <span id="sec1-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 shrink-0">0/20</span>
         </div>
         <div class="w-full">
           <div class="w-full bg-stone-200 rounded-full h-2 overflow-hidden">
@@ -132,10 +132,10 @@
       <button type="button" data-section="2" class="section-tab text-left bg-white rounded-2xl p-4 border-2 border-stone-200 hover:border-amber-500 shadow-sm transition-all flex flex-col justify-between gap-3 cursor-pointer">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">Part 2 · 12 Concepts</span>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">Part 2 · 20 Concepts</span>
             <h2 class="font-bold text-stone-900 text-base mt-1.5 leading-snug">Pre-Assessment &amp; Milling Sequence</h2>
           </div>
-          <span id="sec2-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 shrink-0">0/12</span>
+          <span id="sec2-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 shrink-0">0/20</span>
         </div>
         <div class="w-full">
           <div class="w-full bg-stone-200 rounded-full h-2 overflow-hidden">
@@ -149,10 +149,10 @@
       <button type="button" data-section="3" class="section-tab text-left bg-white rounded-2xl p-4 border-2 border-stone-200 hover:border-amber-500 shadow-sm transition-all flex flex-col justify-between gap-3 cursor-pointer">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">Part 3 · 12 Concepts</span>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">Part 3 · 20 Concepts</span>
             <h2 class="font-bold text-stone-900 text-base mt-1.5 leading-snug">Career Connections Chapters 1–4</h2>
           </div>
-          <span id="sec3-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 shrink-0">0/12</span>
+          <span id="sec3-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 shrink-0">0/20</span>
         </div>
         <div class="w-full">
           <div class="w-full bg-stone-200 rounded-full h-2 overflow-hidden">
@@ -217,11 +217,11 @@
         <!-- Section Concept Mastery Tracker -->
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
           <div class="flex items-center justify-between mb-2.5">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Section Concept Grid</h4>
-            <span id="queue-remaining-pill" class="text-xs font-mono font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">12 left in queue</span>
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Section Concept Grid (20)</h4>
+            <span id="queue-remaining-pill" class="text-xs font-mono font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">20 left in queue</span>
           </div>
-          <div id="concept-dots-grid" class="grid grid-cols-6 gap-2">
-            <!-- Populated dynamically with 12 concept status pills -->
+          <div id="concept-dots-grid" class="grid grid-cols-5 gap-1.5">
+            <!-- Populated dynamically with 20 concept status pills -->
           </div>
           <div class="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
             <div class="flex items-center gap-3">
@@ -324,7 +324,7 @@
 
           <div class="grid grid-cols-3 gap-3 max-w-md mx-auto my-6">
             <div class="bg-oak-50 border border-oak-200 rounded-xl p-3">
-              <div id="stat-mastered" class="font-mono font-extrabold text-xl text-emerald-700">12/12</div>
+              <div id="stat-mastered" class="font-mono font-extrabold text-xl text-emerald-700">20/20</div>
               <div class="text-[11px] font-semibold text-stone-500 uppercase">Mastered</div>
             </div>
             <div class="bg-oak-50 border border-oak-200 rounded-xl p-3">
@@ -405,7 +405,7 @@
           <div class="mt-5 pt-4 border-t border-oak-200 flex items-center justify-between text-xs text-stone-600 px-2">
             <div class="text-left">
               <div class="font-bold text-walnut-900">Coach Brest (Shop Instructor)</div>
-              <div>Verified Mastery Status: <span id="cert-mastery-stat" class="font-mono font-bold text-emerald-700">0/36 Concepts</span></div>
+              <div>Verified Mastery Status: <span id="cert-mastery-stat" class="font-mono font-bold text-emerald-700">0/60 Concepts</span></div>
             </div>
             <div class="text-right">
               <div id="cert-date" class="font-mono font-bold text-stone-800"></div>
@@ -432,103 +432,96 @@
   <script>
     /**
      * ============================================================================
-     * CURRICULUM & ADAPTIVE QUESTION BANK (36 CONCEPTS x MULTIPLE REWORDED VARIANTS)
+     * CURRICULUM & ADAPTIVE QUESTION BANK (60 CONCEPTS x MULTIPLE REWORDED VARIANTS)
+     * 1-to-1 Aligned with the 60-Question Level 1 & 2 Career Connections Midterm Exam
      * ============================================================================
-     * Each concept has:
-     *  - id: unique identifier (e.g., 's1_c1')
-     *  - section: 1, 2, or 3
-     *  - topic: short title for the concept tracker
-     *  - dok: 1, 2, or 3
-     *  - hint: helpful Coach Brest shop hint
-     *  - explanation: detailed Coach's Workbench Review explaining why the rule matters
-     *  - variants: array of 2+ distinct reworded phrasings so missed questions never repeat verbatim!
      */
     const CURRICULUM_CONCEPTS = [
       // ========================================================================
-      // PART 1: WOODSHOP SAFETY & MACHINE GUIDES (12 CONCEPTS)
+      // PART 1: WOODSHOP SAFETY & MACHINE GUIDES (20 CONCEPTS: EXAM Q1–Q20)
       // ========================================================================
       {
-        id: 's1_c1',
+        id: 's1_q1',
         section: 1,
-        topic: 'Compressed Air Rule',
+        topic: 'Q1 · Compressed Air Safety',
         dok: 1,
-        hint: 'Think about what high-pressure air can do to wood dust resting on your shirt or skin.',
-        explanation: 'Never use compressed air to clean sawdust off clothing, hair, or skin. High-pressure air can drive splinters or dust into your eyes or force air bubbles through the skin. Always use a bench brush or shop vacuum.',
+        hint: 'High-pressure air can force wood dust into eyes or through skin—use a brush or vacuum instead.',
+        explanation: 'Never use compressed air to clean sawdust off clothing, hair, or skin. High-pressure air can blow splinters into eyes or force air bubbles into the bloodstream. Always use a bench brush or shop vacuum.',
         variants: [
           {
             question: 'When is it permissible to use compressed air to clean sawdust off your clothing or skin?',
             options: [
               'Never—compressed air must never be used to clean clothing or skin',
-              'Only at the end of the class period during cleanup',
-              'Whenever you are wearing ANSI safety glasses',
-              'Only if the air regulator is set below 50 PSI'
+              'Only at the end of the class period during final cleanup',
+              'Whenever you are wearing ANSI-approved safety glasses',
+              'Only if the air pressure regulator is set below 50 PSI'
             ],
             correctIndex: 0
           },
           {
-            question: 'A classmate finishes sanding and reaches for the compressed air nozzle to blow wood dust off their hoodie and arms. What is the strict shop rule?',
+            question: 'A student finishes sanding a tabletop and grabs the air hose to blow sawdust off their shirt and arms. What is the strict shop rule?',
             options: [
-              'Stop them—compressed air must never be aimed at clothing or skin; use a brush or vacuum instead',
-              'It is safe as long as they close their eyes and turn their head away',
-              'It is allowed only in the finishing room away from open flames',
-              'It is safe if they hold the nozzle at least 6 inches away from their shirt'
+              'Stop them—compressed air must never be aimed at clothing or skin; use a brush or shop vacuum instead',
+              'It is allowed if they close their eyes and turn away from the nozzle',
+              'It is safe as long as they stand inside the finishing room',
+              'It is fine if they hold the air nozzle at least 6 inches away from their clothes'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's1_c2',
+        id: 's1_q2',
         section: 1,
-        topic: 'Disconnect Power First',
+        topic: 'Q2 · Disconnect Power First',
         dok: 1,
-        hint: 'Before your fingers touch a blade, bit, or sanding pad, what must happen to the power source?',
+        hint: 'Before touching any blade, bit, or sanding pad, completely remove the power source.',
         explanation: 'Always unplug the power cord or remove the battery pack before installing or changing blades, bits, or sandpaper. Relying only on the trigger switch leaves you vulnerable to accidental startup.',
         variants: [
           {
             question: 'What is required before installing or changing a blade, bit, or abrasive pad on a portable power tool?',
             options: [
               'Disconnecting the power cord or removing the battery pack',
-              'Engaging the trigger lock button',
-              'Resting the tool blade-down on the workbench',
-              'Having a lab partner hold the cord steady'
+              'Engaging the trigger lock button on the handle',
+              'Resting the tool blade-down flat on the workbench',
+              'Having a partner hold the power cord steady'
             ],
             correctIndex: 0
           },
           {
-            question: 'You need to swap a dull blade on a portable jigsaw. What must you do BEFORE loosening the blade clamp?',
+            question: 'You need to swap a worn sanding disc on a random-orbit sander. What must you do BEFORE peeling off the pad or touching the disc?',
             options: [
-              'Unplug the jigsaw from the outlet (or remove its battery) so it cannot accidentally start',
-              'Hold the jigsaw upside down between your knees',
-              'Test the trigger once while holding the blade guard',
-              'Set the orbital action lever to zero while plugged in'
+              'Unplug the sander from the outlet (or remove its battery pack) so it cannot accidentally start',
+              'Turn the speed dial down to setting 1 while plugged in',
+              'Hold the sander upside down between your knees',
+              'Tap the trigger once to make sure the brake works'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's1_c3',
+        id: 's1_q3',
         section: 1,
-        topic: 'Dull Cutting Tools Hazard',
+        topic: 'Q3 · Dull Cutting Tools Hazard',
         dok: 2,
-        hint: 'When a chisel is dull, how much force do you have to push with compared to a sharp chisel?',
-        explanation: 'A dull chisel or blade requires excessive pushing force to cut wood fibers, making it far more likely to slip suddenly into your hand or body. Keep tools sharp, clamp your work, and keep both hands behind the cutting edge.',
+        hint: 'Dull edges force you to push harder, making the tool much more likely to slip suddenly.',
+        explanation: 'A dull chisel or blade requires excessive pushing force to sever wood fibers, making it far more likely to slip suddenly into your hand or body. Keep tools sharp, clamp your work, and keep both hands behind the cutting edge.',
         variants: [
           {
             question: 'Why is using a dull chisel or hand cutting tool more dangerous than using a properly sharpened one?',
             options: [
               'A dull cutting edge requires extra force and is much more likely to slip suddenly into your hand or body',
               'Dull blades generate toxic fumes when rubbing against hardwood',
-              'Dull hand tools cause static electricity near sawdust',
+              'Dull hand tools create static sparks near fine sawdust',
               'Sharpened tools do not require clamping the workpiece'
             ],
             correctIndex: 0
           },
           {
-            question: 'Coach Brest inspects your wood chisel and tells you to hone it before paring a hinge mortise. Why does a dull chisel increase injury risk?',
+            question: 'Coach Brest checks your wood chisel and tells you to sharpen it before paring a mortise. Why does a dull chisel increase injury risk?',
             options: [
-              'You have to force it harder through the grain, which greatly increases the chance of a sudden, uncontrolled slip',
+              'You have to force it harder through the wood grain, which greatly increases the chance of an uncontrolled slip',
               'A dull chisel can shatter into metal fragments on soft pine',
               'Dull bevels pull your fingers forward under the handle',
               'A dull blade cannot be held with both hands behind the edge'
@@ -538,12 +531,12 @@
         ]
       },
       {
-        id: 's1_c4',
+        id: 's1_q4',
         section: 1,
-        topic: 'Startup & Coast-Down',
+        topic: 'Q4 · Startup & Coast-Down',
         dok: 2,
-        hint: 'Never start a saw with the teeth touching wood, and never set it down while the blade is still spinning.',
-        explanation: 'Start portable power tools with the blade or bit clear of the workpiece so the motor reaches full speed cleanly, and keep both hands on the tool until all moving parts stop completely before setting it down.',
+        hint: 'Start with the blade clear of the wood; wait for all moving parts to stop completely before setting down.',
+        explanation: 'Start portable power tools with the blade or bit clear of the workpiece so the motor reaches full RPM cleanly, and keep both hands on the tool until all moving parts stop completely before setting it down.',
         variants: [
           {
             question: 'When operating a portable power tool, when should you start the motor and when should you set the tool down?',
@@ -556,7 +549,7 @@
             correctIndex: 0
           },
           {
-            question: 'A student finishes a circular saw cut, releases the trigger, and immediately sets the saw down on the workbench while the blade is still spinning. Why is this hazardous?',
+            question: 'A student finishes a circular saw cut, releases the trigger, and sets the saw on the bench while the blade is still spinning. Why is this hazardous?',
             options: [
               'The coasting blade can grab the bench surface and lurch forward unpredictably, cutting cords or hands',
               'Setting it down early drains the motor brushes',
@@ -568,11 +561,41 @@
         ]
       },
       {
-        id: 's1_c5',
+        id: 's1_q5',
         section: 1,
-        topic: 'Table Saw Riving Knife',
+        topic: 'Q5 · Hidden Chisel & Cord Carry',
+        dok: 3,
+        hint: 'Never leave sharp edges hidden under shavings, and never carry a power tool by its cord!',
+        explanation: 'Sharp tools hidden under shavings can severely cut anyone sweeping the bench, and carrying a portable saw by its cord strains electrical connections and risks dropping a heavy blade onto your foot.',
+        variants: [
+          {
+            question: 'At cleanup time, a student leaves an unsheathed chisel buried under wood shavings and carries a circular saw back to the cabinet by its power cord. Which two safety violations occurred?',
+            options: [
+              'Leaving a sharp edge hidden under debris on the bench and carrying a portable power tool by its power cord',
+              'Failing to use compressed air on the bench and leaving the battery installed',
+              'Not wearing leather gloves while sweeping and wrapping the cord too loosely',
+              'Using a crosscut blade for ripping and setting the saw upright'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Why must sharp chisels never be left buried under sawdust/shavings and why must power tools never be carried by their cords?',
+            options: [
+              'Hidden sharp edges cut hands during cleanup, and carrying by the cord damages wiring or drops the tool',
+              'Wood shavings dull steel instantly, and cords stretch longer than 50 feet',
+              'Chisels rust under pine shavings, and carrying by the cord reverses motor polarity',
+              'Both habits violate dust collector static grounding rules'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_q6',
+        section: 1,
+        topic: 'Q6 · Table Saw Riving Knife',
         dok: 1,
-        hint: 'What keeps the saw kerf from pinching the back of the spinning table saw blade?',
+        hint: 'It sits directly behind the blade to keep the cut slot (kerf) from pinching shut.',
         explanation: 'The riving knife (or splitter) sits directly behind the table saw blade to keep the saw kerf open, preventing the wood from pinching the rising rear teeth and causing violent kickback.',
         variants: [
           {
@@ -586,7 +609,7 @@
             correctIndex: 0
           },
           {
-            question: 'When ripping a board with internal tension on a table saw, the cut slot (kerf) begins to pinch shut behind the blade. Which safety part prevents the wood from catching the back teeth and kicking back?',
+            question: 'When ripping a board with internal stress on a table saw, the kerf starts pinching shut behind the blade. Which safety part keeps the wood from catching the rear teeth?',
             options: [
               'The riving knife / splitter mounted behind the blade',
               'The bevel handwheel lock',
@@ -598,42 +621,12 @@
         ]
       },
       {
-        id: 's1_c6',
+        id: 's1_q7',
         section: 1,
-        topic: 'No Trapped Cutoffs',
-        dok: 2,
-        hint: 'If you use the rip fence as a length stop while crosscutting with the miter gauge, that offcut gets wedged.',
-        explanation: 'Never trap a cutoff piece between the spinning blade and the rip fence during a crosscut. With nowhere to go, the pinched cutoff will catch the rising back teeth and launch back at high speed.',
-        variants: [
-          {
-            question: 'Why must you never trap a cutoff piece between the saw blade and the rip fence when crosscutting on a table saw?',
-            options: [
-              'The trapped cutoff can bind against the spinning blade and be violently thrown back toward the operator',
-              'It dulls the anodized coating on the rip fence',
-              'It prevents the throat plate from sitting flush with the table',
-              'It causes the SawStop brake to fire on dry wood'
-            ],
-            correctIndex: 0
-          },
-          {
-            question: 'A student wants to crosscut ten 8-inch pieces on the table saw using the miter gauge and sets the rip fence 8 inches from the blade as a stop. Why does Coach Brest stop them immediately?',
-            options: [
-              'Each cutoff piece becomes trapped between the fence and spinning blade, creating an extreme kickback projectile hazard',
-              'Miter gauges cannot be used on the left side of the blade',
-              'Crosscutting requires raising the blade 2 inches above the board',
-              'The rip fence must always be removed when cutting boards under 12 inches'
-            ],
-            correctIndex: 0
-          }
-        ]
-      },
-      {
-        id: 's1_c7',
-        section: 1,
-        topic: 'Compound Miter Saw Protocol',
-        dok: 2,
-        hint: 'Never cross your arms over the blade line, and keep the head down until the blade stops!',
-        explanation: 'On a compound miter saw, never cross your arms over the blade path, keep hands outside the danger zone, and keep the saw head down after releasing the trigger until the blade comes to a complete stop.',
+        topic: 'Q7 · Compound Miter Saw Stop',
+        dok: 1,
+        hint: 'Keep the saw head down until the spinning blade stops completely before raising it.',
+        explanation: 'On a compound miter saw, after releasing the trigger, keep the saw head down in the kerf until the blade comes to a complete stop before raising it so spinning teeth are never lifted past your hands or offcuts.',
         variants: [
           {
             question: 'On a compound miter saw, what must you do immediately after completing a cut and releasing the trigger?',
@@ -646,24 +639,54 @@
             correctIndex: 0
           },
           {
-            question: 'Which combination of habits keeps your hands safest when operating a compound miter saw?',
+            question: 'Why must you hold the compound miter saw head down after releasing the trigger until rotation stops completely?',
             options: [
-              'Keep hands outside the danger zone without crossing arms over the blade line, and wait for the blade to stop before raising the head',
-              'Cross your left arm over to hold the right side of the board and lift the blade immediately after cutting',
-              'Clamp a solid stop-block tightly against the blade so cutoffs wedge securely',
-              'Hold short 3-inch scraps with your fingertips right next to the kerf'
+              'Raising a coasting blade exposes spinning teeth and can catch small offcuts, throwing them across the shop',
+              'The electric blade brake only engages when the arm is locked down',
+              'Lifting early drains oil from the bevel gear housing',
+              'The lower guard stays pinned open until the motor stops'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's1_c8',
+        id: 's1_q8',
         section: 1,
-        topic: 'Radial Arm Saw Feed Hazard',
+        topic: 'Q8 · Table Saw Trapped Cutoff',
         dok: 2,
-        hint: 'Because the blade rotates downward at the front, feeding the wrong way makes the teeth climb onto the wood.',
-        explanation: 'On a radial arm saw, using an incorrect feed direction causes the rotating blade to climb onto the workpiece and self-feed rapidly toward the operator. Always use the approved feed direction and keep hands at least 6" clear.',
+        hint: 'Using the rip fence as a stop while crosscutting wedges the cutoff between the fence and spinning teeth.',
+        explanation: 'Never trap a cutoff piece between the spinning blade and the rip fence during a crosscut. With nowhere to go, the pinched cutoff catches the rising rear teeth and launches back at high speed.',
+        variants: [
+          {
+            question: 'Why must you never trap a cutoff piece between the saw blade and the rip fence when crosscutting on a table saw?',
+            options: [
+              'The trapped cutoff can bind against the spinning blade and be violently thrown back toward the operator',
+              'It dulls the anodized coating on the rip fence',
+              'It prevents the throat plate from sitting flush with the table',
+              'It causes the SawStop brake to fire on dry wood'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A student wants to crosscut ten 8-inch pieces on the table saw using the miter gauge and sets the rip fence 8 inches from the blade as a stop. Why does Coach Brest stop them?',
+            options: [
+              'Each cutoff becomes trapped between the fence and spinning blade, creating a severe kickback projectile hazard',
+              'Miter gauges cannot be used on the left side of the blade',
+              'Crosscutting requires raising the blade 2 inches above the board',
+              'The rip fence must always be removed when cutting boards under 12 inches'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_q9',
+        section: 1,
+        topic: 'Q9 · Radial Arm Saw Feed Hazard',
+        dok: 2,
+        hint: 'Because teeth rotate downward at the front, feeding the wrong direction lets the blade climb onto the wood.',
+        explanation: 'On a radial arm saw, using an incorrect feed direction causes the rotating blade to climb onto the workpiece and self-feed rapidly toward the operator. Always use the approved feed direction and keep hands clear.',
         variants: [
           {
             question: 'What is the major hazard of using an incorrect feed direction on a radial arm saw?',
@@ -676,9 +699,9 @@
             correctIndex: 0
           },
           {
-            question: 'Why must you control the carriage feed carefully and follow the approved feed direction on a radial arm saw?',
+            question: 'Why must you control the carriage feed firmly and follow the approved feed direction on a radial arm saw?',
             options: [
-              'The blade rotation tends to pull itself forward into the wood and lunge toward the operator if fed improperly',
+              'Blade rotation tends to pull itself forward into the wood and lunge toward the operator if fed improperly',
               'Radial arm saws have no on/off switch on the handle',
               'Feeding properly keeps the wood from touching the fence',
               'It prevents the table insert from falling out'
@@ -688,42 +711,72 @@
         ]
       },
       {
-        id: 's1_c9',
+        id: 's1_q10',
         section: 1,
-        topic: 'Band Saw Guide & Relief Cuts',
-        dok: 2,
-        hint: 'Keep the upper guide close to the wood, and make relief cuts before turning tight curves.',
-        explanation: 'Set the band saw upper blade guide/guard close to the workpiece (1/8"–1/4" above) to minimize exposed blade, and make straight relief cuts before sawing tight curves so waste falls away without twisting the blade.',
+        topic: 'Q10 · Miter Saw Arms & Stop-Block',
+        dok: 3,
+        hint: 'Never cross your arms over the blade line, and never clamp a stop-block where a cutoff can wedge.',
+        explanation: 'Crossing your arms over the blade path puts your forearm directly in line with the cut, and clamping a solid stop-block right beside the blade traps the cutoff so it can wedge and shatter.',
         variants: [
           {
-            question: 'How high should the upper blade guide/guard be set on a band saw, and why make relief cuts on tight curves?',
+            question: 'A student reaches across the blade path with their left hand to hold the right side of a board on the compound miter saw and clamps a stop-block tightly right next to the blade. What two hazards did they create?',
             options: [
-              'Set the guide close to the workpiece to minimize exposed blade, and make relief cuts so waste falls away without twisting the blade',
-              'Raise the guide all the way to the top for visibility, and twist the board hard through tight corners',
-              'Set the guide 4 inches above the wood, and back out of curves while the blade runs at full speed',
-              'Touch the guide directly to the wood surface, and cut round dowels freehand'
+              'Crossing arms over the blade path and trapping a cutoff piece against a stop-block where it can wedge/launch',
+              'Using a rip blade for crosscutting and standing too far to the left',
+              'Failing to wear hearing protection and cutting wet lumber',
+              'Tilting the bevel too slowly and leaving the laser sight off'
             ],
             correctIndex: 0
           },
           {
-            question: 'You are cutting a sharp curved scroll pattern on the band saw and notice the narrow blade starting to bind and twist in the kerf. What preparatory step prevents this?',
+            question: 'Which two habits must be avoided when setting up and holding stock on a compound miter saw?',
             options: [
-              'Making straight relief cuts from the outer edge up to the layout line before cutting the curve',
-              'Raising the upper guide assembly 6 inches higher above the table',
-              'Reversing the board backward out of the kerf while the motor is running',
-              'Pushing harder from the side of the blade'
+              'Never cross your arms over the blade line, and never clamp a stop-block where a cutoff can wedge against the blade',
+              'Never rest the board flat on the table, and never hold it against the fence',
+              'Never wait for the blade to stop before raising it, and never unplug before blade changes',
+              'Never use a pencil mark, and never support long boards'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's1_c10',
+        id: 's1_q11',
         section: 1,
-        topic: 'Jointer vs. Thickness Planer',
+        topic: 'Q11 · Band Saw Upper Guide Height',
+        dok: 1,
+        hint: 'Keep the upper guide/guard close to the top of the wood (~1/8" to 1/4") to minimize exposed blade.',
+        explanation: 'Adjust the band saw upper blade guide/guard close to the top surface of the workpiece (roughly 1/8" to 1/4" clearance) so as little blade as possible is exposed while supporting the blade against deflection.',
+        variants: [
+          {
+            question: 'How should the upper blade guide/guard assembly be adjusted before starting a cut on the band saw?',
+            options: [
+              'Lowered close to the top surface of the workpiece (about 1/8" to 1/4" above) to minimize exposed blade',
+              'Raised all the way to the top of the post for maximum visibility',
+              'Pressed firmly against the wood so it acts as a hold-down clamp',
+              'Set at least 4 inches above the board so sawdust clears easily'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Before sawing a 3/4-inch thick pine board on the band saw, you check the upper blade guide. Where should it be positioned?',
+            options: [
+              'Roughly 1/8" to 1/4" above the top face of the 3/4-inch board',
+              '3 inches above the top face of the board',
+              'Touching the cast-iron table surface',
+              'Removed completely for straight cuts'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_q12',
+        section: 1,
+        topic: 'Q12 · Jointer vs. Thickness Planer',
         dok: 2,
-        hint: 'Jointer flattens & squares first; Planer makes the opposite face parallel at uniform thickness second.',
-        explanation: 'A jointer flattens one face and squares one edge (using push blocks and transferring pressure to the outfeed table). A thickness planer then makes the opposite face parallel at an exact uniform thickness.',
+        hint: 'Jointer flattens a face & squares an edge; Planer makes the opposite face parallel at uniform thickness.',
+        explanation: 'A jointer flattens one face and squares one edge (reference surfaces). A thickness planer then makes the opposite face parallel to the jointed reference face at a consistent, exact thickness.',
         variants: [
           {
             question: 'What is the primary difference in purpose between a jointer and a thickness planer?',
@@ -736,72 +789,252 @@
             correctIndex: 0
           },
           {
-            question: 'A student takes a severely cupped, rough-sawn board and feeds it straight into the thickness planer hoping to flatten the cup. Why won’t this work properly?',
+            question: 'Why must you use a jointer BEFORE a thickness planer when milling rough lumber?',
             options: [
-              'The planer’s feed rollers press the cup flat temporarily and plane both faces parallel while still warped—you must flatten one face on the jointer first',
-              'Thickness planers only cut softwoods like pine and cedar',
-              'The planer cutterhead spins backward on cupped lumber',
-              'You must rip the board into 1-inch strips before using a jointer'
+              'The jointer creates one flat reference face and square edge, allowing the planer to make the opposite face parallel and uniform in thickness',
+              'The thickness planer only cuts edges while the jointer only cuts faces',
+              'Planers cannot run unless a jointer is turned on nearby',
+              'The jointer removes nails and staples before planing'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's1_c11',
+        id: 's1_q13',
         section: 1,
-        topic: 'Drill Press Chuck Key & Gloves',
-        dok: 1,
-        hint: 'Never wear gloves near rotating spindles, and never leave the chuck key in the chuck!',
-        explanation: 'Never wear gloves at a drill press (they can catch and pull your hand into the spinning bit), always remove the chuck key immediately after tightening, and clamp small workpieces in a vise.',
+        topic: 'Q13 · Band Saw Relief Cuts',
+        dok: 2,
+        hint: 'Straight cuts from the outer edge up to the curve line let scrap pieces fall away so the blade never twists.',
+        explanation: 'Before sawing tight curves on a band saw, make straight relief cuts from the outside edge of the waste stock up to your layout line so waste falls away without twisting or binding the narrow blade.',
         variants: [
           {
-            question: 'Which two critical safety rules apply whenever operating a drill press?',
+            question: 'Why should you make relief cuts before sawing tight curves on a band saw?',
             options: [
-              'Never wear gloves around the rotating spindle, and always remove the chuck key immediately after tightening the bit',
-              'Wear leather gloves to hold small blocks by hand, and leave the chuck key in the chuck for quick changes',
-              'Stop the coasting chuck with your palm, and drill without clamping small pieces',
-              'Set the drill press to its highest RPM for large 2-inch spade bits'
+              'So waste pieces fall away as you turn, preventing you from twisting or binding the narrow blade',
+              'To heat up the blade steel before cutting curves',
+              'So you can back the board out of the kerf while the motor is running',
+              'To eliminate the need to adjust the upper blade guide'
             ],
             correctIndex: 0
           },
           {
-            question: 'Why does Coach Brest require you to remove the chuck key immediately and clamp small wood blocks in a vise on the drill press?',
+            question: 'You are cutting a sharp curved scroll pattern on the band saw and notice the narrow blade starting to bind and twist in the kerf. What preparatory step prevents this?',
             options: [
-              'A left-in chuck key becomes a flying projectile at startup, and an unrestrained small block can spin violently if the bit catches',
-              'The chuck key blocks the depth-stop gauge from moving',
-              'Clamping prevents the motor from overheating during shallow holes',
-              'Vises are only needed when wearing cloth work gloves'
+              'Making straight relief cuts from the outer edge up to the layout line before cutting the curve',
+              'Raising the upper guide assembly 6 inches higher above the table',
+              'Reversing the board backward out of the kerf while the motor runs',
+              'Pushing harder from the side of the blade'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's1_c12',
+        id: 's1_q14',
         section: 1,
-        topic: 'Disc Sander & Router Table Feed',
+        topic: 'Q14 · Jointer Hand & Pressure Safety',
+        dok: 2,
+        hint: 'Use push blocks/pads, never pass hands directly over the cutterhead, and shift downward pressure to the outfeed table.',
+        explanation: 'When face-jointing on a jointer, always use push blocks or push pads, never pass your hands directly over the open cutterhead, and transfer downward pressure onto the outfeed table as the board advances.',
+        variants: [
+          {
+            question: 'Which safe hand-feeding technique is required when surfacing a board face on a jointer?',
+            options: [
+              'Use push blocks/pads, keep hands from passing directly over the cutterhead, and transfer downward pressure onto the outfeed table',
+              'Press down directly over the spinning cutterhead with bare palms for maximum flatness',
+              'Pull the board from behind the outfeed table while wearing thick leather gloves',
+              'Feed the board backward from the outfeed table toward the infeed table'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'As the front half of a board passes over the jointer cutterhead onto the outfeed table, where should you shift your downward hand pressure (using push blocks)?',
+            options: [
+              'Onto the outfeed table while keeping hands clear of the open cutterhead zone',
+              'Directly on top of the spinning knives',
+              'Onto the back edge of the infeed table only',
+              'Against the side of the guard spring'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_q15',
+        section: 1,
+        topic: 'Q15 · Thickness Planer Warped Board',
         dok: 3,
-        hint: 'Sand on the downward side of the disc; feed against bit rotation on the router table (no climb cutting!).',
-        explanation: 'On a stationary disc sander, always sand on the downward-moving side so the wheel presses wood onto the table. On a router table, feed against bit rotation (right-to-left) so the cutter does not grab and yank the stock ("climb cutting").',
+        hint: 'Never plane a warped board without jointing a flat face first, avoid deep 1/8" passes, and don’t stand in the kickback path.',
+        explanation: 'A thickness planer’s feed rollers push a warped board flat temporarily and plane it still warped—you must joint one face flat first, take shallow passes (never deep 1/8" hogging passes on hardwood), and stand to the side out of the kickback path.',
         variants: [
           {
-            question: 'Which side of a stationary disc sander must you use, and which direction must you feed stock on a router table?',
+            question: 'A student feeds a severely warped oak board straight into the thickness planer set to remove 1/8 inch in one pass while standing directly behind the board. What three mistakes did they make?',
             options: [
-              'Sand on the downward-moving side of the disc; feed stock against the bit’s rotation (right-to-left) on a router table',
-              'Sand on the upward-moving side of the disc; climb-cut with the bit’s rotation on a router table',
-              'Sand across the center arbor nut; feed stock from either direction on a router table',
-              'Sand only with the table tilted at 45°; hold small router pieces freehand without a fence'
+              'Failing to joint one flat reference face first, setting too deep a cut pass, and standing directly in the kickback path',
+              'Using a push stick, standing to the side, and taking a 1/32-inch pass',
+              'Jointing both faces first, wearing safety glasses, and turning on dust collection',
+              'Planing oak with the grain, using the outfeed rollers, and measuring thickness first'
             ],
             correctIndex: 0
           },
           {
-            question: 'A student sands a block on the right (upward-moving) side of a disc sander and later feeds a board left-to-right (with bit rotation) on the router table. What happens in both cases?',
+            question: 'Why is standing directly behind a board entering a thickness planer hazardous, and what must happen to a cupped hardwood board before planing?',
             options: [
-              'The upward disc rotation lifts/throws the block off the table, and climb-cutting on the router table grabs and yanks the board out of their hands',
-              'Both machines automatically shut off their thermal breakers',
-              'The sandpaper and router bit polish the wood twice as fast',
-              'The dust collection ports reverse airflow'
+              'Kickback can launch the board straight backward; one face must be jointed flat first so the board sits stably on the planer bed',
+              'Dust blows straight out the back; the board must be soaked in water first',
+              'The feed rollers reverse automatically; both edges must be rounded first',
+              'The thickness handwheel spins backward; the board must be cut under 6 inches long'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_q16',
+        section: 1,
+        topic: 'Q16 · Drill Press Glove Prohibition',
+        dok: 1,
+        hint: 'Gloves can snag on the spinning drill bit or chuck and pull your hand violently into the spindle.',
+        explanation: 'Never wear gloves when operating a drill press (or any rotating machinery). Cloth or leather gloves can catch on the spinning drill bit or chuck jaws and wrap your hand around the spindle.',
+        variants: [
+          {
+            question: 'Why are gloves strictly prohibited when operating a drill press?',
+            options: [
+              'Gloves can catch on the rotating drill bit or chuck and pull your hand violently into the spindle',
+              'Gloves leave oil stains on bare pine lumber',
+              'Gloves prevent you from feeling if the motor is overheating',
+              'Gloves block the laser depth indicator'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A classmate puts on work gloves before drilling holes at the drill press so they won’t get splinters. Why must they take the gloves off immediately?',
+            options: [
+              'Rotating flutes and chuck jaws easily snag glove fabric and pull the operator’s hand into the spinning bit',
+              'Gloves are only permitted when using high-speed steel bits',
+              'Gloves cause the belt pulley to slip inside the head',
+              'Gloves make it impossible to remove the chuck key'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_q17',
+        section: 1,
+        topic: 'Q17 · Disc Sander Downward Side',
+        dok: 1,
+        hint: 'Always sand on the downward-moving side so the wheel pushes the wood firmly onto the table.',
+        explanation: 'On a stationary disc sander, always hold and feed the workpiece against the downward-moving side of the rotating disc (typically the left side) so rotation pushes the board firmly down onto the work table.',
+        variants: [
+          {
+            question: 'On which side of a stationary disc sander must you always sand your workpiece?',
+            options: [
+              'The downward-moving side of the rotating disc',
+              'The upward-moving side of the rotating disc',
+              'Directly across the center arbor hub',
+              'Only near the top outer edge above the guard'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Why do you position your board on the left (downward-moving) half of our stationary disc sander?',
+            options: [
+              'The downward rotation pushes the workpiece safely down onto the table rather than lifting it',
+              'Sandpaper grit only cuts in one direction',
+              'The right half of the disc has no adhesive backing',
+              'Dust collection only works on the left side'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_q18',
+        section: 1,
+        topic: 'Q18 · Disc Sander Upward Side Hazard',
+        dok: 2,
+        hint: 'Sanding on the upward-moving side lifts the board off the table and throws it!',
+        explanation: 'If you place wood against the upward-moving side of a stationary disc sander, the rising abrasive surface grabs the board, lifts it off the work table, and throws it toward you or across the shop.',
+        variants: [
+          {
+            question: 'What happens if you sand a workpiece on the upward-moving side of a stationary disc sander?',
+            options: [
+              'The upward rotation lifts the workpiece off the table and can throw it violently',
+              'The disc stops spinning automatically due to friction',
+              'It sands the wood twice as smoothly as the downward side',
+              'It cools the sandpaper adhesive so the disc lasts longer'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A student slides a small block onto the right (upward-moving) side of the disc sander and it immediately kicks upward out of their grip. Why did that happen?',
+            options: [
+              'The upward-moving side of the disc pulls the stock up off the support table instead of pressing it down',
+              'The work table was tilted to 90 degrees',
+              'The block was made of hardwood instead of softwood',
+              'The disc sander was wired to spin backward'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_q19',
+        section: 1,
+        topic: 'Q19 · Router Table Climb Cutting',
+        dok: 2,
+        hint: 'Feeding WITH the bit’s rotation ("climb cutting") grabs the board and yanks it out of your hands.',
+        explanation: 'On a router table, always feed stock against the bit’s rotation (right-to-left). Feeding with the bit’s rotation ("climb cutting") causes the high-speed cutter to grab the wood like a tire and yank it out of your hands.',
+        variants: [
+          {
+            question: 'What happens if you feed a board in the wrong direction (with the bit’s rotation / "climb cutting") on a router table?',
+            options: [
+              'The spinning bit grabs the workpiece and violently pulls/yanks it out of your hands',
+              'The router bit unscrews itself from the collet',
+              'The wood burns slowly without cutting any profile',
+              'The fence slides backward away from the bit'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Why must you always feed boards right-to-left (against cutter rotation) on a standard router table?',
+            options: [
+              'Feeding against rotation keeps you in control, whereas feeding with rotation causes the bit to grab and launch the stock',
+              'Router bits only have cutting edges on their left side',
+              'Feeding left-to-right clogs the dust port immediately',
+              'Right-to-left feeding keeps the power switch turned on'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_q20',
+        section: 1,
+        topic: 'Q20 · Drill Press Small Block Scenario',
+        dok: 3,
+        hint: 'Remove the chuck key immediately, clamp small blocks in a vise, and never stop a spinning chuck with your hand.',
+        explanation: 'At the drill press: (1) always remove the chuck key immediately so it doesn’t become a projectile; (2) clamp small blocks in a vise so the bit cannot whip them like a propeller; and (3) never stop a coasting chuck with your hand.',
+        variants: [
+          {
+            question: 'A student tightens a bit on the drill press, leaves the chuck key in the chuck, holds a small 3-inch wood block by hand without clamping, and grabs the spinning chuck to stop it faster. Identify the three hazards.',
+            options: [
+              'Flying chuck key projectile, unrestrained small block whipping if bit catches, and hand injury from grabbing a spinning chuck',
+              'Using too low an RPM, wearing safety glasses, and setting the depth stop',
+              'Clamping too tightly, removing the key early, and waiting for full stop',
+              'Drilling into a backing board, standing upright, and keeping hair tied back'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Which three safety practices prevent projectiles, spinning workpieces, and hand injuries at the drill press?',
+            options: [
+              'Remove the chuck key immediately, clamp small workpieces in a vise, and let the chuck coast to a stop on its own',
+              'Leave the chuck key attached by a chain, wear leather gloves to hold small blocks, and brake the chuck by palm',
+              'Hold small parts with pliers only, leave the key in for quick swaps, and unplug to stop the chuck',
+              'Tilt the table 45°, hold blocks with fingertips, and reverse the motor to brake'
             ],
             correctIndex: 0
           }
@@ -809,20 +1042,20 @@
       },
 
       // ========================================================================
-      // PART 2: PRE-ASSESSMENT CORE CONCEPTS & MILLING (12 CONCEPTS)
+      // PART 2: PRE-ASSESSMENT CORE CONCEPTS & MILLING (20 CONCEPTS: EXAM Q21–Q40)
       // ========================================================================
       {
-        id: 's2_c1',
+        id: 's2_q21',
         section: 2,
-        topic: 'Jointer & Planer Sizing',
+        topic: 'Q21 · Jointer & Planer Sizing',
         dok: 1,
-        hint: 'Think about the widest board that can pass over the knives in the cutterhead.',
+        hint: 'Determined by the length of the knives in the cutterhead (= maximum board width it can surface).',
         explanation: 'Both a jointer and a thickness planer are sized by the length of the knives in the cutterhead, which determines the maximum width of lumber the machine can surface (e.g., a 6-inch jointer or 13-inch planer).',
         variants: [
           {
             question: 'How is the size of a jointer or thickness planer determined?',
             options: [
-              'By the length of the knives in the cutterhead (maximum width of stock it can surface)',
+              'By the length of the knives in the cutterhead (maximum width of lumber it can surface)',
               'By the horsepower rating of the electric motor',
               'By the total length of the infeed and outfeed tables',
               'By the number of knives mounted in the cutterhead'
@@ -830,7 +1063,7 @@
             correctIndex: 0
           },
           {
-            question: 'Our shop has a "6-inch jointer" and a "20-inch thickness planer." What do those 6-inch and 20-inch measurements actually refer to?',
+            question: 'Our shop has a "6-inch jointer" and a "20-inch thickness planer." What do those 6-inch and 20-inch measurements actually represent?',
             options: [
               'The length of the cutterhead knives—meaning the widest board each machine can surface',
               'The maximum thickness of lumber that fits under the cutterhead',
@@ -842,11 +1075,11 @@
         ]
       },
       {
-        id: 's2_c2',
+        id: 's2_q22',
         section: 2,
-        topic: 'Table & Radial Saw Sizing',
+        topic: 'Q22 · Table & Radial Saw Sizing',
         dok: 1,
-        hint: 'What circular cutting part mounts onto the saw arbor?',
+        hint: 'Determined by the largest diameter saw blade that can be mounted on the arbor.',
         explanation: 'Both a table saw and a radial arm saw are sized by the largest diameter saw blade that can be safely mounted on the arbor (for example, a 10-inch table saw).',
         variants: [
           {
@@ -872,42 +1105,72 @@
         ]
       },
       {
-        id: 's2_c3',
+        id: 's2_q23',
         section: 2,
-        topic: 'Jointer Rotation & Depth',
+        topic: 'Q23 · Jointer Cutterhead Rotation',
         dok: 1,
-        hint: 'The cutterhead spins toward the infeed table, and max depth per pass is a tiny sixteenth!',
-        explanation: 'On all jointers, the cutterhead revolves toward the infeed table (against the feed direction), and the maximum safe depth of cut per pass is 1/16 inch.',
+        hint: 'On all jointers, the cutterhead revolves toward the infeed table (against your feed direction).',
+        explanation: 'On all jointers, the cutterhead revolves toward the infeed table so the knives slice upward against the direction you push the stock, keeping the board pressed against the tables rather than pulling it out of your hands.',
         variants: [
           {
-            question: 'Toward which table does a jointer cutterhead revolve, and what is the maximum safe depth of cut?',
+            question: 'Toward which table does the cutterhead revolve on all jointers?',
             options: [
-              'Revolves toward the infeed table; maximum depth of cut is 1/16 inch',
-              'Revolves toward the outfeed table; maximum depth of cut is 1/4 inch',
-              'Revolves toward the fence; maximum depth of cut is 1/2 inch',
-              'Revolves toward the outfeed table; maximum depth of cut is 1/8 inch'
+              'Toward the infeed table (against the direction of feed)',
+              'Toward the outfeed table (with the direction of feed)',
+              'Sideways toward the cast-iron fence',
+              'It reverses direction depending on wood hardness'
             ],
             correctIndex: 0
           },
           {
-            question: 'Before jointing the edge of a walnut board, you check the depth gauge and cutterhead direction. What settings are required by shop safety standards?',
+            question: 'When standing at a jointer ready to feed a board from right (infeed) to left (outfeed), which way do the cutterhead knives spin at the top of their arc?',
             options: [
-              'A cut depth no deeper than 1/16 inch, with knives revolving toward the infeed table against your feed',
-              'A cut depth of 3/8 inch, with knives revolving toward the outfeed table to pull the board through',
-              'A cut depth of 1/4 inch, adjusted by raising the outfeed table',
-              'A cut depth of 1/8 inch, feeding from outfeed to infeed'
+              'Toward the infeed table—pushing back against your feed direction so you control the cut',
+              'Toward the outfeed table—pulling the board rapidly through the machine',
+              'Clockwise from the operator’s side toward the fence',
+              'Only when the outfeed table is lowered'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's2_c4',
+        id: 's2_q24',
         section: 2,
-        topic: 'Table Saw Blade Height',
+        topic: 'Q24 · Jointer Max Depth of Cut',
         dok: 1,
-        hint: 'About one tooth height—just 1/8" to 1/4" above the top of the board.',
-        explanation: 'Set the table saw blade so it protrudes 1/8 inch to 1/4 inch (roughly one tooth height) above the top surface of the workpiece. Too high exposes excess teeth; too low causes overheating and poor gullet chip clearance.',
+        hint: 'Never exceed 1/16 inch per pass on a jointer.',
+        explanation: 'The maximum safe depth of cut per pass on a jointer is 1/16 inch. Deeper cuts overload the cutterhead, tear out grain, and greatly increase the risk of violent kickback.',
+        variants: [
+          {
+            question: 'What is the maximum safe depth of cut per pass on a jointer?',
+            options: [
+              '1/16 inch',
+              '1/4 inch',
+              '1/2 inch',
+              '3/8 inch'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'You check the depth-of-cut scale on the jointer before surfacing the edge of a maple board. What is the deepest single pass permitted?',
+            options: [
+              '1/16 inch per pass',
+              '1/8 inch per pass',
+              '1/4 inch per pass',
+              '1/2 inch per pass'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_q25',
+        section: 2,
+        topic: 'Q25 · Table Saw Blade Height',
+        dok: 1,
+        hint: 'About one tooth height: 1/8 inch to 1/4 inch above the top surface of the board.',
+        explanation: 'Set the table saw blade so it protrudes 1/8 inch to 1/4 inch (roughly one tooth height) above the top surface of the workpiece. Too high exposes unnecessary teeth; too low increases friction and heat.',
         variants: [
           {
             question: 'How far should the saw blade protrude above the top surface of the workpiece on a table saw?',
@@ -932,77 +1195,107 @@
         ]
       },
       {
-        id: 's2_c5',
+        id: 's2_q26',
         section: 2,
-        topic: 'Radial Arm Saw Depth & Margin',
+        topic: 'Q26 · Radial Arm Saw Blade Depth',
         dok: 1,
-        hint: 'Blade dips 1/16" below the wood into the kerf; hands stay at least 6 inches away.',
-        explanation: 'On a radial arm saw, the blade should protrude about 1/16 inch below the bottom of the board into the table kerf, and you must maintain at least a 6-inch margin of safety between your hands and the blade path.',
+        hint: 'The blade should extend about 1/16 inch below the bottom of the workpiece into the wooden table kerf.',
+        explanation: 'On a radial arm saw, adjust the blade elevation so the teeth protrude approximately 1/16 inch below the bottom of the workpiece into the wooden table kerf to ensure a clean through-cut without gouging deeply into the table.',
         variants: [
           {
-            question: 'On a radial arm saw, how far below the workpiece should the blade protrude, and what is the minimum hand margin of safety?',
+            question: 'On a radial arm saw, how far below the bottom of the workpiece should the saw blade protrude?',
             options: [
-              '1/16 inch below the workpiece; 6-inch minimum margin of safety',
-              '1/2 inch below the workpiece; 2-inch minimum margin of safety',
-              '1 inch below the workpiece; 12-inch minimum margin of safety',
-              'Flush with the bottom of the wood; 1-inch margin of safety'
+              'About 1/16 inch below the workpiece into the table kerf',
+              'At least 1/2 inch into the wooden tabletop',
+              'Flush with the top surface of the board',
+              '1/4 inch above the wooden tabletop'
             ],
             correctIndex: 0
           },
           {
-            question: 'When setting up a crosscut on the radial arm saw, what two numerical safety limits must you verify before starting the motor?',
+            question: 'When setting the elevation crank on a radial arm saw before crosscutting a board, how deep into the table kerf should the blade extend beneath the wood?',
             options: [
-              'Blade depth extends 1/16" into the table kerf below the stock, and hands remain at least 6" away from the blade path',
-              'Blade depth extends 3/4" into the table, and hands stay 2" from the blade',
-              'Blade sits 1/4" above the table, and up to two students stand inside the zone',
-              'Blade tilts to 15°, and hands stay 3" from the fence'
+              'Approximately 1/16 inch below the bottom face of the stock',
+              'Approximately 3/4 inch below the bottom face of the stock',
+              'Zero inches—it should stop 1/8 inch above the table',
+              '1 full inch below the board'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's2_c6',
+        id: 's2_q27',
         section: 2,
-        topic: 'Operator Safety Zone Rule',
+        topic: 'Q27 · Radial Arm Saw 6" Margin',
         dok: 1,
-        hint: 'Only the operator belongs inside the taped safety zone—never leave a running machine!',
-        explanation: 'No more than 1 student (the operator) is permitted inside a machine’s safety zone at a time. Never leave a running machine unattended, and never make adjustments unless the machine is off and completely stopped.',
+        hint: 'Keep your hands at least 6 inches away from the blade path on a radial arm saw.',
+        explanation: 'Maintain at least a 6-inch margin of safety between your hands and the blade path on a radial arm saw at all times. If a piece is too short to hold 6 inches clear, use a jig or clamp.',
         variants: [
           {
-            question: 'How many students at a time are permitted inside a machine’s operator safety zone, and when can adjustments be made?',
+            question: 'What is the minimum margin of safety you must keep between your hands and the blade on a radial arm saw?',
             options: [
-              'No more than 1 student (the operator only); adjustments are made only when the machine is off and completely stopped',
-              'Up to 2 students if both wear safety glasses; minor fence adjustments can be made while coasting',
-              'Up to 3 students when milling long boards; adjustments are allowed at low speed',
-              'Any number of students watching a demonstration; adjustments can be made while idling'
+              '6 inches',
+              '1 inch',
+              '2 inches',
+              '12 inches'
             ],
             correctIndex: 0
           },
           {
-            question: 'A classmate walks inside the yellow safety tape around the table saw to chat with you while you are ripping a board. What must you do?',
+            question: 'While holding a board against the fence on the radial arm saw, how close may your hands ever come to the path of the saw blade?',
             options: [
-              'Pause safely, finish/stop the machine, and remind them that only 1 student (the operator) is allowed inside the safety zone',
-              'Let them hold the back end of the board while standing next to you',
-              'Continue cutting as long as they are wearing safety glasses',
-              'Leave the saw running while you walk away to ask the teacher'
+              'Never closer than 6 inches from the blade path',
+              'Within 1 1/2 inches as long as fingers are curled',
+              'Within 3 inches if wearing leather gloves',
+              'Right next to the blade kerf to prevent splintering'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's2_c7',
+        id: 's2_q28',
         section: 2,
-        topic: 'Jointer vs. Planer Adjustment',
+        topic: 'Q28 · Operator Safety Zone Capacity',
+        dok: 1,
+        hint: 'Only 1 student—the machine operator—is allowed inside the safety zone at a time.',
+        explanation: 'No more than 1 student (the operator) is permitted inside a machine’s marked safety zone at a time. Extra students inside the zone distract the operator and risk bump-induced injuries.',
+        variants: [
+          {
+            question: 'How many students at a time are permitted inside a machine’s operator safety zone?',
+            options: [
+              'No more than 1 student (the operator only)',
+              'Up to 2 students if both are wearing safety glasses',
+              'Up to 3 students when milling long boards',
+              'Any number of students watching quietly'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A friend walks inside the yellow safety tape around the band saw while you are cutting a curve. What is the shop rule regarding the operator safety zone?',
+            options: [
+              'Only 1 student (the operator) may be inside the safety zone at any time',
+              'Two students may stand inside the zone if they stand side by side',
+              'A second student may stand inside the zone to catch scrap pieces',
+              'There is no limit as long as the machine has a blade guard'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_q29',
+        section: 2,
+        topic: 'Q29 · Jointer vs. Planer Depth Adjustment',
         dok: 2,
-        hint: 'On a jointer you move the infeed table; on a planer you move the bed/table with the thickness handwheel.',
-        explanation: 'On a jointer, depth of cut is adjusted by raising or lowering the infeed table (while the outfeed table stays level with the knives). On a thickness planer, you adjust thickness by raising or lowering the bed/table via the handwheel.',
+        hint: 'Jointer raises/lowers the infeed table; Planer raises/lowers the bed/cutterhead via the thickness handwheel.',
+        explanation: 'On a jointer, depth of cut is set by raising or lowering the infeed table (while the outfeed table stays level with the knives). On a thickness planer, you adjust thickness by raising or lowering the bed/cutterhead with the thickness handwheel.',
         variants: [
           {
             question: 'How do you adjust the depth of cut on a jointer compared to a thickness planer?',
             options: [
-              'On a jointer, raise/lower the infeed table; on a planer, raise/lower the bed/table using the thickness handwheel',
+              'On a jointer, raise/lower the infeed table; on a planer, raise/lower the bed/cutterhead using the thickness handwheel',
               'On a jointer, raise/lower the outfeed table; on a planer, tilt the rip fence',
               'Both machines adjust depth by sliding the fence sideways',
               'On a jointer, raise the cutterhead; on a planer, move the infeed table'
@@ -1012,7 +1305,7 @@
           {
             question: 'Why do you adjust the INFEED table rather than the outfeed table when setting a 1/16" cut on the jointer?',
             options: [
-              'The outfeed table must remain aligned with the top dead center of the knives to support the newly flattened wood smoothly',
+              'The outfeed table must remain level with the top dead center of the knives to support the newly surfaced wood smoothly',
               'The infeed table is the only table made of cast iron',
               'Lowering the outfeed table reverses the motor direction',
               'The outfeed table is welded permanently to the base'
@@ -1022,12 +1315,12 @@
         ]
       },
       {
-        id: 's2_c8',
+        id: 's2_q30',
         section: 2,
-        topic: 'Planer Minimum Stock Length',
+        topic: 'Q30 · Planer Minimum Stock Length',
         dok: 2,
-        hint: 'What holds the board down inside a thickness planer so it doesn’t tip into the cutterhead?',
-        explanation: 'The minimum length of stock that can safely be surfaced in a thickness planer is determined by the center-to-center distance between the infeed and outfeed feed rollers. Shorter boards can tip or kick back.',
+        hint: 'Determined by the center-to-center distance between the infeed and outfeed feed rollers.',
+        explanation: 'The minimum length of stock that can safely be surfaced in a thickness planer is determined by the center-to-center distance between the infeed and outfeed feed rollers so both rollers can hold the board down simultaneously.',
         variants: [
           {
             question: 'What determines the minimum length of stock that can safely be surfaced in a thickness planer?',
@@ -1052,12 +1345,12 @@
         ]
       },
       {
-        id: 's2_c9',
+        id: 's2_q31',
         section: 2,
-        topic: 'Table Saw Anti-Kickback Pawls',
+        topic: 'Q31 · Anti-Kickback Pawls Function',
         dok: 2,
-        hint: 'Little spring-loaded metal teeth attached to the guard assembly that dig into wood if it starts moving backward.',
-        explanation: 'Anti-kickback pawls (fingers) are spring-loaded toothed cams attached to the blade guard assembly that allow wood to feed forward smoothly but bite into the stock if it begins to kick backward.',
+        hint: 'Spring-loaded metal teeth on the guard assembly that dig into wood if it starts kicking backward.',
+        explanation: 'Anti-kickback pawls (fingers) are spring-loaded toothed cams on the table saw guard assembly that allow stock to slide forward smoothly but bite into the wood if it begins to kick upward and back toward the operator.',
         variants: [
           {
             question: 'Which safety device on a table saw specifically resists the tendency of the saw to throw stock upward and back toward the operator?',
@@ -1082,11 +1375,161 @@
         ]
       },
       {
-        id: 's2_c10',
+        id: 's2_q32',
         section: 2,
-        topic: '7 Steps of Milling (Steps 1–4)',
+        topic: 'Q32 · Jointing Narrow Stock Stance',
+        dok: 2,
+        hint: 'Stand to the side of the infeed table out of the kickback path, with the fence locked at 90° close to the stock.',
+        explanation: 'When jointing narrow stock, stand to the side of the infeed table (never directly behind the board in the kickback path) and position the 90° fence close to the workpiece so minimal cutterhead is exposed.',
+        variants: [
+          {
+            question: 'Where should you stand and how should the fence be positioned when jointing narrow stock on a jointer?',
+            options: [
+              'Stand to the side of the infeed table (out of the kickback path) with the fence locked at 90° close to the workpiece',
+              'Stand directly behind the end of the board with the fence slid all the way to the far back edge',
+              'Stand at the outfeed end pulling the board toward your chest',
+              'Tilt the fence to 45° and straddle the infeed table'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Why should you slide the jointer fence forward close to the width of your narrow board and stand to the side of the infeed table?',
+            options: [
+              'Keeping the fence close minimizes exposed cutterhead knives, and standing to the side keeps your body out of the kickback path',
+              'Sliding the fence forward increases the depth of cut automatically',
+              'Standing to the side lets you reach under the cutterhead guard',
+              'Narrow boards can only be jointed on the back half of the knives'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_q33',
+        section: 2,
+        topic: 'Q33 · Ruler Tick-Mark Hierarchy',
+        dok: 1,
+        hint: 'Longest to shortest: Whole Inch > 1/2" > 1/4" > 1/8" > 1/16".',
+        explanation: 'On a standard fractional inch ruler graduated in sixteenths, tick-mark lengths decrease systematically as denominators double: Whole Inch (longest) > 1/2" > 1/4" > 1/8" > 1/16" (shortest).',
+        variants: [
+          {
+            question: 'On a standard fractional inch ruler graduated in sixteenths, what is the correct order of graduation line lengths from longest to shortest?',
+            options: [
+              'Whole inch > 1/2" > 1/4" > 1/8" > 1/16"',
+              '1/16" > 1/8" > 1/4" > 1/2" > Whole inch',
+              'Whole inch > 1/4" > 1/2" > 1/16" > 1/8"',
+              'All fraction marks are the exact same length except the whole inch'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Looking at the tick marks between 3 inches and 4 inches on a standard shop ruler, which mark is longer than a 1/8" line but shorter than a 1/2" line?',
+            options: [
+              'The 1/4" graduation mark',
+              'The 1/16" graduation mark',
+              'The 3/16" graduation mark',
+              'The 5/16" graduation mark'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_q34',
+        section: 2,
+        topic: 'Q34 · Reducing Sixteenths on Ruler',
+        dok: 2,
+        hint: '10 sixteenths past 4 inches = 4 10/16". Divide numerator and denominator by 2 to get 4 5/8".',
+        explanation: 'Count the 1/16" ticks past the whole inch and simplify even numerators by dividing top and bottom by 2, 4, or 8: 4 + 10/16" = 4 5/8".',
+        variants: [
+          {
+            question: 'If a board measures 10 sixteenth-inch marks past the 4-inch mark on a ruler, what is the measurement reduced to lowest terms?',
+            options: [
+              '4 5/8 inches',
+              '4 10/16 inches',
+              '4 3/4 inches',
+              '4 1/2 inches'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'You count 12 sixteenth-inch graduations past the 7-inch mark on a ruler and simplify the fraction completely. What is the exact reading?',
+            options: [
+              '7 3/4 inches',
+              '7 12/16 inches',
+              '7 6/8 inches',
+              '7 5/8 inches'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_q35',
+        section: 2,
+        topic: 'Q35 · Table Saw Narrow Ripping Device',
+        dok: 1,
+        hint: 'Always use a push stick or push block to feed narrow stock past the table saw blade.',
+        explanation: 'When ripping narrow stock on a table saw, always use a push stick or push block so your fingers never pass inside the narrow gap between the spinning blade and the rip fence.',
+        variants: [
+          {
+            question: 'Which safety device must always be used to feed narrow stock between the blade and rip fence on a table saw?',
+            options: [
+              'A push stick or push block',
+              'A sliding T-bevel',
+              'A metal C-clamp',
+              'Your bare thumb hooked over the rip fence'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'You need to rip a 2-inch-wide strip of poplar on the table saw. Why must you reach for a push stick before starting the cut?',
+            options: [
+              'It keeps your fingers safely away from the spinning blade while maintaining firm downward and forward control in the narrow space',
+              'Push sticks replace the need for a riving knife',
+              'A push stick lowers the blade height automatically',
+              'The rip fence will not lock unless a push stick is on the table'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_q36',
+        section: 2,
+        topic: 'Q36 · Unattended Machines & Adjustments',
+        dok: 2,
+        hint: 'Never leave a running machine unattended; turn it off and wait for a complete stop before making adjustments.',
+        explanation: 'Never leave a running machine unattended (even for a few seconds), and never make fence, guide, or depth adjustments until the machine is turned off and all moving parts have come to a complete stop.',
+        variants: [
+          {
+            question: 'What is the rule regarding leaving a running machine unattended and making minor setup adjustments?',
+            options: [
+              'Never leave a running machine unattended; turn it off and wait for all moving parts to stop completely before making adjustments',
+              'You may step away for under 10 seconds if no one else is nearby; minor adjustments are fine while coasting',
+              'Leave the machine running so the next student doesn’t have to restart it',
+              'Adjustments can be made while running as long as you use a wooden stick'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'While using the band saw, you notice the upper blade guide needs to be lowered 1/4 inch and your classmate calls you over to their bench. What must you do first?',
+            options: [
+              'Turn off the band saw, wait until the blade stops completely before adjusting the guide, and never walk away while it is running',
+              'Adjust the guide with one hand while the blade runs and jog over to your classmate’s bench',
+              'Leave the saw idling so you can finish your cut right when you get back',
+              'Unplug the saw while the blade is at full speed'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_q37',
+        section: 2,
+        topic: 'Q37 · 7 Steps of Milling (Steps 1–4)',
         dok: 3,
-        hint: 'Rough length (Radial Arm) → Flat face (Jointer) → Thickness (Planer) → Square edge (Jointer).',
+        hint: '1. Rough length (Radial Arm) → 2. Joint 1 face flat (Jointer) → 3. Plane to thickness (Planer) → 4. Joint 1 edge square (Jointer).',
         explanation: 'Steps 1–4 of Milling Lumber: (1) Cut to rough length on the Radial Arm Saw; (2) Joint one face flat on the Jointer; (3) Plane to thickness on the Thickness Planer; (4) Joint one edge square (90°) on the Jointer.',
         variants: [
           {
@@ -1112,11 +1555,11 @@
         ]
       },
       {
-        id: 's2_c11',
+        id: 's2_q38',
         section: 2,
-        topic: '7 Steps of Milling (Steps 5–7)',
+        topic: 'Q38 · 7 Steps of Milling (Steps 5–7)',
         dok: 3,
-        hint: 'Rip to width + 1/16" (Table Saw) → Joint that 1/16" off (Jointer) → Crosscut to final length (Table Saw).',
+        hint: '5. Rip to width + 1/16" (Table Saw) → 6. Joint that 1/16" off (Jointer) → 7. Crosscut to final length (Table Saw).',
         explanation: 'Steps 5–7 of Milling Lumber: (5) Rip to width plus 1/16" on the Table Saw; (6) Joint that 1/16" off on the Jointer to remove saw marks; (7) Crosscut to final length on the Table Saw.',
         variants: [
           {
@@ -1142,30 +1585,60 @@
         ]
       },
       {
-        id: 's2_c12',
+        id: 's2_q39',
         section: 2,
-        topic: 'Fractional Ruler Math',
+        topic: 'Q39 · 6-Inch Jointer Size Limits',
         dok: 3,
-        hint: 'Reduce 10/16 by dividing top and bottom by 2 (= 5/8). For subtracting from 6", rewrite 6" as 5 16/16".',
-        explanation: 'On a 1/16" ruler, simplify even numerators by dividing by 2, 4, or 8 (10/16" = 5/8"). To subtract 2 13/16" from 6", borrow 1 whole inch as 16/16": 5 16/16" − 2 13/16" = 3 3/16".',
+        hint: 'An 8" wide board exceeds a 6" jointer’s 6-inch knife length, and a 10" length violates the minimum safe length rule (12").',
+        explanation: 'A 6-inch jointer can only surface boards up to 6 inches wide (the knife length), and boards must meet the minimum safe length rule (at least 12 inches long) so hands stay safely away from the cutterhead.',
         variants: [
           {
-            question: 'What is 10 sixteenth-inch marks past 4 inches reduced to lowest terms, AND how much remains if you cut 2 13/16" off a 6-inch board?',
+            question: 'A student wants to face-joint a board that is 8 inches wide and 10 inches long on our 6-inch jointer. Why must they NOT make this cut?',
             options: [
-              '4 5/8 inches; and 3 3/16 inches remaining',
-              '4 10/16 inches; and 4 3/16 inches remaining',
-              '4 3/4 inches; and 3 13/16 inches remaining',
-              '4 1/2 inches; and 3 1/4 inches remaining'
+              'The 8" width exceeds the 6" cutterhead knife capacity, and the 10" length violates the minimum safe stock length rule (12")',
+              'Jointers can only surface softwoods under 1/2 inch thick',
+              'The board must be planed to thickness before any face is jointed',
+              '6-inch jointers are only designed for end-grain cuts'
             ],
             correctIndex: 0
           },
           {
-            question: 'You measure 14 sixteenth-inch marks past the 2-inch line on a ruler and simplify the fraction. What is your exact measurement?',
+            question: 'Which two dimensional limits prevent you from face-jointing an 8" × 10" block on a 6-inch shop jointer?',
             options: [
-              '2 7/8 inches',
-              '2 14/16 inches (not simplified)',
-              '2 3/4 inches',
-              '2 13/16 inches'
+              'Maximum width is 6 inches (knife length) and minimum safe length is 12 inches so stock bridges the cutterhead safely',
+              'Maximum width is 12 inches and minimum length is 24 inches',
+              'Jointers require boards to be square (equal width and length)',
+              'Only boards thicker than 2 inches can be face-jointed'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_q40',
+        section: 2,
+        topic: 'Q40 · Ruler Subtraction Layout',
+        dok: 3,
+        hint: 'Rewrite 6 inches as 5 16/16", then subtract 2 13/16" = 3 3/16 inches remaining.',
+        explanation: 'To subtract 2 13/16" from a 6-inch board, borrow 1 whole inch as 16/16": 5 16/16" − 2 13/16" = 3 3/16 inches remaining on the right side.',
+        variants: [
+          {
+            question: 'You have a board that is exactly 6 inches long and make a pencil mark 2 13/16 inches from the left end. How much board remains to the right of your mark?',
+            options: [
+              '3 3/16 inches',
+              '4 3/16 inches',
+              '3 13/16 inches',
+              '3 1/4 inches'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A student cuts 3 7/16 inches off an 8-inch-long dowel (ignoring kerf). By borrowing 1 inch as 16/16", how long is the remaining piece?',
+            options: [
+              '4 9/16 inches',
+              '5 9/16 inches',
+              '4 7/16 inches',
+              '5 7/16 inches'
             ],
             correctIndex: 0
           }
@@ -1173,14 +1646,14 @@
       },
 
       // ========================================================================
-      // PART 3: CAREER CONNECTIONS CHAPTERS 1–4 STUDY GUIDES (12 CONCEPTS)
+      // PART 3: CAREER CONNECTIONS CHAPTERS 1–4 (20 CONCEPTS: EXAM Q41–Q60)
       // ========================================================================
       {
-        id: 's3_c1',
+        id: 's3_q41',
         section: 3,
-        topic: 'Hazard, Accident & Injury',
+        topic: 'Q41 · Hazard, Accident & Injury',
         dok: 1,
-        hint: 'Hazard = potential danger; Accident = unplanned event; Injury = physical harm to the body.',
+        hint: 'Hazard = anything that may cause harm; Accident = unplanned event; Injury = physical damage to the body.',
         explanation: 'A hazard is anything that may cause harm (such as an unmarked spill or frayed cord); an accident is an unplanned event resulting in damage or injury; an injury is the physical damage done to the body.',
         variants: [
           {
@@ -1194,7 +1667,7 @@
             correctIndex: 0
           },
           {
-            question: 'An extension cord stretched across a busy shop walkway is an example of a ______, whereas a student tripping over it and spraining an ankle represents an ______ resulting in an ______.',
+            question: 'A frayed electrical cord on a workbench is an example of a ______, whereas a student getting shocked when plugging it in represents an ______ resulting in an ______.',
             options: [
               'Hazard; accident; injury',
               'Injury; hazard; accident',
@@ -1206,75 +1679,255 @@
         ]
       },
       {
-        id: 's3_c2',
+        id: 's3_q42',
         section: 3,
-        topic: 'Overconfidence & Lifting',
+        topic: 'Q42 · Proper Lifting Technique',
+        dok: 1,
+        hint: 'Bend at your knees (not your back), keep your back straight and load close, and get help/cart for heavy loads.',
+        explanation: 'To prevent back injuries when lifting heavy plywood or lumber, bend at your knees (not your waist/back), keep your back straight and the load close to your body, and ask for a partner or use a cart.',
+        variants: [
+          {
+            question: 'What is the proper lifting technique when picking up heavy lumber or materials in the shop?',
+            options: [
+              'Bend at your knees (not your back), keep your back straight and the load close, and get help or use a cart for heavy loads',
+              'Keep your knees locked straight and bend at the waist to lift quickly',
+              'Twist your torso while lifting to build upward momentum',
+              'Carry as many boards as possible in one trip to save time'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Two students need to move a heavy stack of 3/4-inch oak plywood sheets from the rack to the panel cart. How should they lift it safely?',
+            options: [
+              'Team-lift together by bending at the knees with straight backs and holding the load close to their bodies',
+              'Have one student bend over at the waist and drag the stack by one corner',
+              'Lift with straight legs and twist rapidly toward the cart',
+              'Balance the stack on top of their heads'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_q43',
+        section: 3,
+        topic: 'Q43 · Overconfidence on Familiar Tasks',
         dok: 2,
-        hint: 'Repeating familiar tasks causes overconfidence; always lift with your knees, never your back!',
-        explanation: 'Carelessness and overconfidence when repeating familiar tasks is the #1 cause of accidents. When lifting heavy lumber, bend at the knees (not the back), keep the load close, and get help or use a cart.',
+        hint: 'Repeating familiar tasks often leads to carelessness, overconfidence, and letting your guard down.',
+        explanation: 'Chapter 1 emphasizes that carelessness and overconfidence when repeating familiar tasks is the leading cause of shop accidents—workers get comfortable and skip basic safety checks.',
         variants: [
           {
-            question: 'What is the leading cause of shop accidents, and what is the proper technique for lifting heavy lumber?',
+            question: 'According to Chapter 1, why do experienced workers often get injured while performing familiar, routine tasks?',
             options: [
-              'Carelessness/overconfidence on familiar tasks; bend at the knees (not the back), keep the load close, and use help/carts for heavy loads',
-              'Faulty factory wiring; keep legs straight and bend at the waist to lift quickly',
-              'Working too slowly; twist your torso while lifting to build momentum',
-              'Using hand tools instead of power tools; carry as much as possible in one trip'
+              'Repeating familiar tasks causes overconfidence and carelessness, leading them to let their guard down and skip safety steps',
+              'Machines wear out faster when operated by experienced workers',
+              'Safety glasses fog up only during familiar tasks',
+              'Routine tasks do not allow the use of push sticks or guards'
             ],
             correctIndex: 0
           },
           {
-            question: 'Why does Chapter 1 warn experienced students especially about repeating familiar cuts, and how should they lift a heavy stack of oak boards?',
+            question: 'Why does Coach Brest remind upper-level students to follow every safety check even on cuts they have made 50 times before?',
             options: [
-              'Familiarity breeds overconfidence and letting your guard down; lift by bending at the knees with a straight back or team-lift',
-              'Familiar tasks dull saw blades twice as fast; lift with straight knees and curved back',
-              'Overconfidence only affects brand-new students; twist quickly at the waist when setting boards down',
-              'Experienced students are exempt from PPE; carry boards overhead'
+              'Familiarity breeds overconfidence and carelessness—the #1 cause of shop accidents',
+              'The wood grain changes direction after 50 cuts',
+              'Saw blades spin twice as fast for experienced operators',
+              'School insurance only covers first-time cuts'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's3_c3',
+        id: 's3_q44',
         section: 3,
-        topic: 'Defective Tool & Emergency',
-        dok: 3,
-        hint: 'Tag broken tools "Do Not Use" & tell the teacher; in emergencies: Check hazards → Report → Keep bystanders back.',
-        explanation: 'Never put a defective tool back on the shelf—tag it "Do Not Use" and report it to the teacher. In an injury emergency: (1) check the area for remaining hazards, (2) report immediately to the teacher (call 911 if serious), and (3) keep bystanders back.',
+        topic: 'Q44 · Serious Shop Injury Emergency',
+        dok: 2,
+        hint: '1. Check area for remaining hazards → 2. Report immediately to teacher (call 911 if serious) → 3. Keep bystanders back.',
+        explanation: 'In a serious shop injury emergency: first check the area for remaining hazards so no one else gets hurt, immediately report to the teacher (and call 911 if serious), and keep bystanders back to give space.',
         variants: [
           {
-            question: 'What should you do if you spot a frayed power cord on a tool, and what is the first step in a shop injury emergency?',
+            question: 'What is the proper emergency sequence if a serious injury occurs in the woodshop?',
             options: [
-              'Tag the tool "Do Not Use" and report it to the teacher; in an emergency, check the area for remaining hazards first before reporting',
-              'Put the tool back on the shelf quietly; in an emergency, immediately move the injured person into the hallway',
-              'Wrap masking tape over the cord; gather all classmates around the injured person to ask what happened',
-              'Cut the plug off the cord yourself; turn off all shop lights and lock the exits'
+              'Check the area for remaining hazards first, report immediately to the teacher (call 911 if serious), and keep bystanders back',
+              'Immediately move the injured person into the hallway before checking for live power',
+              'Gather the entire class closely around the injured person to ask what happened',
+              'Finish turning off every dust gate before telling the teacher'
             ],
             correctIndex: 0
           },
           {
-            question: 'You notice a cracked blade guard on a portable circular saw sitting on the tool rack. What is the complete Chapter 1 procedure?',
+            question: 'If a classmate suffers a severe cut near a running machine, what must you do BEFORE rushing in to help or crowding around?',
             options: [
-              'Do not use it, attach a tag describing the defect that reads "Do Not Use," and notify the teacher immediately',
-              'Use it carefully for one quick cut and mention it next week',
-              'Remove the cracked guard completely so it doesn’t rub the blade',
-              'Leave it on the rack without a note so someone else notices it'
+              'Check the area for remaining hazards (like a running blade or live cord), alert the teacher/911 immediately, and keep bystanders clear',
+              'Take a photo of the machine setup for the accident report first',
+              'Leave the shop to look for a bandage without notifying the teacher',
+              'Have five students hold the injured person upright'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's3_c4',
+        id: 's3_q45',
         section: 3,
-        topic: 'Tape Measure Case Method',
+        topic: 'Q45 · Unmarked Spill & Aisle Cord',
         dok: 3,
-        hint: 'Case Method = blade reading + the length of the tape measure case printed on the housing!',
-        explanation: 'For inside dimensions using the case method, butt the tape case against one wall, read the blade at the opposite wall, and add the case length (e.g., 31 7/16" + 3 1/4" = 34 11/16"). Always slow the blade with your index finger when retracting.',
+        hint: 'Recognize slip/trip hazards immediately—clean up the spill, reroute the cord out of the aisle, and warn others/tell the teacher.',
+        explanation: 'An unmarked finish spill and an extension cord across a walkway are immediate slip and trip hazards. Clean up the spill promptly with appropriate materials, reroute the cord safely out of the aisle, and warn nearby students/notify the teacher.',
         variants: [
           {
-            question: 'Using the case method to measure an inside cabinet opening, your tape case is 3 1/4 inches long and the blade reads 31 7/16 inches. What is the exact inside width?',
+            question: 'You notice an unmarked puddle of wood finish on the shop floor and an extension cord stretched across a main walkway. What is the responsible safety response?',
+            options: [
+              'Treat both as immediate slip/trip hazards—clean up the spill properly, reroute the cord out of the walkway, and warn others/notify the teacher',
+              'Step carefully over both and wait until the end of the week for custodial cleanup',
+              'Cover the finish spill with loose sawdust and leave the cord where it is',
+              'Unplug the cord without looking to see if someone is mid-cut on a saw'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Why must an unmarked liquid spill and an aisle extension cord be corrected right away instead of ignored?',
+            options: [
+              'They are active slip and trip hazards that can cause a student carrying lumber or walking near machinery to fall into moving blades',
+              'Wood finish evaporates into glue within 30 seconds',
+              'Extension cords lose voltage when laid flat on concrete',
+              'Only the shop foreman is allowed to touch floor hazards'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_q46',
+        section: 3,
+        topic: 'Q46 · Framing Square Dimensions',
+        dok: 1,
+        hint: 'Body = 24 inches long × 2 inches wide; Tongue = 16 inches long × 1 1/2 inches wide.',
+        explanation: 'A standard steel framing square consists of two legs joined at 90°: the longer, wider body (24" long × 2" wide) and the shorter, narrower tongue (16" long × 1 1/2" wide).',
+        variants: [
+          {
+            question: 'What are the exact dimensions of the body and the tongue on a standard carpenter’s framing square?',
+            options: [
+              'Body: 24" long × 2" wide; Tongue: 16" long × 1 1/2" wide',
+              'Body: 16" long × 2" wide; Tongue: 12" long × 1" wide',
+              'Body: 36" long × 3" wide; Tongue: 24" long × 2" wide',
+              'Body: 12" long × 1 1/2" wide; Tongue: 8" long × 1" wide'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'You pick up a large L-shaped steel framing square from the layout rack. How wide and long are its body and tongue?',
+            options: [
+              'The body is 24" × 2" and the tongue is 16" × 1 1/2"',
+              'The body is 20" × 2" and the tongue is 10" × 2"',
+              'Both legs are 24" long × 1 1/2" wide',
+              'The body is 18" × 3" and the tongue is 12" × 1"'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_q47',
+        section: 3,
+        topic: 'Q47 · Speed Square Uses',
+        dok: 1,
+        hint: 'Compact triangle-shaped layout tool used for 90°/45° marks and guiding circular saw crosscuts.',
+        explanation: 'A speed square is a compact, triangular layout square used to quickly mark 90° and 45° angles, lay out roof pitches, and serve as a straightedge guide for portable circular saw crosscuts.',
+        variants: [
+          {
+            question: 'Which compact, triangle-shaped layout tool is used to mark 90° and 45° angles and act as a saw guide for portable circular saw crosscuts?',
+            options: [
+              'Speed square',
+              'Sliding T-bevel',
+              'Compass',
+              'Chalk box'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A carpenter holds a triangular aluminum square hooked against the edge of a 2×4 and runs the baseplate of a portable circular saw along it for a square cut. What tool is this?',
+            options: [
+              'Speed square',
+              '24" steel framing square',
+              'Combination square',
+              'Wood rasp'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_q48',
+        section: 3,
+        topic: 'Q48 · Tape Measure Inside Methods',
+        dok: 2,
+        hint: 'Bend method reads at the center of the tape’s curve; Case method butts the case against one wall and adds the case length.',
+        explanation: 'To take an inside measurement with a retractable tape measure: (1) Bend method—curve the tape into the opposite corner and read at the center of the bend; or (2) Case method—butt the tape case against one wall and add the printed case length to the blade reading.',
+        variants: [
+          {
+            question: 'What are the two proper methods for taking an accurate inside measurement with a retractable tape measure?',
+            options: [
+              'Bend method (read at the center of the blade’s curve) and Case method (butt the case against one wall and add the case length to the blade reading)',
+              'Hook method (subtract 1 inch) and Snap method (let the blade retract into the corner)',
+              'Guessing the corner gap and doubling the blade width',
+              'Removing the metal end hook before measuring inside corners'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'When measuring between two inside cabinet walls without bending the tape blade, how does the "case method" give an exact reading?',
+            options: [
+              'You butt the back of the tape case against one wall, read the blade at the opposite wall, and add the case’s printed length',
+              'You subtract the thickness of the sliding metal hook',
+              'You turn the tape measure upside down and read the metric scale',
+              'You bend the blade at a sharp 90-degree crease'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_q49',
+        section: 3,
+        topic: 'Q49 · Chalk Box Rewind Rule',
+        dok: 2,
+        hint: 'Rewinding immediately prevents trip/tangle hazards and recoats the string with powdered chalk.',
+        explanation: 'After snapping a straight layout line with a chalk box (chalk line), rewind the string immediately into the housing to prevent tripping or tangling hazards and to recoat the string with powdered chalk for the next snap.',
+        variants: [
+          {
+            question: 'Why should you rewind the string into a chalk box immediately after snapping a line?',
+            options: [
+              'To prevent trip or tangle hazards and to recoat the string with powdered chalk inside the box',
+              'Because chalk string shrinks if exposed to air for more than 10 seconds',
+              'To sharpen the metal hook on the end of the line',
+              'So the chalk powder does not evaporate out of the bottle'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A student snaps a 10-foot chalk line across a plywood sheet and leaves the string stretched across the floor while walking to get a saw. Why is this poor shop practice?',
+            options: [
+              'The loose string is a trip/tangle hazard, and rewinding immediately recoats it with chalk for the next line',
+              'Walking over chalk string erases the line permanently',
+              'The spring inside the chalk box breaks if left extended',
+              'Chalk lines can only be used vertically on walls'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_q50',
+        section: 3,
+        topic: 'Q50 · Bookcase Case Method Math',
+        dok: 3,
+        hint: 'Add the 3 1/4" case length (3 4/16") to the 31 7/16" blade reading = 34 11/16 inches!',
+        explanation: 'Using the case method: convert 3 1/4" to 3 4/16", then add it to the 31 7/16" blade reading: 31 7/16" + 3 4/16" = 34 11/16 inches.',
+        variants: [
+          {
+            question: 'You measure the inside width of a bookcase using the case method. The tape measure case is 3 1/4 inches long and the blade reads 31 7/16 inches at the opposite wall. What is the exact inside width?',
             options: [
               '34 11/16 inches',
               '28 3/16 inches',
@@ -1284,252 +1937,312 @@
             correctIndex: 0
           },
           {
-            question: 'How do the bend method and case method differ for inside measurements, and why slow the blade when retracting?',
+            question: 'Using a tape measure whose case is 3 1/2 inches (3 8/16") long, you butt the case against one wall of a closet opening and read 28 5/16 inches on the blade. What is the exact inside width?',
             options: [
-              'Bend method reads at the center of the tape’s curve while case method adds case length to the blade reading; slowing the blade prevents hook damage and finger cuts',
-              'Both methods require subtracting 3 inches; letting the blade snap back calibrates the spring',
-              'Case method is only for outside edges; slowing the blade wipes sawdust off the numbers',
-              'Bend method uses a framing square; snapping the blade locks the measurement'
+              '31 13/16 inches',
+              '24 13/16 inches',
+              '31 5/16 inches',
+              '32 1/16 inches'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's3_c5',
+        id: 's3_q51',
         section: 3,
-        topic: 'Framing & Speed Squares',
+        topic: 'Q51 · Four Hand Tool Categories',
         dok: 1,
-        hint: 'Framing square: Body = 24" x 2", Tongue = 16" x 1 1/2". Speed square = compact triangle saw guide.',
-        explanation: 'A standard steel framing square has a 24" × 2" body and a 16" × 1 1/2" tongue. A speed square is a compact triangular square used to mark 90° and 45° lines and guide portable circular saw crosscuts.',
+        hint: 'Cutting, Shaping, Striking, and Fastening/Gripping.',
+        explanation: 'Chapter 3 organizes basic carpentry hand tools into four functional categories: Cutting (saws, chisels, knives), Shaping (planes, rasps, sandpaper), Striking (hammers, mallets, nail sets), and Fastening/Gripping (screwdrivers, wrenches, pliers, clamps).',
         variants: [
           {
-            question: 'What are the exact dimensions of a standard framing square’s body and tongue, and which square doubles as a circular saw crosscut guide?',
+            question: 'What are the four main categories of carpentry hand tools covered in Chapter 3?',
             options: [
-              'Body: 24" × 2", Tongue: 16" × 1 1/2"; the triangular Speed Square guides circular saw crosscuts',
-              'Body: 16" × 2", Tongue: 12" × 1"; the Sliding T-Bevel guides circular saw crosscuts',
-              'Body: 36" × 3", Tongue: 24" × 2"; the Compass guides circular saw crosscuts',
-              'Body: 12" × 1", Tongue: 8" × 1"; the Chalk Box guides circular saw crosscuts'
+              'Cutting, shaping, striking, and fastening/gripping',
+              'Corded, cordless, pneumatic, and hydraulic',
+              'Measuring, staining, gluing, and painting',
+              'Framing, roofing, plumbing, and electrical'
             ],
             correctIndex: 0
           },
           {
-            question: 'A carpenter pulls a compact triangle-shaped square from their tool pouch to mark a 45° miter line and guide a portable circular saw across a 2×4. Which tool is this?',
+            question: 'A wood chisel, a wood rasp, a claw hammer, and a bar clamp represent which four hand tool categories in order?',
             options: [
-              'Speed square',
-              'Framing square (24" body × 16" tongue)',
-              'Sliding T-bevel',
-              'Combination square'
+              'Cutting, shaping, striking, and fastening/gripping',
+              'Striking, cutting, gripping, and shaping',
+              'Shaping, fastening, cutting, and striking',
+              'Gripping, striking, shaping, and cutting'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's3_c6',
+        id: 's3_q52',
         section: 3,
-        topic: 'Sliding T-Bevel & Chalk Box',
-        dok: 2,
-        hint: 'Sliding T-bevel locks at any custom angle; Chalk box snaps long straight lines and must be rewound.',
-        explanation: 'A sliding T-bevel has an adjustable blade that locks at any custom angle to transfer angles across boards. A chalk box snaps a taut chalk-coated string for long straight lines and should be rewound immediately to recoat the string and avoid trip hazards.',
-        variants: [
-          {
-            question: 'Which tool transfers custom angles like 32° across multiple rafters, and why rewind a chalk box string immediately after snapping?',
-            options: [
-              'Sliding T-bevel transfers custom angles; rewinding prevents trip hazards and recoats the string with powdered chalk',
-              'Speed square transfers custom angles; rewinding prevents the metal box from rusting',
-              'Compass transfers custom angles; rewinding measures the length of the line',
-              'Framing square transfers custom angles; rewinding sharpens the string'
-            ],
-            correctIndex: 0
-          },
-          {
-            question: 'You need to snap a 12-foot straight reference line across subfloor panels and then copy an odd 37° stair angle onto five stringers. Which two Chapter 2 tools should you grab?',
-            options: [
-              'Chalk box (chalk line) and sliding T-bevel',
-              'Compass and framing square',
-              'Combination square and nail set',
-              'Speed square and wood rasp'
-            ],
-            correctIndex: 0
-          }
-        ]
-      },
-      {
-        id: 's3_c7',
-        section: 3,
-        topic: '4 Categories & Crosscut Saw',
+        topic: 'Q52 · Claw Hammer Face vs. Cheeks',
         dok: 1,
-        hint: 'Cutting, Shaping, Striking, Fastening/Gripping. Crosscut saws cut ACROSS the grain!',
-        explanation: 'Carpenters group hand tools into four categories: Cutting, Shaping, Striking, and Fastening/Gripping. A crosscut saw has beveled knife-like teeth designed to slice cleanly across the wood grain (unlike a rip saw, which cuts with the grain).',
+        hint: 'Strike nails only with the hardened face—never the thinner side cheeks!',
+        explanation: 'Always strike nails squarely with the claw hammer’s hardened striking face. Never strike nails or objects with the thinner side cheeks of the hammer head, which are not hardened for impact and can dent, crack, or chip.',
         variants: [
           {
-            question: 'What are the four main categories of carpentry hand tools, and which handsaw is designed to cut across the wood grain?',
+            question: 'Which part of a claw hammer should be used to strike nails, and why must you never strike with the side cheeks?',
             options: [
-              'Cutting, shaping, striking, and fastening/gripping; the crosscut saw cuts across the grain',
-              'Corded, cordless, pneumatic, and hydraulic; the rip saw cuts across the grain',
-              'Measuring, sanding, painting, and gluing; the coping saw cuts across the grain',
-              'Framing, roofing, plumbing, and electrical; the hacksaw cuts across the grain'
+              'Strike only with the hardened face; the thinner side cheeks are not hardened for impact and can dent or crack',
+              'Strike with the side cheeks in tight spaces; the face is only for pulling nails',
+              'Strike with the claw poll; the face is made of soft aluminum',
+              'Any part of the steel head can strike nails or cold chisels equally safely'
             ],
             correctIndex: 0
           },
           {
-            question: 'How does a crosscut handsaw differ from a rip handsaw in carpentry work?',
+            question: 'A student turns a claw hammer sideways to tap a nail in a tight corner using the flat side (cheek) of the head. Why is this incorrect?',
             options: [
-              'A crosscut saw is designed to sever wood fibers across the grain, whereas a rip saw cuts lengthwise parallel to the grain',
-              'A crosscut saw is only for metal pipes, whereas a rip saw is for plywood',
-              'A crosscut saw is a striking tool, whereas a rip saw is a shaping tool',
-              'There is no difference in tooth design or cutting direction'
+              'Only the hardened face is designed to absorb impact—striking with the thinner side cheeks can damage or fracture the hammer head',
+              'The side cheeks are magnetized and pull nails out',
+              'Using the cheek bends the wooden or fiberglass handle',
+              'The side cheeks are only for striking hardened steel cold chisels'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's3_c8',
+        id: 's3_q53',
         section: 3,
-        topic: 'Rasp, Sandpaper & Sanding Block',
+        topic: 'Q53 · Hand Screw Clamp Feature',
         dok: 2,
-        hint: 'Rough shape with a wood rasp → coarse grit → fine grit wrapped around a sanding block for flat surfaces.',
-        explanation: 'A wood rasp removes wood rapidly for rough shaping. Sandpaper progresses from coarse grit (large granules, fast removal) to fine grit (small granules, smooth finish) and is wrapped around a sanding block on flat boards to keep pressure even.',
+        hint: 'Two wooden jaws on dual threaded rods that can angle independently to clamp odd shapes or non-parallel surfaces.',
+        explanation: 'A wooden hand screw clamp uses two hardwood jaws connected by dual threaded steel spindles, allowing the jaws to angle independently so they can grip odd shapes or non-parallel surfaces without marring the wood.',
         variants: [
           {
-            question: 'Why wrap sandpaper around a sanding block on flat boards, and what is the proper progression from rough shaping to final smoothness?',
+            question: 'What unique feature makes a wooden hand screw clamp ideal for holding odd shapes or non-parallel surfaces?',
             options: [
-              'A sanding block maintains even pressure without finger grooves; progress from wood rasp → coarse sandpaper → fine sandpaper',
-              'A sanding block keeps your hands warm; progress from fine sandpaper → wood rasp → coarse sandpaper',
-              'A sanding block turns coarse paper into fine paper; sand across the grain with bare fingertips',
-              'Sandpaper cannot tear without a block; use a nail set before rough shaping'
+              'Its two wooden jaws are mounted on dual threaded rods that can angle independently to match tapered or angled workpieces',
+              'It uses a pneumatic air piston to crush softwood edges',
+              'It has jagged steel teeth that bite into angled metal pipes',
+              'It automatically locks at 90 degrees only'
             ],
             correctIndex: 0
           },
           {
-            question: 'How does sandpaper grit size affect wood removal, and why avoid sanding a flat tabletop with bare fingers?',
+            question: 'You need to glue two tapered, non-parallel chair parts together without denting the soft wood. Which clamp from Chapter 3 is specifically built for this?',
             options: [
-              'Coarse grit (larger granules) removes stock faster while fine grit (smaller granules) leaves a smoother finish; bare fingers create uneven grooves',
-              'Smaller granules remove wood faster than larger granules; bare fingers polish the grain too shiny',
-              'All sandpaper has identical granule sizes; bare fingers leave static shocks',
-              'Coarse grit is only used after staining; sanding blocks scratch flat surfaces'
+              'A wooden hand screw clamp (whose dual threaded spindles adjust the wooden jaws to match non-parallel angles)',
+              'A small cast-iron C-clamp',
+              'A 6-foot steel pipe clamp',
+              'A spring clothespin clamp'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's3_c9',
+        id: 's3_q54',
         section: 3,
-        topic: 'Hammer Face, Nail Set & Clamps',
+        topic: 'Q54 · Nail Set Cupped Tip',
         dok: 2,
-        hint: 'Strike with the hardened face (never cheeks!), recess finish nails with a nail set, clamp odd shapes with hand screw clamps.',
-        explanation: 'Strike nails only with the claw hammer’s hardened face (never the thinner cheeks or against hardened steel). Use a cupped-tip nail set to drive finish nails below the surface, and use wooden-jawed hand screw clamps for odd or non-parallel shapes.',
+        hint: 'Its cupped tip is slightly smaller than the nail head so it stays centered without slipping and drives the nail just below the surface.',
+        explanation: 'A nail set has a tapered steel body with a cupped tip slightly smaller than the finish nail head so it stays centered on the nail without slipping off and drives the head slightly below the wood surface for wood filler.',
         variants: [
           {
-            question: 'Which part of a claw hammer strikes nails, what does a nail set do, and which clamp holds odd or non-parallel shapes?',
+            question: 'How is the tip of a nail set shaped, and what is its exact purpose in finish carpentry?',
             options: [
-              'The hardened face strikes nails; a nail set recesses nail heads below the wood surface; hand screw clamps hold odd/non-parallel shapes',
-              'The side cheeks strike nails; a nail set pulls bent nails; C-clamps are only for round pipes',
-              'The claws strike finish nails; a nail set drills pilot holes; bar clamps angle independently for odd shapes',
-              'Any part of the head strikes cold chisels; a nail set measures nail diameter; socket wrenches clamp odd shapes'
+              'A cupped tip slightly smaller than the nail head so it stays centered without slipping and drives finish nails slightly below the wood surface',
+              'A sharp chisel point used to split wood before nailing',
+              'A wide flat pad used to pull bent nails out of framing lumber',
+              'A magnetic Phillips tip used to drive drywall screws'
             ],
             correctIndex: 0
           },
           {
-            question: 'A student is assembling angled, non-parallel chair legs and installing finish trim nails that need to be recessed for wood filler. Which two Chapter 3 tools are best suited for these tasks?',
+            question: 'Why do you choose a nail set whose cupped tip is slightly smaller than the head of the finish nail you are setting?',
             options: [
-              'Hand screw clamp (dual wooden jaws) and a cupped-tip nail set',
-              'C-clamp and a wood rasp',
-              'Socket wrench and a cold chisel',
-              'Pipe clamp and the cheek of a claw hammer'
+              'So the cupped tip seats squarely on the nail head without slipping off and recessing a larger dent into the surrounding wood',
+              'So the nail head fits completely inside the hollow handle',
+              'So you can strike it with the side cheek of a claw hammer',
+              'So it leaves the nail head sticking 1/4 inch above the trim'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's3_c10',
+        id: 's3_q55',
         section: 3,
-        topic: 'Double-Insulated vs. Grounded',
+        topic: 'Q55 · Chisel Mortise & Sanding Block',
+        dok: 3,
+        hint: 'Clamp the board, keep both hands behind the chisel pointing away, and wrap fine sandpaper around a sanding block.',
+        explanation: 'When paring a hinge mortise, clamp the workpiece, keep both hands behind the cutting edge, and point the chisel away from your body. When finish-sanding a flat tabletop, wrap fine sandpaper around a sanding block to maintain even pressure and avoid finger grooves.',
+        variants: [
+          {
+            question: 'You are paring a hinge mortise with a wood chisel and then finish-sanding a flat tabletop. Which combination of Chapter 3 practices is required?',
+            options: [
+              'Clamp the work with both hands behind the chisel pointing away from your body; wrap fine sandpaper around a sanding block for flat surfaces',
+              'Hold the board in your lap while chiseling toward yourself; sand the tabletop with bare fingertips using coarse grit',
+              'Carry the chisel in your pocket between cuts; use a wood rasp for final tabletop smoothing',
+              'Strike the plastic chisel handle with a steel ball-peen hammer; sand across the grain only'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Why must you wrap sandpaper around a sanding block on a flat tabletop instead of pressing with bare fingers?',
+            options: [
+              'A sanding block distributes pressure evenly across the flat surface so your fingers do not dig uneven grooves into the wood',
+              'Sandpaper will not cut wood unless backed by rubber or cork',
+              'Sanding blocks turn coarse 60-grit paper into fine 220-grit paper',
+              'Using a block lets you sand across the grain without leaving scratches'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_q56',
+        section: 3,
+        topic: 'Q56 · Double-Insulated vs. Grounded Plugs',
         dok: 1,
-        hint: '2 prongs = double-insulated plastic housing; 3 prongs = internal ground wire connected to third prong.',
-        explanation: 'Double-insulated power tools have a two-pronged plug and non-conductive housing layers. Grounded power tools have a three-pronged plug with an internal ground wire routing fault current safely to ground.',
+        hint: '2-pronged plug = double-insulated; 3-pronged plug = internally grounded.',
+        explanation: 'Double-insulated electric power tools have a two-pronged plug and non-conductive housing layers. Grounded power tools have a three-pronged plug with an internal ground wire routing fault current safely to ground.',
         variants: [
           {
-            question: 'How can you tell the difference between a double-insulated electric power tool and a grounded power tool by looking at the plug?',
+            question: 'How can you distinguish a double-insulated electric power tool from a grounded power tool by inspecting its plug?',
             options: [
               'A double-insulated tool has a two-pronged plug; a grounded tool has an internal ground wire and a three-pronged plug',
               'A double-insulated tool has a three-pronged plug; a grounded tool has a two-pronged plug',
-              'Both types always require four-pronged twist-lock plugs',
+              'Both types always use four-pronged twist-lock plugs',
               'Double-insulated tools run only on compressed air'
             ],
             correctIndex: 0
           },
           {
-            question: 'You inspect two corded tools in Chapter 4: a jigsaw with a 2-prong plug and a circular saw with a 3-prong plug. What electrical protection does each plug indicate?',
+            question: 'You check the cords on two Chapter 4 power tools: a saber saw with a 2-prong plug and a circular saw with a 3-prong plug. What electrical safety design does each plug indicate?',
             options: [
-              'The 2-prong jigsaw is double-insulated; the 3-prong circular saw is internally grounded',
-              'The 2-prong jigsaw is grounded; the 3-prong circular saw is battery-powered',
-              'The 3-prong plug is missing its ground pin and must be tagged out',
-              'Both tools can safely be used standing in puddles'
+              'The 2-prong saber saw is double-insulated; the 3-prong circular saw is internally grounded',
+              'The 2-prong saber saw is grounded; the 3-prong circular saw is cordless',
+              'The 3-prong plug is defective and must have its third pin removed',
+              'Both plugs are rated for standing in wet puddles'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's3_c11',
+        id: 's3_q57',
         section: 3,
-        topic: 'Circular Saw & Miter Saw Rules',
+        topic: 'Q57 · Saber Saw (Jigsaw) Identification',
+        dok: 1,
+        hint: 'Uses a narrow blade moving rapidly up and down to cut curves, circles, and interior cutouts.',
+        explanation: 'A saber saw (commonly called a jigsaw) drives a narrow reciprocating blade rapidly up and down, making it ideal for cutting tight curves, circles, and interior cutouts in lumber and sheet goods.',
+        variants: [
+          {
+            question: 'Which portable power saw uses a narrow blade moving rapidly up and down to cut interior cutouts and tight curves?',
+            options: [
+              'Saber saw (jigsaw)',
+              'Power miter saw',
+              'Portable circular saw',
+              'Radial arm saw'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'After drilling a starter hole inside a plywood panel, which Chapter 4 cutting tool do you insert into the hole to saw out a curved interior opening?',
+            options: [
+              'Saber saw (jigsaw)',
+              'Power miter saw',
+              'Router with a flush-trim bit',
+              'Crosscut handsaw'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_q58',
+        section: 3,
+        topic: 'Q58 · Power Miter Saw Arrow & Cut Rules',
         dok: 2,
-        hint: 'Circular saw: cord behind, support stock so kerf doesn’t pinch. Miter saw: blade arrow clockwise, crosscuts only!',
-        explanation: 'On a portable circular saw, inspect wood for nails, support boards so the kerf cannot pinch, and keep the cord behind the saw. On a power miter saw, verify the blade arrow points clockwise and make crosscuts/angles only (never rip cuts).',
+        hint: 'The directional arrow on the blade must point clockwise, and the saw is used for crosscuts/angles only (never rip cuts).',
+        explanation: 'When installing a blade on a power miter saw, verify that the directional arrow on the blade points clockwise (matching arbor rotation), and use the machine strictly for crosscuts and miter/bevel angles—never rip cuts.',
         variants: [
           {
-            question: 'Which two critical setup rules apply to a power miter saw, and where must the cord stay on a portable circular saw?',
+            question: 'Which two critical rules apply to blade installation and cut types on a power miter saw?',
             options: [
-              'Miter saw: blade arrow points clockwise and crosscuts/angles only (no ripping); Circular saw: keep the cord behind the saw',
-              'Miter saw: blade arrow points counter-clockwise and used for ripping; Circular saw: drape the cord across the workbench',
-              'Miter saw: pin the guard open for visibility; Circular saw: set down while coasting',
-              'Miter saw: hold stock freehand off the table; Circular saw: pinch the kerf tight'
+              'The arrow on the blade must point clockwise, and the saw is used for crosscuts and angled cuts only (never rip cuts)',
+              'The arrow on the blade must point counter-clockwise, and it is ideal for ripping long boards lengthwise',
+              'Any blade direction works as long as the guard is pinned open',
+              'Rip cuts are allowed if you remove the fence first'
             ],
             correctIndex: 0
           },
           {
-            question: 'A student wants to rip a 6-foot-long 2×6 lengthwise on the power miter saw. Why is this a severe safety violation, and what tool should be used instead?',
+            question: 'Before tightening the arbor bolt on a newly installed power miter saw blade, what direction must the arrow printed on the blade face—and what type of cut is forbidden on this machine?',
             options: [
-              'Miter saws are strictly for crosscuts/angles and ripping can violently throw the board; use a properly supported portable circular saw (or table saw) instead',
-              'Miter saws only cut metal; use a saber saw instead',
-              'Miter saw blades spin counter-clockwise; use a wood chisel instead',
-              '2×6 boards are too narrow for a miter saw; use a router instead'
+              'The arrow must point clockwise; lengthwise rip cuts are strictly forbidden',
+              'The arrow must point counter-clockwise; 45-degree miter cuts are forbidden',
+              'The arrow must point straight up; crosscuts are forbidden',
+              'The arrow must point toward the fence; bevel cuts are forbidden'
             ],
             correctIndex: 0
           }
         ]
       },
       {
-        id: 's3_c12',
+        id: 's3_q59',
         section: 3,
-        topic: 'Saber Saw (Jigsaw) & Router',
-        dok: 3,
-        hint: 'Jigsaw cuts interior curves (check trigger lock is off before plugging in); Router shapes edges (hold both handles for startup torque!).',
-        explanation: 'A saber saw (jigsaw) cuts curves and interior cutouts—always check that the trigger lock is released before plugging in. A router uses a vertical spinning bit for edge profiles and grooves—tighten the collet with wrenches and hold firmly with both hands during startup/shutdown.',
+        topic: 'Q59 · Router Collet & Startup Torque',
+        dok: 2,
+        hint: 'Tighten the collet securely with proper wrenches, and hold both handles firmly during startup and shutdown torque.',
+        explanation: 'Before plugging in a router, tighten the collet nut securely with the proper wrenches so the bit cannot slip out at 20,000+ RPM, and grip both handles firmly when turning the switch on or off to resist motor startup/shutdown torque.',
         variants: [
           {
-            question: 'You need to cut a circular speaker hole inside a plywood panel and round over its inside edge. Which two Chapter 4 tools do you use, and what key safety check applies to each?',
+            question: 'How must a router bit be secured in the collet, and why must you hold the router firmly with both hands during startup and shutdown?',
             options: [
-              'Saber saw (verify trigger lock is released before plugging in) to cut the curve, then router (tighten collet with wrenches & hold both hands against startup torque) to shape the edge',
-              'Power miter saw to plunge the circle, then portable circular saw to round the edge',
-              'Router to cut out the circle freehand with one hand, then saber saw with trigger locked on',
-              'Circular saw to cut the tight circle, then miter saw with blade arrow counter-clockwise'
+              'Tighten the collet securely with the proper wrenches; hold both handles firmly to resist sudden motor torque twist at startup and shutdown',
+              'Hand-tighten the collet only; hold with one hand so your other hand can guide the cord',
+              'Tap the bit in with a claw hammer; lay the router on its side when flipping the switch',
+              'Use pliers on the bit flutes; start the router with the bit pressed into the wood'
             ],
             correctIndex: 0
           },
           {
-            question: 'Why must you hold a router firmly with both hands when flipping the switch on or off, and check the trigger lock on a saber saw before plugging it in?',
+            question: 'Why does Coach Brest require you to grip both handles tightly on a portable router the moment you flip the power switch on or off?',
             options: [
-              'Router motor torque can twist the tool suddenly in your hands, and an engaged jigsaw trigger lock causes immediate unexpected startup when plugged in',
-              'Routers have no on/off switch and must be unplugged, while jigsaws only cut straight lines',
-              'Holding with both hands keeps the router cord cool, and the jigsaw trigger lock adjusts blade speed',
-              'Router startup torque pushes the bit upward, and jigsaw blades spin clockwise'
+              'The high-RPM motor produces strong rotational torque that can twist the router suddenly in your hands',
+              'Routers vibrate sideways until the collet warms up',
+              'Releasing one handle automatically reverses the bit spin',
+              'Both handles must be squeezed to open the blade guard'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_q60',
+        section: 3,
+        topic: 'Q60 · Damaged Saw & 2×6 Rip Scenario',
+        dok: 3,
+        hint: 'Tag the damaged saw "Do Not Use" & report; on the working saw, check for nails, support board so kerf won’t pinch, keep cord behind, and use two hands.',
+        explanation: 'Tag the damaged saw "Do Not Use" and report it immediately. With a working circular saw: inspect the 2×6 for nails, support the board so the kerf cannot pinch the blade, keep the power cord behind the saw, and guide with two hands.',
+        variants: [
+          {
+            question: 'You pick up a portable circular saw with a cracked housing to rip a 6-foot 2×6. After tagging the damaged saw "Do Not Use" and getting a good saw, what safe rip-cut setup must you follow?',
+            options: [
+              'Inspect the 2×6 for nails, support the board so the kerf will not pinch the blade, keep the cord behind the saw, and guide with two hands',
+              'Support the 2×6 only at the two far ends so the middle sags, drape the cord over your shoulder, and guide with one hand',
+              'Pin the lower blade guard open, set the blade 2 inches deeper than the 2×6, and pull the saw backward',
+              'Rip the 6-foot 2×6 on the power miter saw instead'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'When ripping a 6-foot-long 2×6 with a portable circular saw, why must you support the stock properly so the kerf stays open and keep the cord behind the saw?',
+            options: [
+              'A pinching kerf binds the spinning blade and causes violent kickback, while keeping the cord behind prevents cutting through the power cord',
+              'Supporting the board keeps sawdust from entering the motor vents, and the cord acts as a rip fence',
+              'Pinching the kerf helps brake the blade at the end of the cut',
+              'Keeping the cord behind increases the blade RPM'
             ],
             correctIndex: 0
           }
@@ -1539,34 +2252,34 @@
 
     /**
      * ============================================================================
-     * QUICK-REFERENCE CHEAT SHEET CONTENT (ALIGNED TO THE 3 STUDY GUIDES)
+     * QUICK-REFERENCE CHEAT SHEET CONTENT (ALIGNED TO ALL 60 CONCEPTS)
      * ============================================================================
      */
     const CHEAT_SHEETS = {
       1: `
         <div class="space-y-4">
           <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl">
-            <h4 class="font-extrabold text-walnut-900">Unit 1: General Shop, Hand &amp; Portable Power Tools</h4>
+            <h4 class="font-extrabold text-walnut-900">Unit 1: General Shop, Hand &amp; Portable Power Tools (Q1–Q5)</h4>
             <ul class="list-disc pl-5 mt-1.5 space-y-1 text-stone-700">
-              <li><strong>PPE &amp; Gloves:</strong> Always wear ANSI safety glasses. <strong>Never wear gloves</strong> near rotating machinery (drill press, saws, jointer, router).</li>
-              <li><strong>Compressed Air:</strong> <strong>Never</strong> use compressed air to blow dust off clothing or skin—use a brush or shop vacuum.</li>
-              <li><strong>Dull Tools &amp; Power Disconnect:</strong> Keep chisels sharp (dull tools slip!). Always <strong>unplug or remove the battery</strong> before changing blades/bits, and wait for full stop before setting tools down.</li>
+              <li><strong>Compressed Air (Q1):</strong> <strong>Never</strong> use compressed air to clean dust off clothing or skin—use a brush or shop vacuum.</li>
+              <li><strong>Disconnect Power (Q2):</strong> Always <strong>unplug or remove the battery</strong> before changing blades, bits, or sanding pads.</li>
+              <li><strong>Dull Tools &amp; Startup/Stop (Q3–Q5):</strong> Keep chisels sharp (dull edges require extra force and slip!). Start tools clear of stock, wait for a complete stop before setting down, never leave sharp edges buried under shavings, and never carry tools by the cord.</li>
             </ul>
           </div>
           <div class="bg-stone-50 border border-stone-200 p-3.5 rounded-xl">
-            <h4 class="font-extrabold text-walnut-900">Unit 2: Table Saw, Miter Saw &amp; Radial Arm Saw</h4>
+            <h4 class="font-extrabold text-walnut-900">Unit 2: Table Saw, Compound Miter Saw &amp; Radial Arm Saw (Q6–Q10)</h4>
             <ul class="list-disc pl-5 mt-1.5 space-y-1 text-stone-700">
-              <li><strong>Table Saw:</strong> Use riving knife/splitter + blade guard + anti-kickback pawls. <strong>Never trap a cutoff</strong> between the blade and rip fence.</li>
-              <li><strong>Compound Miter Saw:</strong> Never cross arms over the blade line; keep saw head down until blade stops spinning completely.</li>
-              <li><strong>Radial Arm Saw:</strong> Feed properly so the blade does not climb onto the board and self-feed toward you.</li>
+              <li><strong>Table Saw (Q6, Q8):</strong> Riving knife/splitter keeps the kerf from pinching the rear of the blade. <strong>Never trap a cutoff</strong> between the blade and rip fence during a crosscut.</li>
+              <li><strong>Compound Miter Saw (Q7, Q10):</strong> Keep saw head down until blade stops completely before raising. Never cross arms over the blade line or trap cutoffs against a stop-block.</li>
+              <li><strong>Radial Arm Saw (Q9):</strong> Incorrect feed direction lets the blade climb onto the board and self-feed rapidly toward you.</li>
             </ul>
           </div>
           <div class="bg-stone-50 border border-stone-200 p-3.5 rounded-xl">
-            <h4 class="font-extrabold text-walnut-900">Units 3 &amp; 4: Band Saw, Jointer, Planer, Drill Press, Sander &amp; Router Table</h4>
+            <h4 class="font-extrabold text-walnut-900">Units 3 &amp; 4: Band Saw, Jointer, Planer, Drill Press, Sander &amp; Router Table (Q11–Q20)</h4>
             <ul class="list-disc pl-5 mt-1.5 space-y-1 text-stone-700">
-              <li><strong>Band Saw:</strong> Set upper guide close to stock (1/8"–1/4"); make <strong>relief cuts</strong> before tight curves.</li>
-              <li><strong>Jointer vs. Planer:</strong> Jointer flattens a face &amp; squares an edge (infeed → outfeed with push blocks). Planer makes opposite face parallel at uniform thickness.</li>
-              <li><strong>Drill Press / Disc Sander / Router Table:</strong> Remove drill chuck key immediately; sand on the <strong>downward-moving side</strong> of disc sander; feed <strong>against bit rotation</strong> (no climb cutting) on router table.</li>
+              <li><strong>Band Saw (Q11, Q13):</strong> Set upper guide close to stock (1/8"–1/4"); make <strong>relief cuts</strong> before tight curves so waste falls away without twisting the blade.</li>
+              <li><strong>Jointer &amp; Planer (Q12, Q14, Q15):</strong> Jointer flattens a face &amp; squares an edge (use push blocks, keep hands off cutterhead, shift pressure to outfeed table). Planer makes opposite face parallel—joint warped boards flat first!</li>
+              <li><strong>Drill Press / Disc Sander / Router Table (Q16–Q20):</strong> Never wear gloves at drill press, remove chuck key immediately, clamp small blocks in a vise, and let chuck coast to stop. Sand on the <strong>downward-moving side</strong> of disc sander (upward side lifts/throws stock). Feed <strong>against bit rotation</strong> on router table (climb cutting grabs/yanks stock).</li>
             </ul>
           </div>
         </div>
@@ -1574,17 +2287,15 @@
       2: `
         <div class="space-y-4">
           <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl">
-            <h4 class="font-extrabold text-walnut-900">Exact Shop Setup Numbers &amp; Sizing Rules</h4>
+            <h4 class="font-extrabold text-walnut-900">Machine Sizing &amp; Exact Shop Setup Numbers (Q21–Q36)</h4>
             <ul class="list-disc pl-5 mt-1.5 space-y-1 text-stone-700">
-              <li><strong>Jointer &amp; Planer Size:</strong> Length of knives in cutterhead (max stock width).</li>
-              <li><strong>Table &amp; Radial Arm Saw Size:</strong> Largest diameter blade that fits the arbor.</li>
-              <li><strong>Jointer Specs:</strong> Max depth = <strong>1/16"</strong> (adjust <em>infeed table</em>); cutterhead revolves <strong>toward infeed table</strong>.</li>
-              <li><strong>Saw Protrusions &amp; Zones:</strong> Table saw = <strong>1/8"–1/4"</strong> above stock; Radial arm saw = <strong>1/16"</strong> below stock with <strong>6" hand margin</strong>; Max <strong>1 student</strong> in safety zone.</li>
-              <li><strong>Planer Min Length:</strong> Distance between centers of infeed and outfeed feed rollers.</li>
+              <li><strong>Sizing (Q21–Q22):</strong> Jointer &amp; Planer = length of knives in cutterhead (max board width). Table &amp; Radial Arm Saw = largest blade diameter on arbor.</li>
+              <li><strong>Jointer Specs (Q23–Q24, Q29, Q32, Q39):</strong> Cutterhead revolves <strong>toward infeed table</strong>; max depth = <strong>1/16"</strong> (adjust <em>infeed table</em>); stand to side of infeed table with 90° fence close; 6" jointer max width = 6", min safe length = 12".</li>
+              <li><strong>Saws &amp; Planer Specs (Q25–Q28, Q30–Q31, Q35–Q36):</strong> Table saw blade = <strong>1/8"–1/4"</strong> above stock; use anti-kickback pawls &amp; push sticks on narrow rips. Radial arm saw = <strong>1/16"</strong> below stock into kerf with <strong>6" hand margin</strong>. Planer min length = center-to-center distance between feed rollers. Max <strong>1 student</strong> in safety zone; turn off &amp; stop completely before adjustments.</li>
             </ul>
           </div>
           <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl">
-            <h4 class="font-extrabold text-emerald-950">The Seven Steps of Milling Lumber (Exact Order)</h4>
+            <h4 class="font-extrabold text-emerald-950">The Seven Steps of Milling Lumber (Q37–Q38)</h4>
             <ol class="list-decimal pl-5 mt-1.5 space-y-1 text-stone-800 font-medium">
               <li>Cut to <strong>rough length</strong> on the <strong>Radial Arm Saw</strong></li>
               <li><strong>Joint one face flat</strong> on the <strong>Jointer</strong></li>
@@ -1596,33 +2307,33 @@
             </ol>
           </div>
           <div class="bg-stone-50 border border-stone-200 p-3.5 rounded-xl">
-            <h4 class="font-extrabold text-walnut-900">Ruler Reading &amp; Reduction</h4>
-            <p class="text-stone-700 mt-1">Tick lengths longest to shortest: <strong>Whole Inch &gt; 1/2" &gt; 1/4" &gt; 1/8" &gt; 1/16"</strong>. Always reduce even sixteenths (e.g., 4 10/16" = <strong>4 5/8"</strong>).</p>
+            <h4 class="font-extrabold text-walnut-900">Fractional Ruler Math (Q33–Q34, Q40)</h4>
+            <p class="text-stone-700 mt-1">Line lengths longest to shortest: <strong>Whole Inch &gt; 1/2" &gt; 1/4" &gt; 1/8" &gt; 1/16"</strong>. Reduce even sixteenths (4 10/16" = <strong>4 5/8"</strong>). Subtracting 2 13/16" from 6" (5 16/16" − 2 13/16") = <strong>3 3/16"</strong>.</p>
           </div>
         </div>
       `,
       3: `
         <div class="space-y-4">
           <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl">
-            <h4 class="font-extrabold text-walnut-900">Chapter 1: Safety on the Jobsite</h4>
+            <h4 class="font-extrabold text-walnut-900">Chapter 1: Safety on the Jobsite (Q41–Q45)</h4>
             <ul class="list-disc pl-5 mt-1.5 space-y-1 text-stone-700">
-              <li><strong>Hazard</strong> (may cause harm) → <strong>Accident</strong> (unplanned event) → <strong>Injury</strong> (physical harm).</li>
-              <li><strong>#1 Cause:</strong> Carelessness/overconfidence on familiar tasks. Lift with <strong>knees</strong>, not back.</li>
-              <li><strong>Defective Tools &amp; Emergencies:</strong> Tag broken tools <strong>"Do Not Use"</strong> &amp; tell teacher. Emergency: (1) Check hazards, (2) Report/911, (3) Keep bystanders back.</li>
+              <li><strong>Definitions (Q41):</strong> <strong>Hazard</strong> (may cause harm) → <strong>Accident</strong> (unplanned event) → <strong>Injury</strong> (physical harm).</li>
+              <li><strong>Lifting &amp; Overconfidence (Q42–Q43):</strong> Bend at <strong>knees</strong>, back straight, load close. Repeating familiar tasks causes overconfidence/carelessness.</li>
+              <li><strong>Emergencies &amp; Hazards (Q44–Q45):</strong> Serious injury: (1) Check hazards, (2) Report/911, (3) Keep bystanders back. Clean unmarked spills, reroute aisle cords, and warn/report immediately.</li>
             </ul>
           </div>
           <div class="bg-stone-50 border border-stone-200 p-3.5 rounded-xl">
-            <h4 class="font-extrabold text-walnut-900">Chapter 2: Measuring Tools</h4>
+            <h4 class="font-extrabold text-walnut-900">Chapter 2: Measuring Tools (Q46–Q50)</h4>
             <ul class="list-disc pl-5 mt-1.5 space-y-1 text-stone-700">
-              <li><strong>Tape Measure Case Method:</strong> Blade reading + length of tape case (e.g., 31 7/16" + 3 1/4" = <strong>34 11/16"</strong>). Slow blade with index finger when retracting.</li>
-              <li><strong>Framing Square:</strong> Body = <strong>24" × 2"</strong>; Tongue = <strong>16" × 1 1/2"</strong>. <strong>Speed Square:</strong> Triangle saw guide for 90°/45°. <strong>Sliding T-Bevel:</strong> Locks at any custom angle.</li>
+              <li><strong>Squares &amp; Chalk Box (Q46–Q47, Q49):</strong> Framing square = <strong>24" × 2" body</strong> &amp; <strong>16" × 1 1/2" tongue</strong>. Speed square = triangular 90°/45° circular saw guide. Rewind chalk box immediately to avoid trips and recoat string.</li>
+              <li><strong>Tape Measure Inside Methods (Q48, Q50):</strong> Bend method (center of curve) &amp; Case method (blade + case length: 31 7/16" + 3 1/4" = <strong>34 11/16"</strong>).</li>
             </ul>
           </div>
           <div class="bg-stone-50 border border-stone-200 p-3.5 rounded-xl">
-            <h4 class="font-extrabold text-walnut-900">Chapters 3 &amp; 4: Hand Tools &amp; Cut/Shape Power Tools</h4>
+            <h4 class="font-extrabold text-walnut-900">Chapters 3 &amp; 4: Hand Tools &amp; Cut/Shape Power Tools (Q51–Q60)</h4>
             <ul class="list-disc pl-5 mt-1.5 space-y-1 text-stone-700">
-              <li><strong>Hand Tools:</strong> 4 categories (Cutting, Shaping, Striking, Fastening/Gripping). Crosscut saw cuts <strong>across grain</strong>. Wrap sandpaper on a <strong>sanding block</strong>. Strike with hammer <strong>face</strong> (never cheeks). <strong>Hand screw clamps</strong> hold odd/non-parallel shapes.</li>
-              <li><strong>Power Tools:</strong> 2-prong = <strong>double-insulated</strong>; 3-prong = <strong>grounded</strong>. Miter saw = crosscuts/angles only (arrow clockwise). Jigsaw = curves (trigger lock off before plugging in). Router = hold both hands for startup torque.</li>
+              <li><strong>Hand Tools (Q51–Q55):</strong> 4 categories: Cutting, Shaping, Striking, Fastening/Gripping. Strike with hammer <strong>face</strong> (not cheeks). <strong>Hand screw clamps</strong> angle wooden jaws for odd/non-parallel shapes. Cupped <strong>nail set</strong> tip sits smaller than nail head. Clamp work &amp; keep hands behind chisel; use a <strong>sanding block</strong> on flat tops.</li>
+              <li><strong>Power Tools (Q56–Q60):</strong> 2-prong = <strong>double-insulated</strong>; 3-prong = <strong>grounded</strong>. Saber saw (jigsaw) = curves/interior cutouts. Power miter saw = blade arrow <strong>clockwise</strong>, crosscuts/angles only (never rip). Router = tighten collet with wrenches &amp; hold both handles for startup/shutdown torque. Tag damaged circular saw <strong>"Do Not Use"</strong>; check wood for nails, support kerf, keep cord behind, two hands.</li>
             </ul>
           </div>
         </div>
@@ -1634,7 +2345,7 @@
      * APPLICATION STATE & LOCAL STORAGE PERSISTENCE
      * ============================================================================
      */
-    const STORAGE_KEY = 'shop_coach_ai_mastery_v1';
+    const STORAGE_KEY = 'coach_brest_mastery_60_v1';
 
     let state = {
       activeSection: 1,
@@ -1642,7 +2353,7 @@
       studentName: '',
       // Per-concept tracking: { [conceptId]: { status: 'unseen'|'retry'|'mastered', attempts: number, retries: number, variantIndex: number } }
       concepts: {},
-      // Active deck queue per section: { 1: ['s1_c1', ...], 2: [...], 3: [...] }
+      // Active deck queue per section: { 1: ['s1_q1', ...], 2: [...], 3: [...] }
       queues: { 1: [], 2: [], 3: [] },
       // Currently displayed question object
       currentQuestion: null,
@@ -1726,6 +2437,10 @@
       }
     }
 
+    function escapeHtml(t) {
+      return String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" })[c]);
+    }
+
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1737,41 +2452,30 @@
 
     /**
      * ============================================================================
-     * GEMINI API INTEGRATION (LIVE AI REWORDING & HINT COACHING WITH FALLBACK)
+     * CLAUDE AI REWORDING (VIA /api/woodshop-reword) WITH BUILT-IN FALLBACK
      * ============================================================================
      */
-    async function callGeminiWithBackoff(promptText, systemInstructionText) {
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-      const payload = {
-        contents: [{ parts: [{ text: promptText }] }],
-        systemInstruction: {
-          parts: [{ text: systemInstructionText }]
-        }
-      };
-
-      const delays = [1000, 2000, 4000];
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
-          const result = await response.json();
-          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (text) return text.trim();
-          throw new Error('Empty response');
-        } catch (err) {
-          if (attempt === delays.length) return null;
-          await new Promise((res) => setTimeout(res, delays[attempt]));
-        }
+    async function callClaudeReword(concept, q) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
+        const res = await fetch('/api/woodshop-reword', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            topic: concept.topic,
+            question: q.question,
+            correctAnswer: q.correctAnswer,
+            explanation: concept.explanation
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        return null;
       }
-      return null;
     }
 
     async function requestAiRewording() {
@@ -1779,39 +2483,22 @@
       const concept = state.currentQuestion.concept;
       const loadingBanner = document.getElementById('ai-loading-banner');
       const loadingText = document.getElementById('ai-loading-text');
-      loadingText.textContent = 'Coach Brest is writing a brand-new shop scenario for this concept...';
+      loadingText.textContent = 'Coach Brest is writing a fresh reworded scenario for this concept...';
       loadingBanner.classList.remove('hidden');
 
-      const sysPrompt = `You are Coach Brest, an encouraging, safety-first high school woodshop and carpentry teacher. Rewrite the given multiple-choice question into a fresh, realistic woodshop scenario testing the exact same rule and correct answer. Return ONLY valid JSON in this exact format without markdown fences:
-{"question":"...","options":["correct option","distractor 1","distractor 2","distractor 3"]}`;
-
-      const userPrompt = `Topic: ${concept.topic}
-Original Question: ${state.currentQuestion.question}
-Correct Answer: ${state.currentQuestion.correctAnswer}
-Shop Rule Explanation: ${concept.explanation}
-Rewrite this question so the student has to think through a fresh scenario, keeping the exact same correct concept in options[0].`;
-
-      const aiResponse = await callGeminiWithBackoff(userPrompt, sysPrompt);
+      const parsed = await callClaudeReword(concept, state.currentQuestion);
       loadingBanner.classList.add('hidden');
+      if (state.answeredCurrent || state.currentQuestion.concept !== concept) return;
 
-      if (aiResponse) {
-        try {
-          const cleaned = aiResponse.replace(/```json|```/g, '').trim();
-          const parsed = JSON.parse(cleaned);
-          if (parsed.question && Array.isArray(parsed.options) && parsed.options.length === 4) {
-            const correctText = parsed.options[0];
-            const shuffled = shuffleArray(parsed.options);
-            state.currentQuestion.question = parsed.question;
-            state.currentQuestion.shuffledOptions = shuffled;
-            state.currentQuestion.correctAnswer = correctText;
-            state.currentQuestion.isReworded = true;
-            renderQuestionCard();
-            setCoachMessage(`"Here's a fresh way to look at ${concept.topic}. Read the scenario carefully and think like a carpenter!"`);
-            return;
-          }
-        } catch (e) {
-          // Fall back smoothly to built-in reworded variant
-        }
+      if (parsed && parsed.question && Array.isArray(parsed.options) && parsed.options.length === 4) {
+        const correctText = parsed.options[0];
+        state.currentQuestion.question = parsed.question;
+        state.currentQuestion.shuffledOptions = shuffleArray(parsed.options);
+        state.currentQuestion.correctAnswer = correctText;
+        state.currentQuestion.isReworded = true;
+        renderQuestionCard();
+        setCoachMessage(`"Here's a fresh way to look at ${concept.topic}. Read the scenario carefully and think like a carpenter!"`);
+        return;
       }
 
       // Deterministic Fallback: cycle to next built-in reworded variant
@@ -1833,7 +2520,6 @@ Rewrite this question so the student has to think through a fresh scenario, keep
       const hintBox = document.getElementById('hint-box');
       const hintText = document.getElementById('hint-text');
 
-      // Show built-in hint immediately for instant Chromebook responsiveness
       hintText.textContent = concept.hint;
       hintBox.classList.remove('hidden');
       setCoachMessage(`"Check the yellow hint box I just put above the question—don't guess, verify the safety rule!"`);
@@ -1960,25 +2646,26 @@ Rewrite this question so the student has to think through a fresh scenario, keep
         }
       });
 
-      // Render 12 concept pills in sidebar for active section
+      // Render 20 concept pills in sidebar for active section
       const activeConcepts = CURRICULUM_CONCEPTS.filter((c) => c.section === state.activeSection);
       const grid = document.getElementById('concept-dots-grid');
       grid.innerHTML = '';
       activeConcepts.forEach((c, idx) => {
         const st = state.concepts[c.id].status;
+        const examNum = (state.activeSection - 1) * 20 + idx + 1;
         const pill = document.createElement('div');
-        pill.title = `${idx + 1}. ${c.topic} (${st.toUpperCase()})`;
+        pill.title = `Exam Q${examNum}: ${c.topic} (${st.toUpperCase()})`;
         let colorClass = 'bg-stone-200 text-stone-600';
         if (st === 'mastered') colorClass = 'bg-emerald-500 text-white';
         if (st === 'retry') colorClass = 'bg-amber-500 text-walnut-950 font-extrabold';
         pill.className = `h-7 rounded-lg flex items-center justify-center font-mono text-xs font-bold ${colorClass} transition`;
-        pill.textContent = idx + 1;
+        pill.textContent = examNum;
         grid.appendChild(pill);
       });
 
       const remainingCount = state.queues[state.activeSection].length;
       document.getElementById('queue-remaining-pill').textContent =
-        remainingCount === 0 ? 'All 12 Mastered!' : `${remainingCount} left in queue`;
+        remainingCount === 0 ? 'All 20 Mastered!' : `${remainingCount} left in queue`;
     }
 
     function renderQuestionCard() {
@@ -1997,14 +2684,14 @@ Rewrite this question so the student has to think through a fresh scenario, keep
 
       const q = state.currentQuestion;
       const sectionNames = {
-        1: 'Part 1: Woodshop Safety',
-        2: 'Part 2: Pre-Assessment & Milling',
-        3: 'Part 3: Chapters 1–4'
+        1: 'Part 1: Woodshop Safety (Q1–Q20)',
+        2: 'Part 2: Pre-Assessment & Milling (Q21–Q40)',
+        3: 'Part 3: Chapters 1–4 (Q41–Q60)'
       };
 
       document.getElementById('q-section-tag').textContent = sectionNames[q.concept.section];
       document.getElementById('q-dok-tag').textContent = `DOK ${q.concept.dok}`;
-      document.getElementById('q-topic-label').textContent = `Topic: ${q.concept.topic}`;
+      document.getElementById('q-topic-label').textContent = `Exam ${q.concept.topic}`;
 
       const rewordBadge = document.getElementById('q-reword-badge');
       if (q.isReworded) {
@@ -2031,7 +2718,7 @@ Rewrite this question so the student has to think through a fresh scenario, keep
           <span class="w-8 h-8 rounded-lg bg-stone-100 group-hover:bg-amber-500 group-hover:text-walnut-950 font-mono font-bold text-sm text-stone-700 flex items-center justify-center shrink-0 transition">
             ${letters[i]}
           </span>
-          <span class="text-sm sm:text-base font-medium text-stone-800 pt-1 leading-snug">${optText}</span>
+          <span class="text-sm sm:text-base font-medium text-stone-800 pt-1 leading-snug">${escapeHtml(optText)}</span>
         `;
         btn.addEventListener('click', () => handleAnswerSelection(optText));
         container.appendChild(btn);
@@ -2122,7 +2809,7 @@ Rewrite this question so the student has to think through a fresh scenario, keep
         nextBtn.textContent = 'Continue to Next Section →';
       }
 
-      setCoachMessage(`"100% Mastery on Part ${sec}! Every single concept is green. Move on to the next section or claim your Midterm Mastery Certificate once all 36 concepts are complete."`);
+      setCoachMessage(`"100% Mastery on Part ${sec} (20/20)! Every single concept is green. Move on to the next section or claim your Midterm Mastery Certificate once all 60 concepts are complete."`);
     }
 
     function renderDashboard() {
