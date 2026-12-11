@@ -17,7 +17,6 @@
   },
   "dependencies": {
     "@ai-sdk/react": "^4.0.58",
-    "@anthropic-ai/sdk": "^1.20.0",
     "@azure/msal-browser": "^5.17.1",
     "@ffmpeg/ffmpeg": "^0.12.15",
     "@ffmpeg/util": "^0.12.2",

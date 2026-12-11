@@ -2452,27 +2452,66 @@
 
     /**
      * ============================================================================
-     * CLAUDE AI REWORDING (VIA /api/woodshop-reword) WITH BUILT-IN FALLBACK
+     * CLAUDE AI REWORDING (VIA CAREER-TOOLKIT /api/generate) WITH BUILT-IN FALLBACK
      * ============================================================================
      */
+    // Uses Claude through the career-toolkit server, which holds the API key.
+    const REWORD_API = 'https://career-toolkit-ruby.vercel.app/api/generate';
+
     async function callClaudeReword(concept, q) {
+      const prompt = `You are Coach Brest, an encouraging, safety-first high school woodshop and carpentry teacher.
+Rewrite this multiple-choice question as a fresh, realistic woodshop scenario that tests the exact same rule and has the same correct answer.
+
+Topic: ${concept.topic}
+Original question: ${q.question}
+Correct answer: ${q.correctAnswer}
+Shop rule: ${concept.explanation}
+
+Reply with ONLY valid JSON, no markdown fences, in exactly this shape:
+{"question":"...","options":["correct answer","wrong 1","wrong 2","wrong 3"]}
+The correct answer must be options[0]. Keep each option under 200 characters.`;
       try {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 15000);
-        const res = await fetch('/api/woodshop-reword', {
+        const timer = setTimeout(() => controller.abort(), 20000);
+        const res = await fetch(REWORD_API, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            topic: concept.topic,
-            question: q.question,
-            correctAnswer: q.correctAnswer,
-            explanation: concept.explanation
+            model: 'claude-haiku-4-5',
+            usageType: 'teaching',
+            max_tokens: 1000,
+            messages: [{ role: 'user', content: prompt }]
           }),
           signal: controller.signal
         });
+        if (!res.ok || !res.body) { clearTimeout(timer); return null; }
+        // The endpoint streams Server-Sent Events; collect the text deltas.
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buf = '';
+        let text = '';
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          const lines = buf.split('\n');
+          buf = lines.pop();
+          for (const line of lines) {
+            if (!line.startsWith('data:')) continue;
+            try {
+              const ev = JSON.parse(line.slice(5));
+              if (ev.type === 'content_block_delta' && ev.delta && ev.delta.type === 'text_delta') text += ev.delta.text;
+            } catch (e) { /* ignore keep-alives */ }
+          }
+        }
         clearTimeout(timer);
-        if (!res.ok) return null;
-        return await res.json();
+        const start = text.indexOf('{');
+        const end = text.lastIndexOf('}');
+        if (start < 0 || end <= start) return null;
+        const parsed = JSON.parse(text.slice(start, end + 1));
+        if (typeof parsed.question !== 'string' || !Array.isArray(parsed.options) || parsed.options.length !== 4) return null;
+        if (!parsed.options.every((o) => typeof o === 'string' && o.trim())) return null;
+        return parsed;
       } catch (e) {
         return null;
       }
