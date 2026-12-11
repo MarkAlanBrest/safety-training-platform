@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coach Brest — Woodshop &amp; Carpentry Mastery Trainer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            walnut: {
+              950: '#1c140d',
+              900: '#291d14',
+              800: '#3b2a1d',
+              700: '#4f3827',
+              600: '#6b4c35',
+            },
+            oak: {
+              50: '#fdfbf7',
+              100: '#f7f1e6',
+              200: '#ede0ca',
+              300: '#dfc7a3',
+            },
+            safety: {
+              amber: '#f59e0b',
+              orange: '#ea580c',
+              crimson: '#dc2626',
+              emerald: '#059669',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-oak-100 text-stone-900 font-sans min-h-screen flex flex-col selection:bg-amber-200 selection:text-stone-900">
+
+  <!-- Top Navigation & Global Mastery Bar -->
+  <header class="bg-walnut-900 text-oak-50 border-b-4 border-amber-500 shadow-lg sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Persona -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-amber-500 text-walnut-950 flex items-center justify-center shadow-inner font-extrabold text-xl shrink-0">
+          <!-- Woodshop Saw / Square SVG Icon -->
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-tight">Coach Brest</h1>
+            <span class="hidden sm:inline-block text-[11px] font-mono uppercase tracking-wider bg-walnut-700 text-amber-300 px-2 py-0.5 rounded-full border border-amber-500/30">
+              Level 1 &amp; 2 Carpentry
+            </span>
+          </div>
+          <p class="text-xs text-oak-300">Midterm Mastery Trainer</p>
+        </div>
+      </div>
+
+      <!-- Global Stats & Actions -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <!-- Streak Badge -->
+        <div class="flex items-center gap-1.5 bg-walnut-800 border border-walnut-600 px-3 py-1.5 rounded-xl" title="Current Consecutive Correct Streak">
+          <span class="text-amber-400 text-base">🔥</span>
+          <span class="text-xs text-oak-200 font-medium hidden md:inline">Streak:</span>
+          <span id="streak-count" class="font-mono font-bold text-sm text-amber-300">0</span>
+        </div>
+
+        <!-- Overall Mastery Pill -->
+        <div class="flex items-center gap-2 bg-walnut-800 border border-walnut-600 px-3 py-1.5 rounded-xl">
+          <span class="text-emerald-400 text-sm">✔</span>
+          <span class="text-xs text-oak-200 font-medium hidden sm:inline">Total Mastered:</span>
+          <span id="global-mastery-text" class="font-mono font-bold text-sm text-emerald-300">0 / 36</span>
+        </div>
+
+        <!-- Cheat Sheet Button -->
+        <button id="btn-open-cheatsheet" type="button" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-[0.98] text-walnut-950 font-bold text-xs sm:text-sm transition shadow flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span>Study Sheet</span>
+        </button>
+
+        <!-- Certificate Button (Unlocks at 36/36 or Previewable) -->
+        <button id="btn-open-cert" type="button" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-bold text-xs sm:text-sm transition shadow flex items-center gap-1.5 cursor-pointer">
+          <span>🏆</span>
+          <span class="hidden md:inline">Certificate</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Thin Global Progress Strip -->
+    <div class="w-full bg-walnut-950 h-1.5">
+      <div id="global-progress-bar" class="bg-gradient-to-r from-amber-500 via-yellow-400 to-emerald-500 h-1.5 transition-all duration-500" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 flex flex-col gap-6">
+
+    <!-- Section Selector Cards (Always visible for switching modules) -->
+    <section aria-label="Curriculum Sections" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Card 1 -->
+      <button type="button" data-section="1" class="section-tab text-left bg-white rounded-2xl p-4 border-2 border-stone-200 hover:border-amber-500 shadow-sm transition-all flex flex-col justify-between gap-3 cursor-pointer">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">Part 1 · 12 Concepts</span>
+            <h2 class="font-bold text-stone-900 text-base mt-1.5 leading-snug">Woodshop Safety &amp; Machine Guides</h2>
+          </div>
+          <span id="sec1-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 shrink-0">0/12</span>
+        </div>
+        <div class="w-full">
+          <div class="w-full bg-stone-200 rounded-full h-2 overflow-hidden">
+            <div id="sec1-bar" class="bg-emerald-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="sec1-sub" class="text-xs text-stone-500 mt-1.5">Units 1–4: Hand Tools, Saws, Jointer/Planer, Drill/Router</p>
+        </div>
+      </button>
+
+      <!-- Card 2 -->
+      <button type="button" data-section="2" class="section-tab text-left bg-white rounded-2xl p-4 border-2 border-stone-200 hover:border-amber-500 shadow-sm transition-all flex flex-col justify-between gap-3 cursor-pointer">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">Part 2 · 12 Concepts</span>
+            <h2 class="font-bold text-stone-900 text-base mt-1.5 leading-snug">Pre-Assessment &amp; Milling Sequence</h2>
+          </div>
+          <span id="sec2-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 shrink-0">0/12</span>
+        </div>
+        <div class="w-full">
+          <div class="w-full bg-stone-200 rounded-full h-2 overflow-hidden">
+            <div id="sec2-bar" class="bg-emerald-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="sec2-sub" class="text-xs text-stone-500 mt-1.5">Sizing, 1/16" Specs, 7 Milling Steps &amp; Ruler Math</p>
+        </div>
+      </button>
+
+      <!-- Card 3 -->
+      <button type="button" data-section="3" class="section-tab text-left bg-white rounded-2xl p-4 border-2 border-stone-200 hover:border-amber-500 shadow-sm transition-all flex flex-col justify-between gap-3 cursor-pointer">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">Part 3 · 12 Concepts</span>
+            <h2 class="font-bold text-stone-900 text-base mt-1.5 leading-snug">Career Connections Chapters 1–4</h2>
+          </div>
+          <span id="sec3-badge" class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 shrink-0">0/12</span>
+        </div>
+        <div class="w-full">
+          <div class="w-full bg-stone-200 rounded-full h-2 overflow-hidden">
+            <div id="sec3-bar" class="bg-emerald-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="sec3-sub" class="text-xs text-stone-500 mt-1.5">Jobsite Safety, Measuring, Hand Tools &amp; Power Tools</p>
+        </div>
+      </button>
+    </section>
+
+    <!-- Active Workbench Area (2 Columns on Desktop: Coach Panel + Question Card) -->
+    <div id="workbench-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Column: Coach Brest Persona & Queue Status (4 Cols) -->
+      <aside class="lg:col-span-4 flex flex-col gap-4">
+        <!-- Coach Brest Card -->
+        <div class="bg-walnut-900 text-oak-50 rounded-2xl p-5 shadow-md border border-walnut-700">
+          <div class="flex items-center gap-3.5 mb-3">
+            <!-- Custom SVG Carpenter Coach Avatar with CB Badge -->
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 p-0.5 shrink-0 shadow relative">
+              <div class="w-full h-full bg-walnut-950 rounded-[14px] flex items-center justify-center">
+                <svg class="w-9 h-9 text-amber-400" viewBox="0 0 36 36" fill="none">
+                  <!-- Hardhat / Cap & Friendly Face -->
+                  <path d="M7 16C7 10.5 11.5 6 18 6C24.5 6 29 10.5 29 16H7Z" fill="#F59E0B"/>
+                  <path d="M5 16H31V18.5C31 19.3 30.3 20 29.5 20H6.5C5.7 20 5 19.3 5 18.5V16Z" fill="#D97706"/>
+                  <rect x="16" y="7" width="4" height="6" rx="1" fill="#FEF3C7"/>
+                  <!-- Safety Glasses -->
+                  <rect x="9.5" y="20.5" width="7" height="4.5" rx="1.5" stroke="#38BDF8" stroke-width="1.8" fill="#0F172A"/>
+                  <rect x="19.5" y="20.5" width="7" height="4.5" rx="1.5" stroke="#38BDF8" stroke-width="1.8" fill="#0F172A"/>
+                  <line x1="16.5" y1="22.5" x2="19.5" y2="22.5" stroke="#38BDF8" stroke-width="1.8"/>
+                  <!-- Smile -->
+                  <path d="M14 28.5C15.5 30.2 20.5 30.2 22 28.5" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="absolute -bottom-1.5 -right-1.5 bg-amber-500 text-walnut-950 font-mono font-extrabold text-[10px] px-1.5 py-0.5 rounded-md border border-walnut-950 shadow">CB</span>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h3 class="font-extrabold text-base text-white">Coach Brest</h3>
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              </div>
+              <p class="text-xs text-amber-300 font-medium">Master Carpenter &amp; Shop Instructor</p>
+            </div>
+          </div>
+
+          <div id="coach-speech-bubble" class="bg-walnut-800/90 border border-walnut-600 rounded-xl p-3.5 text-sm text-oak-100 leading-relaxed">
+            "Welcome to the workbench! Pick any of the 3 Midterm sections above. If you miss a question, I'll explain why and bring that concept back reworded until you nail it 100%."
+          </div>
+
+          <!-- Coach Action Tools -->
+          <div class="mt-4 pt-3 border-t border-walnut-700 flex flex-wrap gap-2">
+            <button id="btn-ai-hint" type="button" class="flex-1 px-3 py-2 rounded-xl bg-walnut-700 hover:bg-walnut-600 active:scale-[0.98] text-amber-300 font-semibold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer border border-amber-500/30">
+              <span>💡</span>
+              <span>Coach Hint</span>
+            </button>
+            <button id="btn-ai-reword" type="button" class="flex-1 px-3 py-2 rounded-xl bg-walnut-700 hover:bg-walnut-600 active:scale-[0.98] text-sky-300 font-semibold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer border border-sky-400/30">
+              <span>🔄</span>
+              <span>Reword Question</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Section Concept Mastery Tracker -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
+          <div class="flex items-center justify-between mb-2.5">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-stone-500">Section Concept Grid</h4>
+            <span id="queue-remaining-pill" class="text-xs font-mono font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">12 left in queue</span>
+          </div>
+          <div id="concept-dots-grid" class="grid grid-cols-6 gap-2">
+            <!-- Populated dynamically with 12 concept status pills -->
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
+            <div class="flex items-center gap-3">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Mastered</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></span> Retry</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-stone-200 inline-block"></span> Unseen</span>
+            </div>
+            <button id="btn-reset-progress" type="button" class="text-stone-400 hover:text-red-600 underline cursor-pointer">Reset All</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Active Question Card OR Section Mastered Screen (8 Cols) -->
+      <section class="lg:col-span-8">
+
+        <!-- Active Quiz Card -->
+        <div id="question-card" class="bg-white rounded-2xl shadow-md border-2 border-stone-200 overflow-hidden">
+          <!-- Card Header -->
+          <div class="bg-stone-50 px-5 py-3.5 border-b border-stone-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="q-section-tag" class="text-xs font-bold text-walnut-800 bg-oak-200 px-2.5 py-1 rounded-lg">Part 1: Woodshop Safety</span>
+              <span id="q-dok-tag" class="text-xs font-mono font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg">DOK 1</span>
+              <span id="q-reword-badge" class="hidden text-xs font-bold text-amber-800 bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-lg">
+                🔄 Reworded Retry Check
+              </span>
+            </div>
+            <span id="q-topic-label" class="text-xs font-mono text-stone-500">Concept 1 of 12</span>
+          </div>
+
+          <!-- Card Body -->
+          <div class="p-5 sm:p-7">
+            <!-- Loading overlay for AI reword/hint -->
+            <div id="ai-loading-banner" class="hidden mb-4 bg-sky-50 border border-sky-200 text-sky-900 rounded-xl px-4 py-2.5 text-xs font-medium flex items-center gap-2">
+              <svg class="w-4 h-4 animate-spin text-sky-600 shrink-0" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+              </svg>
+              <span id="ai-loading-text">Coach Brest is crafting a fresh reworded scenario...</span>
+            </div>
+
+            <!-- Hint Box (if requested) -->
+            <div id="hint-box" class="hidden mb-4 bg-amber-50 border-l-4 border-amber-500 rounded-r-xl p-3.5 text-sm text-amber-950">
+              <span class="font-bold block text-xs uppercase tracking-wider text-amber-800 mb-1">💡 Coach Brest's Shop Hint</span>
+              <p id="hint-text"></p>
+            </div>
+
+            <!-- Question Text -->
+            <h3 id="question-text" class="text-lg sm:text-xl font-bold text-stone-900 leading-snug mb-6">
+              Loading question...
+            </h3>
+
+            <!-- Answer Options Container -->
+            <div id="options-container" class="flex flex-col gap-3">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Post-Answer Workbench Review Panel -->
+            <div id="review-panel" class="hidden mt-6 rounded-2xl border-2 p-5 transition-all">
+              <div class="flex items-start gap-3">
+                <div id="review-icon" class="w-9 h-9 rounded-xl flex items-center justify-center text-lg font-bold shrink-0">
+                  ✓
+                </div>
+                <div class="flex-1">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 id="review-heading" class="font-extrabold text-base">Nailed It! Concept Mastered</h4>
+                    <span id="review-status-pill" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full">MASTERED</span>
+                  </div>
+                  <p id="review-explanation" class="text-sm mt-2 leading-relaxed"></p>
+                  <div id="review-retry-note" class="hidden mt-3 text-xs font-semibold bg-white/80 rounded-lg px-3 py-2 border border-amber-300 text-amber-950">
+                    🔁 Coach Brest put a <strong>reworded version</strong> of this concept back into your practice queue so you can prove mastery before finishing this section.
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-center justify-end gap-3">
+                <button id="btn-open-cheatsheet-inline" type="button" class="hidden px-4 py-2.5 rounded-xl bg-white hover:bg-stone-100 text-stone-800 border border-stone-300 font-bold text-sm transition cursor-pointer">
+                  📖 Review Study Sheet
+                </button>
+                <button id="btn-next-question" type="button" class="px-6 py-3 rounded-xl bg-walnut-900 hover:bg-walnut-800 active:scale-[0.98] text-amber-300 font-extrabold text-sm shadow transition flex items-center gap-2 cursor-pointer">
+                  <span>Next Question</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Mastered Celebration Screen (Hidden until section reaches 12/12) -->
+        <div id="section-complete-card" class="hidden bg-white rounded-2xl shadow-md border-2 border-emerald-500 p-6 sm:p-8 text-center">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl mx-auto mb-4 shadow-inner">
+            🏅
+          </div>
+          <span class="text-xs font-mono font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+            100% Section Mastery Achieved
+          </span>
+          <h3 id="complete-title" class="text-2xl font-extrabold text-stone-900 mt-3">Part 1 Mastered!</h3>
+          <p id="complete-message" class="text-stone-600 text-sm sm:text-base max-w-xl mx-auto mt-2 leading-relaxed">
+            Outstanding work on the shop floor. You proved mastery across every single concept in this section—including conquering any missed questions on retry.
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto my-6">
+            <div class="bg-oak-50 border border-oak-200 rounded-xl p-3">
+              <div id="stat-mastered" class="font-mono font-extrabold text-xl text-emerald-700">12/12</div>
+              <div class="text-[11px] font-semibold text-stone-500 uppercase">Mastered</div>
+            </div>
+            <div class="bg-oak-50 border border-oak-200 rounded-xl p-3">
+              <div id="stat-accuracy" class="font-mono font-extrabold text-xl text-stone-900">100%</div>
+              <div class="text-[11px] font-semibold text-stone-500 uppercase">Accuracy</div>
+            </div>
+            <div class="bg-oak-50 border border-oak-200 rounded-xl p-3">
+              <div id="stat-retries" class="font-mono font-extrabold text-xl text-amber-600">0</div>
+              <div class="text-[11px] font-semibold text-stone-500 uppercase">Retries Won</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button id="btn-practice-again" type="button" class="px-5 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-sm transition cursor-pointer">
+              🔄 Practice Section Again
+            </button>
+            <button id="btn-next-section" type="button" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow transition cursor-pointer">
+              Continue to Next Section →
+            </button>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <!-- Quick Study Cheat Sheet Modal -->
+  <div id="cheatsheet-modal" class="hidden fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border-2 border-walnut-700 overflow-hidden">
+      <div class="bg-walnut-900 text-oak-50 px-5 py-4 flex items-center justify-between border-b-2 border-amber-500">
+        <div>
+          <h3 class="font-extrabold text-lg">📖 Midterm Quick-Reference Study Sheet</h3>
+          <p class="text-xs text-oak-300">Review key specs, rules, and sequences before answering</p>
+        </div>
+        <button id="btn-close-cheatsheet" type="button" class="w-9 h-9 rounded-xl bg-walnut-800 hover:bg-walnut-700 text-oak-100 font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="bg-stone-100 px-5 py-2.5 border-b border-stone-200 flex gap-2 overflow-x-auto">
+        <button type="button" data-sheet="1" class="sheet-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-walnut-900 text-amber-300 cursor-pointer shrink-0">Part 1: Shop &amp; Machine Safety</button>
+        <button type="button" data-sheet="2" class="sheet-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-700 border border-stone-300 cursor-pointer shrink-0">Part 2: Specs &amp; 7 Milling Steps</button>
+        <button type="button" data-sheet="3" class="sheet-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-700 border border-stone-300 cursor-pointer shrink-0">Part 3: Chapters 1–4 Study Guide</button>
+      </div>
+
+      <div id="cheatsheet-content" class="p-5 sm:p-6 overflow-y-auto text-sm text-stone-800 space-y-4 leading-relaxed">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Mastery Certificate Modal -->
+  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border-2 border-amber-500 overflow-hidden">
+      <div class="bg-walnut-900 text-oak-50 px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-extrabold text-base">🏆 Midterm Ready Shop Mastery Certificate</h3>
+        <button id="btn-close-cert" type="button" class="w-8 h-8 rounded-lg bg-walnut-800 hover:bg-walnut-700 text-oak-100 font-bold flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6">
+        <div class="mb-4 flex flex-col sm:flex-row gap-2">
+          <input id="student-name-input" type="text" placeholder="Enter your full name for the certificate..." class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-stone-300 focus:border-amber-500 focus:outline-none text-sm font-medium" />
+          <button id="btn-print-cert" type="button" class="px-4 py-2.5 rounded-xl bg-walnut-900 hover:bg-walnut-800 text-amber-300 font-bold text-sm cursor-pointer shrink-0">
+            🖨️ Print / Save PDF
+          </button>
+        </div>
+
+        <!-- Printable Certificate Preview -->
+        <div id="certificate-printable" class="border-8 border-double border-walnut-800 bg-oak-50 rounded-xl p-6 text-center relative">
+          <div class="text-xs font-mono uppercase tracking-widest text-amber-700 font-bold">Level 1 &amp; 2 Career Connections · Woodshop &amp; Carpentry</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-walnut-950 mt-2">Certificate of Midterm Mastery</h2>
+          <p class="text-xs text-stone-500 mt-1">Awarded to</p>
+          <div id="cert-display-name" class="text-xl sm:text-2xl font-extrabold text-emerald-800 border-b-2 border-stone-400 max-w-md mx-auto py-1.5 my-2">
+            Student Carpenter
+          </div>
+          <p class="text-xs sm:text-sm text-stone-700 max-w-lg mx-auto mt-2 leading-relaxed">
+            For demonstrating verified mastery across Woodshop &amp; Machine Safety, Lumber Milling &amp; Setup Specifications, and Career Connections Chapters 1–4.
+          </p>
+          <div class="mt-5 pt-4 border-t border-oak-200 flex items-center justify-between text-xs text-stone-600 px-2">
+            <div class="text-left">
+              <div class="font-bold text-walnut-900">Coach Brest (Shop Instructor)</div>
+              <div>Verified Mastery Status: <span id="cert-mastery-stat" class="font-mono font-bold text-emerald-700">0/36 Concepts</span></div>
+            </div>
+            <div class="text-right">
+              <div id="cert-date" class="font-mono font-bold text-stone-800"></div>
+              <div>Midterm Exam Prep</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (No window.confirm used!) -->
+  <div id="confirm-reset-modal" class="hidden fixed inset-0 z-50 bg-stone-950/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200">
+      <h4 class="font-extrabold text-lg text-stone-900">Reset All Mastery Progress?</h4>
+      <p class="text-sm text-stone-600 mt-2">This will clear your mastered concepts, streaks, and retry history across all 3 sections so you can start fresh.</p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-sm cursor-pointer">Cancel</button>
+        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm cursor-pointer">Yes, Reset Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * CURRICULUM & ADAPTIVE QUESTION BANK (36 CONCEPTS x MULTIPLE REWORDED VARIANTS)
+     * ============================================================================
+     * Each concept has:
+     *  - id: unique identifier (e.g., 's1_c1')
+     *  - section: 1, 2, or 3
+     *  - topic: short title for the concept tracker
+     *  - dok: 1, 2, or 3
+     *  - hint: helpful Coach Brest shop hint
+     *  - explanation: detailed Coach's Workbench Review explaining why the rule matters
+     *  - variants: array of 2+ distinct reworded phrasings so missed questions never repeat verbatim!
+     */
+    const CURRICULUM_CONCEPTS = [
+      // ========================================================================
+      // PART 1: WOODSHOP SAFETY & MACHINE GUIDES (12 CONCEPTS)
+      // ========================================================================
+      {
+        id: 's1_c1',
+        section: 1,
+        topic: 'Compressed Air Rule',
+        dok: 1,
+        hint: 'Think about what high-pressure air can do to wood dust resting on your shirt or skin.',
+        explanation: 'Never use compressed air to clean sawdust off clothing, hair, or skin. High-pressure air can drive splinters or dust into your eyes or force air bubbles through the skin. Always use a bench brush or shop vacuum.',
+        variants: [
+          {
+            question: 'When is it permissible to use compressed air to clean sawdust off your clothing or skin?',
+            options: [
+              'Never—compressed air must never be used to clean clothing or skin',
+              'Only at the end of the class period during cleanup',
+              'Whenever you are wearing ANSI safety glasses',
+              'Only if the air regulator is set below 50 PSI'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A classmate finishes sanding and reaches for the compressed air nozzle to blow wood dust off their hoodie and arms. What is the strict shop rule?',
+            options: [
+              'Stop them—compressed air must never be aimed at clothing or skin; use a brush or vacuum instead',
+              'It is safe as long as they close their eyes and turn their head away',
+              'It is allowed only in the finishing room away from open flames',
+              'It is safe if they hold the nozzle at least 6 inches away from their shirt'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_c2',
+        section: 1,
+        topic: 'Disconnect Power First',
+        dok: 1,
+        hint: 'Before your fingers touch a blade, bit, or sanding pad, what must happen to the power source?',
+        explanation: 'Always unplug the power cord or remove the battery pack before installing or changing blades, bits, or sandpaper. Relying only on the trigger switch leaves you vulnerable to accidental startup.',
+        variants: [
+          {
+            question: 'What is required before installing or changing a blade, bit, or abrasive pad on a portable power tool?',
+            options: [
+              'Disconnecting the power cord or removing the battery pack',
+              'Engaging the trigger lock button',
+              'Resting the tool blade-down on the workbench',
+              'Having a lab partner hold the cord steady'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'You need to swap a dull blade on a portable jigsaw. What must you do BEFORE loosening the blade clamp?',
+            options: [
+              'Unplug the jigsaw from the outlet (or remove its battery) so it cannot accidentally start',
+              'Hold the jigsaw upside down between your knees',
+              'Test the trigger once while holding the blade guard',
+              'Set the orbital action lever to zero while plugged in'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_c3',
+        section: 1,
+        topic: 'Dull Cutting Tools Hazard',
+        dok: 2,
+        hint: 'When a chisel is dull, how much force do you have to push with compared to a sharp chisel?',
+        explanation: 'A dull chisel or blade requires excessive pushing force to cut wood fibers, making it far more likely to slip suddenly into your hand or body. Keep tools sharp, clamp your work, and keep both hands behind the cutting edge.',
+        variants: [
+          {
+            question: 'Why is using a dull chisel or hand cutting tool more dangerous than using a properly sharpened one?',
+            options: [
+              'A dull cutting edge requires extra force and is much more likely to slip suddenly into your hand or body',
+              'Dull blades generate toxic fumes when rubbing against hardwood',
+              'Dull hand tools cause static electricity near sawdust',
+              'Sharpened tools do not require clamping the workpiece'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Coach Brest inspects your wood chisel and tells you to hone it before paring a hinge mortise. Why does a dull chisel increase injury risk?',
+            options: [
+              'You have to force it harder through the grain, which greatly increases the chance of a sudden, uncontrolled slip',
+              'A dull chisel can shatter into metal fragments on soft pine',
+              'Dull bevels pull your fingers forward under the handle',
+              'A dull blade cannot be held with both hands behind the edge'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_c4',
+        section: 1,
+        topic: 'Startup & Coast-Down',
+        dok: 2,
+        hint: 'Never start a saw with the teeth touching wood, and never set it down while the blade is still spinning.',
+        explanation: 'Start portable power tools with the blade or bit clear of the workpiece so the motor reaches full speed cleanly, and keep both hands on the tool until all moving parts stop completely before setting it down.',
+        variants: [
+          {
+            question: 'When operating a portable power tool, when should you start the motor and when should you set the tool down?',
+            options: [
+              'Start with the blade/bit clear of the wood, and wait until all moving parts stop completely before setting it down',
+              'Rest the blade directly on your pencil line before pulling the trigger, and set it down while coasting',
+              'Start the tool while holding the lower guard open, and unplug it before releasing the trigger',
+              'Start the motor inside the kerf and lay the saw on its side immediately after finishing'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A student finishes a circular saw cut, releases the trigger, and immediately sets the saw down on the workbench while the blade is still spinning. Why is this hazardous?',
+            options: [
+              'The coasting blade can grab the bench surface and lurch forward unpredictably, cutting cords or hands',
+              'Setting it down early drains the motor brushes',
+              'The lower blade guard only closes when the saw touches wood',
+              'It causes the arbor nut to over-tighten'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_c5',
+        section: 1,
+        topic: 'Table Saw Riving Knife',
+        dok: 1,
+        hint: 'What keeps the saw kerf from pinching the back of the spinning table saw blade?',
+        explanation: 'The riving knife (or splitter) sits directly behind the table saw blade to keep the saw kerf open, preventing the wood from pinching the rising rear teeth and causing violent kickback.',
+        variants: [
+          {
+            question: 'What is the primary safety function of the riving knife or splitter on a table saw?',
+            options: [
+              'It keeps the saw kerf from closing on the rear of the spinning blade, preventing kickback',
+              'It tilts the saw arbor for 45-degree bevel cuts',
+              'It guides boards during crosscuts instead of a miter gauge',
+              'It triggers the SawStop aluminum brake cartridge'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'When ripping a board with internal tension on a table saw, the cut slot (kerf) begins to pinch shut behind the blade. Which safety part prevents the wood from catching the back teeth and kicking back?',
+            options: [
+              'The riving knife / splitter mounted behind the blade',
+              'The bevel handwheel lock',
+              'The throat plate leveling screws',
+              'The magnetic paddle switch'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_c6',
+        section: 1,
+        topic: 'No Trapped Cutoffs',
+        dok: 2,
+        hint: 'If you use the rip fence as a length stop while crosscutting with the miter gauge, that offcut gets wedged.',
+        explanation: 'Never trap a cutoff piece between the spinning blade and the rip fence during a crosscut. With nowhere to go, the pinched cutoff will catch the rising back teeth and launch back at high speed.',
+        variants: [
+          {
+            question: 'Why must you never trap a cutoff piece between the saw blade and the rip fence when crosscutting on a table saw?',
+            options: [
+              'The trapped cutoff can bind against the spinning blade and be violently thrown back toward the operator',
+              'It dulls the anodized coating on the rip fence',
+              'It prevents the throat plate from sitting flush with the table',
+              'It causes the SawStop brake to fire on dry wood'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A student wants to crosscut ten 8-inch pieces on the table saw using the miter gauge and sets the rip fence 8 inches from the blade as a stop. Why does Coach Brest stop them immediately?',
+            options: [
+              'Each cutoff piece becomes trapped between the fence and spinning blade, creating an extreme kickback projectile hazard',
+              'Miter gauges cannot be used on the left side of the blade',
+              'Crosscutting requires raising the blade 2 inches above the board',
+              'The rip fence must always be removed when cutting boards under 12 inches'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_c7',
+        section: 1,
+        topic: 'Compound Miter Saw Protocol',
+        dok: 2,
+        hint: 'Never cross your arms over the blade line, and keep the head down until the blade stops!',
+        explanation: 'On a compound miter saw, never cross your arms over the blade path, keep hands outside the danger zone, and keep the saw head down after releasing the trigger until the blade comes to a complete stop.',
+        variants: [
+          {
+            question: 'On a compound miter saw, what must you do immediately after completing a cut and releasing the trigger?',
+            options: [
+              'Keep the saw head down until the blade comes to a complete stop before raising it',
+              'Lift the saw head rapidly while the blade is still spinning',
+              'Reach in with your free hand to flick away the small cutoff piece',
+              'Slide the fence out of the way while the blade coasts'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Which combination of habits keeps your hands safest when operating a compound miter saw?',
+            options: [
+              'Keep hands outside the danger zone without crossing arms over the blade line, and wait for the blade to stop before raising the head',
+              'Cross your left arm over to hold the right side of the board and lift the blade immediately after cutting',
+              'Clamp a solid stop-block tightly against the blade so cutoffs wedge securely',
+              'Hold short 3-inch scraps with your fingertips right next to the kerf'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_c8',
+        section: 1,
+        topic: 'Radial Arm Saw Feed Hazard',
+        dok: 2,
+        hint: 'Because the blade rotates downward at the front, feeding the wrong way makes the teeth climb onto the wood.',
+        explanation: 'On a radial arm saw, using an incorrect feed direction causes the rotating blade to climb onto the workpiece and self-feed rapidly toward the operator. Always use the approved feed direction and keep hands at least 6" clear.',
+        variants: [
+          {
+            question: 'What is the major hazard of using an incorrect feed direction on a radial arm saw?',
+            options: [
+              'The blade can climb onto the workpiece and self-feed rapidly toward the operator',
+              'The overhead arm will automatically tilt to 45 degrees',
+              'The dust collection bag will detach from the motor housing',
+              'The blade will spin backward and polish the wood'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Why must you control the carriage feed carefully and follow the approved feed direction on a radial arm saw?',
+            options: [
+              'The blade rotation tends to pull itself forward into the wood and lunge toward the operator if fed improperly',
+              'Radial arm saws have no on/off switch on the handle',
+              'Feeding properly keeps the wood from touching the fence',
+              'It prevents the table insert from falling out'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_c9',
+        section: 1,
+        topic: 'Band Saw Guide & Relief Cuts',
+        dok: 2,
+        hint: 'Keep the upper guide close to the wood, and make relief cuts before turning tight curves.',
+        explanation: 'Set the band saw upper blade guide/guard close to the workpiece (1/8"–1/4" above) to minimize exposed blade, and make straight relief cuts before sawing tight curves so waste falls away without twisting the blade.',
+        variants: [
+          {
+            question: 'How high should the upper blade guide/guard be set on a band saw, and why make relief cuts on tight curves?',
+            options: [
+              'Set the guide close to the workpiece to minimize exposed blade, and make relief cuts so waste falls away without twisting the blade',
+              'Raise the guide all the way to the top for visibility, and twist the board hard through tight corners',
+              'Set the guide 4 inches above the wood, and back out of curves while the blade runs at full speed',
+              'Touch the guide directly to the wood surface, and cut round dowels freehand'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'You are cutting a sharp curved scroll pattern on the band saw and notice the narrow blade starting to bind and twist in the kerf. What preparatory step prevents this?',
+            options: [
+              'Making straight relief cuts from the outer edge up to the layout line before cutting the curve',
+              'Raising the upper guide assembly 6 inches higher above the table',
+              'Reversing the board backward out of the kerf while the motor is running',
+              'Pushing harder from the side of the blade'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_c10',
+        section: 1,
+        topic: 'Jointer vs. Thickness Planer',
+        dok: 2,
+        hint: 'Jointer flattens & squares first; Planer makes the opposite face parallel at uniform thickness second.',
+        explanation: 'A jointer flattens one face and squares one edge (using push blocks and transferring pressure to the outfeed table). A thickness planer then makes the opposite face parallel at an exact uniform thickness.',
+        variants: [
+          {
+            question: 'What is the primary difference in purpose between a jointer and a thickness planer?',
+            options: [
+              'A jointer flattens a face and squares an edge; a thickness planer makes the opposite face parallel at a consistent thickness',
+              'A planer flattens warped boards first; a jointer reduces boards to final thickness',
+              'Both machines perform the exact same operation using identical feed rollers',
+              'A jointer is for end grain; a planer is for curved edges'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A student takes a severely cupped, rough-sawn board and feeds it straight into the thickness planer hoping to flatten the cup. Why won’t this work properly?',
+            options: [
+              'The planer’s feed rollers press the cup flat temporarily and plane both faces parallel while still warped—you must flatten one face on the jointer first',
+              'Thickness planers only cut softwoods like pine and cedar',
+              'The planer cutterhead spins backward on cupped lumber',
+              'You must rip the board into 1-inch strips before using a jointer'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_c11',
+        section: 1,
+        topic: 'Drill Press Chuck Key & Gloves',
+        dok: 1,
+        hint: 'Never wear gloves near rotating spindles, and never leave the chuck key in the chuck!',
+        explanation: 'Never wear gloves at a drill press (they can catch and pull your hand into the spinning bit), always remove the chuck key immediately after tightening, and clamp small workpieces in a vise.',
+        variants: [
+          {
+            question: 'Which two critical safety rules apply whenever operating a drill press?',
+            options: [
+              'Never wear gloves around the rotating spindle, and always remove the chuck key immediately after tightening the bit',
+              'Wear leather gloves to hold small blocks by hand, and leave the chuck key in the chuck for quick changes',
+              'Stop the coasting chuck with your palm, and drill without clamping small pieces',
+              'Set the drill press to its highest RPM for large 2-inch spade bits'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Why does Coach Brest require you to remove the chuck key immediately and clamp small wood blocks in a vise on the drill press?',
+            options: [
+              'A left-in chuck key becomes a flying projectile at startup, and an unrestrained small block can spin violently if the bit catches',
+              'The chuck key blocks the depth-stop gauge from moving',
+              'Clamping prevents the motor from overheating during shallow holes',
+              'Vises are only needed when wearing cloth work gloves'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's1_c12',
+        section: 1,
+        topic: 'Disc Sander & Router Table Feed',
+        dok: 3,
+        hint: 'Sand on the downward side of the disc; feed against bit rotation on the router table (no climb cutting!).',
+        explanation: 'On a stationary disc sander, always sand on the downward-moving side so the wheel presses wood onto the table. On a router table, feed against bit rotation (right-to-left) so the cutter does not grab and yank the stock ("climb cutting").',
+        variants: [
+          {
+            question: 'Which side of a stationary disc sander must you use, and which direction must you feed stock on a router table?',
+            options: [
+              'Sand on the downward-moving side of the disc; feed stock against the bit’s rotation (right-to-left) on a router table',
+              'Sand on the upward-moving side of the disc; climb-cut with the bit’s rotation on a router table',
+              'Sand across the center arbor nut; feed stock from either direction on a router table',
+              'Sand only with the table tilted at 45°; hold small router pieces freehand without a fence'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A student sands a block on the right (upward-moving) side of a disc sander and later feeds a board left-to-right (with bit rotation) on the router table. What happens in both cases?',
+            options: [
+              'The upward disc rotation lifts/throws the block off the table, and climb-cutting on the router table grabs and yanks the board out of their hands',
+              'Both machines automatically shut off their thermal breakers',
+              'The sandpaper and router bit polish the wood twice as fast',
+              'The dust collection ports reverse airflow'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+
+      // ========================================================================
+      // PART 2: PRE-ASSESSMENT CORE CONCEPTS & MILLING (12 CONCEPTS)
+      // ========================================================================
+      {
+        id: 's2_c1',
+        section: 2,
+        topic: 'Jointer & Planer Sizing',
+        dok: 1,
+        hint: 'Think about the widest board that can pass over the knives in the cutterhead.',
+        explanation: 'Both a jointer and a thickness planer are sized by the length of the knives in the cutterhead, which determines the maximum width of lumber the machine can surface (e.g., a 6-inch jointer or 13-inch planer).',
+        variants: [
+          {
+            question: 'How is the size of a jointer or thickness planer determined?',
+            options: [
+              'By the length of the knives in the cutterhead (maximum width of stock it can surface)',
+              'By the horsepower rating of the electric motor',
+              'By the total length of the infeed and outfeed tables',
+              'By the number of knives mounted in the cutterhead'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Our shop has a "6-inch jointer" and a "20-inch thickness planer." What do those 6-inch and 20-inch measurements actually refer to?',
+            options: [
+              'The length of the cutterhead knives—meaning the widest board each machine can surface',
+              'The maximum thickness of lumber that fits under the cutterhead',
+              'The diameter of the circular saw blade inside the base',
+              'The minimum safe board length allowed on each machine'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_c2',
+        section: 2,
+        topic: 'Table & Radial Saw Sizing',
+        dok: 1,
+        hint: 'What circular cutting part mounts onto the saw arbor?',
+        explanation: 'Both a table saw and a radial arm saw are sized by the largest diameter saw blade that can be safely mounted on the arbor (for example, a 10-inch table saw).',
+        variants: [
+          {
+            question: 'How is the size of a table saw or radial arm saw determined?',
+            options: [
+              'By the largest diameter saw blade that can be mounted on the arbor',
+              'By the maximum rip capacity to the right of the fence',
+              'By the width of the cast-iron tabletop',
+              'By the length of the overhead arm or power cord'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'When someone refers to a "10-inch table saw" or a "12-inch radial arm saw," what specification defines that size?',
+            options: [
+              'The maximum saw blade diameter designed to fit the machine’s arbor',
+              'The maximum thickness of wood the blade can cut in one pass',
+              'The width of the miter gauge slot',
+              'The distance between the blade and the rip fence'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_c3',
+        section: 2,
+        topic: 'Jointer Rotation & Depth',
+        dok: 1,
+        hint: 'The cutterhead spins toward the infeed table, and max depth per pass is a tiny sixteenth!',
+        explanation: 'On all jointers, the cutterhead revolves toward the infeed table (against the feed direction), and the maximum safe depth of cut per pass is 1/16 inch.',
+        variants: [
+          {
+            question: 'Toward which table does a jointer cutterhead revolve, and what is the maximum safe depth of cut?',
+            options: [
+              'Revolves toward the infeed table; maximum depth of cut is 1/16 inch',
+              'Revolves toward the outfeed table; maximum depth of cut is 1/4 inch',
+              'Revolves toward the fence; maximum depth of cut is 1/2 inch',
+              'Revolves toward the outfeed table; maximum depth of cut is 1/8 inch'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Before jointing the edge of a walnut board, you check the depth gauge and cutterhead direction. What settings are required by shop safety standards?',
+            options: [
+              'A cut depth no deeper than 1/16 inch, with knives revolving toward the infeed table against your feed',
+              'A cut depth of 3/8 inch, with knives revolving toward the outfeed table to pull the board through',
+              'A cut depth of 1/4 inch, adjusted by raising the outfeed table',
+              'A cut depth of 1/8 inch, feeding from outfeed to infeed'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_c4',
+        section: 2,
+        topic: 'Table Saw Blade Height',
+        dok: 1,
+        hint: 'About one tooth height—just 1/8" to 1/4" above the top of the board.',
+        explanation: 'Set the table saw blade so it protrudes 1/8 inch to 1/4 inch (roughly one tooth height) above the top surface of the workpiece. Too high exposes excess teeth; too low causes overheating and poor gullet chip clearance.',
+        variants: [
+          {
+            question: 'How far should the saw blade protrude above the top surface of the workpiece on a table saw?',
+            options: [
+              'About 1/8 inch to 1/4 inch (roughly one tooth height) above the stock',
+              'Flush with the top surface of the board',
+              'At least 1 1/2 to 2 inches above the board',
+              '1/16 inch below the top surface of the board'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'You place a 3/4-inch thick pine board next to the table saw blade to set the blade height before ripping. How high should the tips of the teeth sit above the board?',
+            options: [
+              '1/8" to 1/4" above the top face of the pine board',
+              '1 full inch above the top face of the pine board',
+              'Exactly level with the cast-iron table surface',
+              '1/16" below the top face of the board'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_c5',
+        section: 2,
+        topic: 'Radial Arm Saw Depth & Margin',
+        dok: 1,
+        hint: 'Blade dips 1/16" below the wood into the kerf; hands stay at least 6 inches away.',
+        explanation: 'On a radial arm saw, the blade should protrude about 1/16 inch below the bottom of the board into the table kerf, and you must maintain at least a 6-inch margin of safety between your hands and the blade path.',
+        variants: [
+          {
+            question: 'On a radial arm saw, how far below the workpiece should the blade protrude, and what is the minimum hand margin of safety?',
+            options: [
+              '1/16 inch below the workpiece; 6-inch minimum margin of safety',
+              '1/2 inch below the workpiece; 2-inch minimum margin of safety',
+              '1 inch below the workpiece; 12-inch minimum margin of safety',
+              'Flush with the bottom of the wood; 1-inch margin of safety'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'When setting up a crosscut on the radial arm saw, what two numerical safety limits must you verify before starting the motor?',
+            options: [
+              'Blade depth extends 1/16" into the table kerf below the stock, and hands remain at least 6" away from the blade path',
+              'Blade depth extends 3/4" into the table, and hands stay 2" from the blade',
+              'Blade sits 1/4" above the table, and up to two students stand inside the zone',
+              'Blade tilts to 15°, and hands stay 3" from the fence'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_c6',
+        section: 2,
+        topic: 'Operator Safety Zone Rule',
+        dok: 1,
+        hint: 'Only the operator belongs inside the taped safety zone—never leave a running machine!',
+        explanation: 'No more than 1 student (the operator) is permitted inside a machine’s safety zone at a time. Never leave a running machine unattended, and never make adjustments unless the machine is off and completely stopped.',
+        variants: [
+          {
+            question: 'How many students at a time are permitted inside a machine’s operator safety zone, and when can adjustments be made?',
+            options: [
+              'No more than 1 student (the operator only); adjustments are made only when the machine is off and completely stopped',
+              'Up to 2 students if both wear safety glasses; minor fence adjustments can be made while coasting',
+              'Up to 3 students when milling long boards; adjustments are allowed at low speed',
+              'Any number of students watching a demonstration; adjustments can be made while idling'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A classmate walks inside the yellow safety tape around the table saw to chat with you while you are ripping a board. What must you do?',
+            options: [
+              'Pause safely, finish/stop the machine, and remind them that only 1 student (the operator) is allowed inside the safety zone',
+              'Let them hold the back end of the board while standing next to you',
+              'Continue cutting as long as they are wearing safety glasses',
+              'Leave the saw running while you walk away to ask the teacher'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_c7',
+        section: 2,
+        topic: 'Jointer vs. Planer Adjustment',
+        dok: 2,
+        hint: 'On a jointer you move the infeed table; on a planer you move the bed/table with the thickness handwheel.',
+        explanation: 'On a jointer, depth of cut is adjusted by raising or lowering the infeed table (while the outfeed table stays level with the knives). On a thickness planer, you adjust thickness by raising or lowering the bed/table via the handwheel.',
+        variants: [
+          {
+            question: 'How do you adjust the depth of cut on a jointer compared to a thickness planer?',
+            options: [
+              'On a jointer, raise/lower the infeed table; on a planer, raise/lower the bed/table using the thickness handwheel',
+              'On a jointer, raise/lower the outfeed table; on a planer, tilt the rip fence',
+              'Both machines adjust depth by sliding the fence sideways',
+              'On a jointer, raise the cutterhead; on a planer, move the infeed table'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Why do you adjust the INFEED table rather than the outfeed table when setting a 1/16" cut on the jointer?',
+            options: [
+              'The outfeed table must remain aligned with the top dead center of the knives to support the newly flattened wood smoothly',
+              'The infeed table is the only table made of cast iron',
+              'Lowering the outfeed table reverses the motor direction',
+              'The outfeed table is welded permanently to the base'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_c8',
+        section: 2,
+        topic: 'Planer Minimum Stock Length',
+        dok: 2,
+        hint: 'What holds the board down inside a thickness planer so it doesn’t tip into the cutterhead?',
+        explanation: 'The minimum length of stock that can safely be surfaced in a thickness planer is determined by the center-to-center distance between the infeed and outfeed feed rollers. Shorter boards can tip or kick back.',
+        variants: [
+          {
+            question: 'What determines the minimum length of stock that can safely be surfaced in a thickness planer?',
+            options: [
+              'The distance between the centers of the infeed and outfeed feed rollers',
+              'The width of the dust collection hood',
+              'The diameter of the thickness adjustment handwheel',
+              'The length of the knives in the cutterhead'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Why is it unsafe to feed a short 6-inch block through a thickness planer whose feed rollers are 10 inches apart center-to-center?',
+            options: [
+              'The block loses contact with the infeed roller before reaching the outfeed roller, allowing the cutterhead to tip or throw it',
+              'Short blocks spin sideways into the side rails',
+              'The planer knives cannot cut wood shorter than 12 inches',
+              'It causes the thickness handwheel to spin uncontrollably'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_c9',
+        section: 2,
+        topic: 'Table Saw Anti-Kickback Pawls',
+        dok: 2,
+        hint: 'Little spring-loaded metal teeth attached to the guard assembly that dig into wood if it starts moving backward.',
+        explanation: 'Anti-kickback pawls (fingers) are spring-loaded toothed cams attached to the blade guard assembly that allow wood to feed forward smoothly but bite into the stock if it begins to kick backward.',
+        variants: [
+          {
+            question: 'Which safety device on a table saw specifically resists the tendency of the saw to throw stock upward and back toward the operator?',
+            options: [
+              'Anti-kickback pawls / fingers mounted on the blade guard assembly',
+              'The miter gauge bar',
+              'The throat plate insert',
+              'The bevel tilt handwheel'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'As you push a board forward on the table saw, small spring-loaded metal teeth ride lightly on top of the wood. If the board suddenly tries to shoot backward, they dig in. What are these called?',
+            options: [
+              'Anti-kickback pawls (or fingers)',
+              'Riving knife leveling pins',
+              'Featherboard miter locks',
+              'Arbor thrust washers'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_c10',
+        section: 2,
+        topic: '7 Steps of Milling (Steps 1–4)',
+        dok: 3,
+        hint: 'Rough length (Radial Arm) → Flat face (Jointer) → Thickness (Planer) → Square edge (Jointer).',
+        explanation: 'Steps 1–4 of Milling Lumber: (1) Cut to rough length on the Radial Arm Saw; (2) Joint one face flat on the Jointer; (3) Plane to thickness on the Thickness Planer; (4) Joint one edge square (90°) on the Jointer.',
+        variants: [
+          {
+            question: 'What is the exact order of the first four steps of the Seven Steps of Milling Lumber?',
+            options: [
+              '1. Cut to rough length (Radial Arm Saw) → 2. Joint one face flat (Jointer) → 3. Plane to thickness (Planer) → 4. Joint one edge square (Jointer)',
+              '1. Plane both faces → 2. Rip to width → 3. Joint one edge → 4. Cut to rough length',
+              '1. Joint one edge → 2. Crosscut final length → 3. Plane to thickness → 4. Joint one face',
+              '1. Rip to width on Table Saw → 2. Plane to thickness → 3. Cut rough length → 4. Joint one face'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'You pick up a rough-sawn, twisted cherry plank from the lumber rack. After cutting it to rough length on the radial arm saw (Step 1), what are the very next three machine operations in order?',
+            options: [
+              'Step 2: Joint one face flat → Step 3: Plane to thickness → Step 4: Joint one edge square at 90°',
+              'Step 2: Rip to width on table saw → Step 3: Crosscut final length → Step 4: Plane to thickness',
+              'Step 2: Plane both faces → Step 3: Joint both edges → Step 4: Sand smooth',
+              'Step 2: Joint one edge → Step 3: Rip to width → Step 4: Plane one face'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_c11',
+        section: 2,
+        topic: '7 Steps of Milling (Steps 5–7)',
+        dok: 3,
+        hint: 'Rip to width + 1/16" (Table Saw) → Joint that 1/16" off (Jointer) → Crosscut to final length (Table Saw).',
+        explanation: 'Steps 5–7 of Milling Lumber: (5) Rip to width plus 1/16" on the Table Saw; (6) Joint that 1/16" off on the Jointer to remove saw marks; (7) Crosscut to final length on the Table Saw.',
+        variants: [
+          {
+            question: 'After completing Steps 1–4 (rough length, flat face, planed thickness, one square edge), what are Steps 5–7 of the Seven Steps of Milling Lumber in exact order?',
+            options: [
+              '5. Rip to width + 1/16" (Table Saw) → 6. Joint that 1/16" off (Jointer) → 7. Crosscut to final length (Table Saw)',
+              '5. Crosscut to final length (Miter Saw) → 6. Plane to thickness → 7. Rip to width (Band Saw)',
+              '5. Joint the second edge → 6. Rip to exact width on Radial Arm Saw → 7. Plane end grain',
+              '5. Sand both faces → 6. Crosscut final length → 7. Rip to width + 1/16"'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Why does Step 5 tell you to rip your board to "finished width PLUS 1/16 inch" on the table saw before moving to Step 6?',
+            options: [
+              'So Step 6 can joint that extra 1/16" off on the jointer to remove blade marks and leave two clean, parallel edges before final crosscutting (Step 7)',
+              'Because wood shrinks by 1/16" immediately after leaving the table saw',
+              'So the planer can take one final pass on the edge in Step 6',
+              'Because table saw rip fences are always off by 1/16"'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's2_c12',
+        section: 2,
+        topic: 'Fractional Ruler Math',
+        dok: 3,
+        hint: 'Reduce 10/16 by dividing top and bottom by 2 (= 5/8). For subtracting from 6", rewrite 6" as 5 16/16".',
+        explanation: 'On a 1/16" ruler, simplify even numerators by dividing by 2, 4, or 8 (10/16" = 5/8"). To subtract 2 13/16" from 6", borrow 1 whole inch as 16/16": 5 16/16" − 2 13/16" = 3 3/16".',
+        variants: [
+          {
+            question: 'What is 10 sixteenth-inch marks past 4 inches reduced to lowest terms, AND how much remains if you cut 2 13/16" off a 6-inch board?',
+            options: [
+              '4 5/8 inches; and 3 3/16 inches remaining',
+              '4 10/16 inches; and 4 3/16 inches remaining',
+              '4 3/4 inches; and 3 13/16 inches remaining',
+              '4 1/2 inches; and 3 1/4 inches remaining'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'You measure 14 sixteenth-inch marks past the 2-inch line on a ruler and simplify the fraction. What is your exact measurement?',
+            options: [
+              '2 7/8 inches',
+              '2 14/16 inches (not simplified)',
+              '2 3/4 inches',
+              '2 13/16 inches'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+
+      // ========================================================================
+      // PART 3: CAREER CONNECTIONS CHAPTERS 1–4 STUDY GUIDES (12 CONCEPTS)
+      // ========================================================================
+      {
+        id: 's3_c1',
+        section: 3,
+        topic: 'Hazard, Accident & Injury',
+        dok: 1,
+        hint: 'Hazard = potential danger; Accident = unplanned event; Injury = physical harm to the body.',
+        explanation: 'A hazard is anything that may cause harm (such as an unmarked spill or frayed cord); an accident is an unplanned event resulting in damage or injury; an injury is the physical damage done to the body.',
+        variants: [
+          {
+            question: 'In Chapter 1 safety terminology, what is the difference between a hazard, an accident, and an injury?',
+            options: [
+              'A hazard is anything that may cause harm; an accident is an unplanned event; an injury is physical damage to the body',
+              'An accident is a safety rule; a hazard is an injury; an injury is a broken machine',
+              'They are three interchangeable terms for OSHA shop inspections',
+              'A hazard only happens outdoors; an injury only happens indoors'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'An extension cord stretched across a busy shop walkway is an example of a ______, whereas a student tripping over it and spraining an ankle represents an ______ resulting in an ______.',
+            options: [
+              'Hazard; accident; injury',
+              'Injury; hazard; accident',
+              'Accident; injury; hazard',
+              'Violation; penalty; inspection'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_c2',
+        section: 3,
+        topic: 'Overconfidence & Lifting',
+        dok: 2,
+        hint: 'Repeating familiar tasks causes overconfidence; always lift with your knees, never your back!',
+        explanation: 'Carelessness and overconfidence when repeating familiar tasks is the #1 cause of accidents. When lifting heavy lumber, bend at the knees (not the back), keep the load close, and get help or use a cart.',
+        variants: [
+          {
+            question: 'What is the leading cause of shop accidents, and what is the proper technique for lifting heavy lumber?',
+            options: [
+              'Carelessness/overconfidence on familiar tasks; bend at the knees (not the back), keep the load close, and use help/carts for heavy loads',
+              'Faulty factory wiring; keep legs straight and bend at the waist to lift quickly',
+              'Working too slowly; twist your torso while lifting to build momentum',
+              'Using hand tools instead of power tools; carry as much as possible in one trip'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Why does Chapter 1 warn experienced students especially about repeating familiar cuts, and how should they lift a heavy stack of oak boards?',
+            options: [
+              'Familiarity breeds overconfidence and letting your guard down; lift by bending at the knees with a straight back or team-lift',
+              'Familiar tasks dull saw blades twice as fast; lift with straight knees and curved back',
+              'Overconfidence only affects brand-new students; twist quickly at the waist when setting boards down',
+              'Experienced students are exempt from PPE; carry boards overhead'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_c3',
+        section: 3,
+        topic: 'Defective Tool & Emergency',
+        dok: 3,
+        hint: 'Tag broken tools "Do Not Use" & tell the teacher; in emergencies: Check hazards → Report → Keep bystanders back.',
+        explanation: 'Never put a defective tool back on the shelf—tag it "Do Not Use" and report it to the teacher. In an injury emergency: (1) check the area for remaining hazards, (2) report immediately to the teacher (call 911 if serious), and (3) keep bystanders back.',
+        variants: [
+          {
+            question: 'What should you do if you spot a frayed power cord on a tool, and what is the first step in a shop injury emergency?',
+            options: [
+              'Tag the tool "Do Not Use" and report it to the teacher; in an emergency, check the area for remaining hazards first before reporting',
+              'Put the tool back on the shelf quietly; in an emergency, immediately move the injured person into the hallway',
+              'Wrap masking tape over the cord; gather all classmates around the injured person to ask what happened',
+              'Cut the plug off the cord yourself; turn off all shop lights and lock the exits'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'You notice a cracked blade guard on a portable circular saw sitting on the tool rack. What is the complete Chapter 1 procedure?',
+            options: [
+              'Do not use it, attach a tag describing the defect that reads "Do Not Use," and notify the teacher immediately',
+              'Use it carefully for one quick cut and mention it next week',
+              'Remove the cracked guard completely so it doesn’t rub the blade',
+              'Leave it on the rack without a note so someone else notices it'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_c4',
+        section: 3,
+        topic: 'Tape Measure Case Method',
+        dok: 3,
+        hint: 'Case Method = blade reading + the length of the tape measure case printed on the housing!',
+        explanation: 'For inside dimensions using the case method, butt the tape case against one wall, read the blade at the opposite wall, and add the case length (e.g., 31 7/16" + 3 1/4" = 34 11/16"). Always slow the blade with your index finger when retracting.',
+        variants: [
+          {
+            question: 'Using the case method to measure an inside cabinet opening, your tape case is 3 1/4 inches long and the blade reads 31 7/16 inches. What is the exact inside width?',
+            options: [
+              '34 11/16 inches',
+              '28 3/16 inches',
+              '34 7/16 inches',
+              '35 1/16 inches'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'How do the bend method and case method differ for inside measurements, and why slow the blade when retracting?',
+            options: [
+              'Bend method reads at the center of the tape’s curve while case method adds case length to the blade reading; slowing the blade prevents hook damage and finger cuts',
+              'Both methods require subtracting 3 inches; letting the blade snap back calibrates the spring',
+              'Case method is only for outside edges; slowing the blade wipes sawdust off the numbers',
+              'Bend method uses a framing square; snapping the blade locks the measurement'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_c5',
+        section: 3,
+        topic: 'Framing & Speed Squares',
+        dok: 1,
+        hint: 'Framing square: Body = 24" x 2", Tongue = 16" x 1 1/2". Speed square = compact triangle saw guide.',
+        explanation: 'A standard steel framing square has a 24" × 2" body and a 16" × 1 1/2" tongue. A speed square is a compact triangular square used to mark 90° and 45° lines and guide portable circular saw crosscuts.',
+        variants: [
+          {
+            question: 'What are the exact dimensions of a standard framing square’s body and tongue, and which square doubles as a circular saw crosscut guide?',
+            options: [
+              'Body: 24" × 2", Tongue: 16" × 1 1/2"; the triangular Speed Square guides circular saw crosscuts',
+              'Body: 16" × 2", Tongue: 12" × 1"; the Sliding T-Bevel guides circular saw crosscuts',
+              'Body: 36" × 3", Tongue: 24" × 2"; the Compass guides circular saw crosscuts',
+              'Body: 12" × 1", Tongue: 8" × 1"; the Chalk Box guides circular saw crosscuts'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A carpenter pulls a compact triangle-shaped square from their tool pouch to mark a 45° miter line and guide a portable circular saw across a 2×4. Which tool is this?',
+            options: [
+              'Speed square',
+              'Framing square (24" body × 16" tongue)',
+              'Sliding T-bevel',
+              'Combination square'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_c6',
+        section: 3,
+        topic: 'Sliding T-Bevel & Chalk Box',
+        dok: 2,
+        hint: 'Sliding T-bevel locks at any custom angle; Chalk box snaps long straight lines and must be rewound.',
+        explanation: 'A sliding T-bevel has an adjustable blade that locks at any custom angle to transfer angles across boards. A chalk box snaps a taut chalk-coated string for long straight lines and should be rewound immediately to recoat the string and avoid trip hazards.',
+        variants: [
+          {
+            question: 'Which tool transfers custom angles like 32° across multiple rafters, and why rewind a chalk box string immediately after snapping?',
+            options: [
+              'Sliding T-bevel transfers custom angles; rewinding prevents trip hazards and recoats the string with powdered chalk',
+              'Speed square transfers custom angles; rewinding prevents the metal box from rusting',
+              'Compass transfers custom angles; rewinding measures the length of the line',
+              'Framing square transfers custom angles; rewinding sharpens the string'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'You need to snap a 12-foot straight reference line across subfloor panels and then copy an odd 37° stair angle onto five stringers. Which two Chapter 2 tools should you grab?',
+            options: [
+              'Chalk box (chalk line) and sliding T-bevel',
+              'Compass and framing square',
+              'Combination square and nail set',
+              'Speed square and wood rasp'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_c7',
+        section: 3,
+        topic: '4 Categories & Crosscut Saw',
+        dok: 1,
+        hint: 'Cutting, Shaping, Striking, Fastening/Gripping. Crosscut saws cut ACROSS the grain!',
+        explanation: 'Carpenters group hand tools into four categories: Cutting, Shaping, Striking, and Fastening/Gripping. A crosscut saw has beveled knife-like teeth designed to slice cleanly across the wood grain (unlike a rip saw, which cuts with the grain).',
+        variants: [
+          {
+            question: 'What are the four main categories of carpentry hand tools, and which handsaw is designed to cut across the wood grain?',
+            options: [
+              'Cutting, shaping, striking, and fastening/gripping; the crosscut saw cuts across the grain',
+              'Corded, cordless, pneumatic, and hydraulic; the rip saw cuts across the grain',
+              'Measuring, sanding, painting, and gluing; the coping saw cuts across the grain',
+              'Framing, roofing, plumbing, and electrical; the hacksaw cuts across the grain'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'How does a crosscut handsaw differ from a rip handsaw in carpentry work?',
+            options: [
+              'A crosscut saw is designed to sever wood fibers across the grain, whereas a rip saw cuts lengthwise parallel to the grain',
+              'A crosscut saw is only for metal pipes, whereas a rip saw is for plywood',
+              'A crosscut saw is a striking tool, whereas a rip saw is a shaping tool',
+              'There is no difference in tooth design or cutting direction'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_c8',
+        section: 3,
+        topic: 'Rasp, Sandpaper & Sanding Block',
+        dok: 2,
+        hint: 'Rough shape with a wood rasp → coarse grit → fine grit wrapped around a sanding block for flat surfaces.',
+        explanation: 'A wood rasp removes wood rapidly for rough shaping. Sandpaper progresses from coarse grit (large granules, fast removal) to fine grit (small granules, smooth finish) and is wrapped around a sanding block on flat boards to keep pressure even.',
+        variants: [
+          {
+            question: 'Why wrap sandpaper around a sanding block on flat boards, and what is the proper progression from rough shaping to final smoothness?',
+            options: [
+              'A sanding block maintains even pressure without finger grooves; progress from wood rasp → coarse sandpaper → fine sandpaper',
+              'A sanding block keeps your hands warm; progress from fine sandpaper → wood rasp → coarse sandpaper',
+              'A sanding block turns coarse paper into fine paper; sand across the grain with bare fingertips',
+              'Sandpaper cannot tear without a block; use a nail set before rough shaping'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'How does sandpaper grit size affect wood removal, and why avoid sanding a flat tabletop with bare fingers?',
+            options: [
+              'Coarse grit (larger granules) removes stock faster while fine grit (smaller granules) leaves a smoother finish; bare fingers create uneven grooves',
+              'Smaller granules remove wood faster than larger granules; bare fingers polish the grain too shiny',
+              'All sandpaper has identical granule sizes; bare fingers leave static shocks',
+              'Coarse grit is only used after staining; sanding blocks scratch flat surfaces'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_c9',
+        section: 3,
+        topic: 'Hammer Face, Nail Set & Clamps',
+        dok: 2,
+        hint: 'Strike with the hardened face (never cheeks!), recess finish nails with a nail set, clamp odd shapes with hand screw clamps.',
+        explanation: 'Strike nails only with the claw hammer’s hardened face (never the thinner cheeks or against hardened steel). Use a cupped-tip nail set to drive finish nails below the surface, and use wooden-jawed hand screw clamps for odd or non-parallel shapes.',
+        variants: [
+          {
+            question: 'Which part of a claw hammer strikes nails, what does a nail set do, and which clamp holds odd or non-parallel shapes?',
+            options: [
+              'The hardened face strikes nails; a nail set recesses nail heads below the wood surface; hand screw clamps hold odd/non-parallel shapes',
+              'The side cheeks strike nails; a nail set pulls bent nails; C-clamps are only for round pipes',
+              'The claws strike finish nails; a nail set drills pilot holes; bar clamps angle independently for odd shapes',
+              'Any part of the head strikes cold chisels; a nail set measures nail diameter; socket wrenches clamp odd shapes'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A student is assembling angled, non-parallel chair legs and installing finish trim nails that need to be recessed for wood filler. Which two Chapter 3 tools are best suited for these tasks?',
+            options: [
+              'Hand screw clamp (dual wooden jaws) and a cupped-tip nail set',
+              'C-clamp and a wood rasp',
+              'Socket wrench and a cold chisel',
+              'Pipe clamp and the cheek of a claw hammer'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_c10',
+        section: 3,
+        topic: 'Double-Insulated vs. Grounded',
+        dok: 1,
+        hint: '2 prongs = double-insulated plastic housing; 3 prongs = internal ground wire connected to third prong.',
+        explanation: 'Double-insulated power tools have a two-pronged plug and non-conductive housing layers. Grounded power tools have a three-pronged plug with an internal ground wire routing fault current safely to ground.',
+        variants: [
+          {
+            question: 'How can you tell the difference between a double-insulated electric power tool and a grounded power tool by looking at the plug?',
+            options: [
+              'A double-insulated tool has a two-pronged plug; a grounded tool has an internal ground wire and a three-pronged plug',
+              'A double-insulated tool has a three-pronged plug; a grounded tool has a two-pronged plug',
+              'Both types always require four-pronged twist-lock plugs',
+              'Double-insulated tools run only on compressed air'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'You inspect two corded tools in Chapter 4: a jigsaw with a 2-prong plug and a circular saw with a 3-prong plug. What electrical protection does each plug indicate?',
+            options: [
+              'The 2-prong jigsaw is double-insulated; the 3-prong circular saw is internally grounded',
+              'The 2-prong jigsaw is grounded; the 3-prong circular saw is battery-powered',
+              'The 3-prong plug is missing its ground pin and must be tagged out',
+              'Both tools can safely be used standing in puddles'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_c11',
+        section: 3,
+        topic: 'Circular Saw & Miter Saw Rules',
+        dok: 2,
+        hint: 'Circular saw: cord behind, support stock so kerf doesn’t pinch. Miter saw: blade arrow clockwise, crosscuts only!',
+        explanation: 'On a portable circular saw, inspect wood for nails, support boards so the kerf cannot pinch, and keep the cord behind the saw. On a power miter saw, verify the blade arrow points clockwise and make crosscuts/angles only (never rip cuts).',
+        variants: [
+          {
+            question: 'Which two critical setup rules apply to a power miter saw, and where must the cord stay on a portable circular saw?',
+            options: [
+              'Miter saw: blade arrow points clockwise and crosscuts/angles only (no ripping); Circular saw: keep the cord behind the saw',
+              'Miter saw: blade arrow points counter-clockwise and used for ripping; Circular saw: drape the cord across the workbench',
+              'Miter saw: pin the guard open for visibility; Circular saw: set down while coasting',
+              'Miter saw: hold stock freehand off the table; Circular saw: pinch the kerf tight'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'A student wants to rip a 6-foot-long 2×6 lengthwise on the power miter saw. Why is this a severe safety violation, and what tool should be used instead?',
+            options: [
+              'Miter saws are strictly for crosscuts/angles and ripping can violently throw the board; use a properly supported portable circular saw (or table saw) instead',
+              'Miter saws only cut metal; use a saber saw instead',
+              'Miter saw blades spin counter-clockwise; use a wood chisel instead',
+              '2×6 boards are too narrow for a miter saw; use a router instead'
+            ],
+            correctIndex: 0
+          }
+        ]
+      },
+      {
+        id: 's3_c12',
+        section: 3,
+        topic: 'Saber Saw (Jigsaw) & Router',
+        dok: 3,
+        hint: 'Jigsaw cuts interior curves (check trigger lock is off before plugging in); Router shapes edges (hold both handles for startup torque!).',
+        explanation: 'A saber saw (jigsaw) cuts curves and interior cutouts—always check that the trigger lock is released before plugging in. A router uses a vertical spinning bit for edge profiles and grooves—tighten the collet with wrenches and hold firmly with both hands during startup/shutdown.',
+        variants: [
+          {
+            question: 'You need to cut a circular speaker hole inside a plywood panel and round over its inside edge. Which two Chapter 4 tools do you use, and what key safety check applies to each?',
+            options: [
+              'Saber saw (verify trigger lock is released before plugging in) to cut the curve, then router (tighten collet with wrenches & hold both hands against startup torque) to shape the edge',
+              'Power miter saw to plunge the circle, then portable circular saw to round the edge',
+              'Router to cut out the circle freehand with one hand, then saber saw with trigger locked on',
+              'Circular saw to cut the tight circle, then miter saw with blade arrow counter-clockwise'
+            ],
+            correctIndex: 0
+          },
+          {
+            question: 'Why must you hold a router firmly with both hands when flipping the switch on or off, and check the trigger lock on a saber saw before plugging it in?',
+            options: [
+              'Router motor torque can twist the tool suddenly in your hands, and an engaged jigsaw trigger lock causes immediate unexpected startup when plugged in',
+              'Routers have no on/off switch and must be unplugged, while jigsaws only cut straight lines',
+              'Holding with both hands keeps the router cord cool, and the jigsaw trigger lock adjusts blade speed',
+              'Router startup torque pushes the bit upward, and jigsaw blades spin clockwise'
+            ],
+            correctIndex: 0
+          }
+        ]
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * QUICK-REFERENCE CHEAT SHEET CONTENT (ALIGNED TO THE 3 STUDY GUIDES)
+     * ============================================================================
+     */
+    const CHEAT_SHEETS = {
+      1: `
+        <div class="space-y-4">
+          <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl">
+            <h4 class="font-extrabold text-walnut-900">Unit 1: General Shop, Hand &amp; Portable Power Tools</h4>
+            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-stone-700">
+              <li><strong>PPE &amp; Gloves:</strong> Always wear ANSI safety glasses. <strong>Never wear gloves</strong> near rotating machinery (drill press, saws, jointer, router).</li>
+              <li><strong>Compressed Air:</strong> <strong>Never</strong> use compressed air to blow dust off clothing or skin—use a brush or shop vacuum.</li>
+              <li><strong>Dull Tools &amp; Power Disconnect:</strong> Keep chisels sharp (dull tools slip!). Always <strong>unplug or remove the battery</strong> before changing blades/bits, and wait for full stop before setting tools down.</li>
+            </ul>
+          </div>
+          <div class="bg-stone-50 border border-stone-200 p-3.5 rounded-xl">
+            <h4 class="font-extrabold text-walnut-900">Unit 2: Table Saw, Miter Saw &amp; Radial Arm Saw</h4>
+            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-stone-700">
+              <li><strong>Table Saw:</strong> Use riving knife/splitter + blade guard + anti-kickback pawls. <strong>Never trap a cutoff</strong> between the blade and rip fence.</li>
+              <li><strong>Compound Miter Saw:</strong> Never cross arms over the blade line; keep saw head down until blade stops spinning completely.</li>
+              <li><strong>Radial Arm Saw:</strong> Feed properly so the blade does not climb onto the board and self-feed toward you.</li>
+            </ul>
+          </div>
+          <div class="bg-stone-50 border border-stone-200 p-3.5 rounded-xl">
+            <h4 class="font-extrabold text-walnut-900">Units 3 &amp; 4: Band Saw, Jointer, Planer, Drill Press, Sander &amp; Router Table</h4>
+            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-stone-700">
+              <li><strong>Band Saw:</strong> Set upper guide close to stock (1/8"–1/4"); make <strong>relief cuts</strong> before tight curves.</li>
+              <li><strong>Jointer vs. Planer:</strong> Jointer flattens a face &amp; squares an edge (infeed → outfeed with push blocks). Planer makes opposite face parallel at uniform thickness.</li>
+              <li><strong>Drill Press / Disc Sander / Router Table:</strong> Remove drill chuck key immediately; sand on the <strong>downward-moving side</strong> of disc sander; feed <strong>against bit rotation</strong> (no climb cutting) on router table.</li>
+            </ul>
+          </div>
+        </div>
+      `,
+      2: `
+        <div class="space-y-4">
+          <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl">
+            <h4 class="font-extrabold text-walnut-900">Exact Shop Setup Numbers &amp; Sizing Rules</h4>
+            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-stone-700">
+              <li><strong>Jointer &amp; Planer Size:</strong> Length of knives in cutterhead (max stock width).</li>
+              <li><strong>Table &amp; Radial Arm Saw Size:</strong> Largest diameter blade that fits the arbor.</li>
+              <li><strong>Jointer Specs:</strong> Max depth = <strong>1/16"</strong> (adjust <em>infeed table</em>); cutterhead revolves <strong>toward infeed table</strong>.</li>
+              <li><strong>Saw Protrusions &amp; Zones:</strong> Table saw = <strong>1/8"–1/4"</strong> above stock; Radial arm saw = <strong>1/16"</strong> below stock with <strong>6" hand margin</strong>; Max <strong>1 student</strong> in safety zone.</li>
+              <li><strong>Planer Min Length:</strong> Distance between centers of infeed and outfeed feed rollers.</li>
+            </ul>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl">
+            <h4 class="font-extrabold text-emerald-950">The Seven Steps of Milling Lumber (Exact Order)</h4>
+            <ol class="list-decimal pl-5 mt-1.5 space-y-1 text-stone-800 font-medium">
+              <li>Cut to <strong>rough length</strong> on the <strong>Radial Arm Saw</strong></li>
+              <li><strong>Joint one face flat</strong> on the <strong>Jointer</strong></li>
+              <li><strong>Plane to thickness</strong> on the <strong>Thickness Planer</strong></li>
+              <li><strong>Joint one edge square (90°)</strong> on the <strong>Jointer</strong></li>
+              <li><strong>Rip to width + 1/16"</strong> on the <strong>Table Saw</strong></li>
+              <li><strong>Joint that 1/16" off</strong> on the <strong>Jointer</strong></li>
+              <li><strong>Crosscut to final length</strong> on the <strong>Table Saw</strong></li>
+            </ol>
+          </div>
+          <div class="bg-stone-50 border border-stone-200 p-3.5 rounded-xl">
+            <h4 class="font-extrabold text-walnut-900">Ruler Reading &amp; Reduction</h4>
+            <p class="text-stone-700 mt-1">Tick lengths longest to shortest: <strong>Whole Inch &gt; 1/2" &gt; 1/4" &gt; 1/8" &gt; 1/16"</strong>. Always reduce even sixteenths (e.g., 4 10/16" = <strong>4 5/8"</strong>).</p>
+          </div>
+        </div>
+      `,
+      3: `
+        <div class="space-y-4">
+          <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-xl">
+            <h4 class="font-extrabold text-walnut-900">Chapter 1: Safety on the Jobsite</h4>
+            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-stone-700">
+              <li><strong>Hazard</strong> (may cause harm) → <strong>Accident</strong> (unplanned event) → <strong>Injury</strong> (physical harm).</li>
+              <li><strong>#1 Cause:</strong> Carelessness/overconfidence on familiar tasks. Lift with <strong>knees</strong>, not back.</li>
+              <li><strong>Defective Tools &amp; Emergencies:</strong> Tag broken tools <strong>"Do Not Use"</strong> &amp; tell teacher. Emergency: (1) Check hazards, (2) Report/911, (3) Keep bystanders back.</li>
+            </ul>
+          </div>
+          <div class="bg-stone-50 border border-stone-200 p-3.5 rounded-xl">
+            <h4 class="font-extrabold text-walnut-900">Chapter 2: Measuring Tools</h4>
+            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-stone-700">
+              <li><strong>Tape Measure Case Method:</strong> Blade reading + length of tape case (e.g., 31 7/16" + 3 1/4" = <strong>34 11/16"</strong>). Slow blade with index finger when retracting.</li>
+              <li><strong>Framing Square:</strong> Body = <strong>24" × 2"</strong>; Tongue = <strong>16" × 1 1/2"</strong>. <strong>Speed Square:</strong> Triangle saw guide for 90°/45°. <strong>Sliding T-Bevel:</strong> Locks at any custom angle.</li>
+            </ul>
+          </div>
+          <div class="bg-stone-50 border border-stone-200 p-3.5 rounded-xl">
+            <h4 class="font-extrabold text-walnut-900">Chapters 3 &amp; 4: Hand Tools &amp; Cut/Shape Power Tools</h4>
+            <ul class="list-disc pl-5 mt-1.5 space-y-1 text-stone-700">
+              <li><strong>Hand Tools:</strong> 4 categories (Cutting, Shaping, Striking, Fastening/Gripping). Crosscut saw cuts <strong>across grain</strong>. Wrap sandpaper on a <strong>sanding block</strong>. Strike with hammer <strong>face</strong> (never cheeks). <strong>Hand screw clamps</strong> hold odd/non-parallel shapes.</li>
+              <li><strong>Power Tools:</strong> 2-prong = <strong>double-insulated</strong>; 3-prong = <strong>grounded</strong>. Miter saw = crosscuts/angles only (arrow clockwise). Jigsaw = curves (trigger lock off before plugging in). Router = hold both hands for startup torque.</li>
+            </ul>
+          </div>
+        </div>
+      `
+    };
+
+    /**
+     * ============================================================================
+     * APPLICATION STATE & LOCAL STORAGE PERSISTENCE
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'shop_coach_ai_mastery_v1';
+
+    let state = {
+      activeSection: 1,
+      streak: 0,
+      studentName: '',
+      // Per-concept tracking: { [conceptId]: { status: 'unseen'|'retry'|'mastered', attempts: number, retries: number, variantIndex: number } }
+      concepts: {},
+      // Active deck queue per section: { 1: ['s1_c1', ...], 2: [...], 3: [...] }
+      queues: { 1: [], 2: [], 3: [] },
+      // Currently displayed question object
+      currentQuestion: null,
+      answeredCurrent: false,
+      aiCustomVariant: null
+    };
+
+    function initDefaultState() {
+      const concepts = {};
+      const queues = { 1: [], 2: [], 3: [] };
+      CURRICULUM_CONCEPTS.forEach((c) => {
+        concepts[c.id] = {
+          status: 'unseen',
+          attempts: 0,
+          retries: 0,
+          variantIndex: 0
+        };
+        queues[c.section].push(c.id);
+      });
+      // Shuffle initial queues gently for variety
+      [1, 2, 3].forEach((sec) => {
+        queues[sec] = shuffleArray(queues[sec]);
+      });
+      state.concepts = concepts;
+      state.queues = queues;
+      state.streak = 0;
+      state.activeSection = 1;
+      state.currentQuestion = null;
+      state.answeredCurrent = false;
+      state.aiCustomVariant = null;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          initDefaultState();
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        initDefaultState();
+        if (parsed.activeSection) state.activeSection = parsed.activeSection;
+        if (typeof parsed.streak === 'number') state.streak = parsed.streak;
+        if (parsed.studentName) state.studentName = parsed.studentName;
+        if (parsed.concepts) {
+          Object.keys(state.concepts).forEach((id) => {
+            if (parsed.concepts[id]) {
+              state.concepts[id] = { ...state.concepts[id], ...parsed.concepts[id] };
+            }
+          });
+        }
+        // Rebuild queues from any concepts not yet mastered
+        [1, 2, 3].forEach((sec) => {
+          const unmastered = CURRICULUM_CONCEPTS
+            .filter((c) => c.section === sec && state.concepts[c.id].status !== 'mastered')
+            .map((c) => c.id);
+          if (parsed.queues && Array.isArray(parsed.queues[sec])) {
+            const validSaved = parsed.queues[sec].filter((id) => unmastered.includes(id));
+            const missing = unmastered.filter((id) => !validSaved.includes(id));
+            state.queues[sec] = [...validSaved, ...missing];
+          } else {
+            state.queues[sec] = unmastered;
+          }
+        });
+      } catch (e) {
+        initDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activeSection: state.activeSection,
+          streak: state.streak,
+          studentName: state.studentName,
+          concepts: state.concepts,
+          queues: state.queues
+        }));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * ============================================================================
+     * GEMINI API INTEGRATION (LIVE AI REWORDING & HINT COACHING WITH FALLBACK)
+     * ============================================================================
+     */
+    async function callGeminiWithBackoff(promptText, systemInstructionText) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        systemInstruction: {
+          parts: [{ text: systemInstructionText }]
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text.trim();
+          throw new Error('Empty response');
+        } catch (err) {
+          if (attempt === delays.length) return null;
+          await new Promise((res) => setTimeout(res, delays[attempt]));
+        }
+      }
+      return null;
+    }
+
+    async function requestAiRewording() {
+      if (!state.currentQuestion || state.answeredCurrent) return;
+      const concept = state.currentQuestion.concept;
+      const loadingBanner = document.getElementById('ai-loading-banner');
+      const loadingText = document.getElementById('ai-loading-text');
+      loadingText.textContent = 'Coach Brest is writing a brand-new shop scenario for this concept...';
+      loadingBanner.classList.remove('hidden');
+
+      const sysPrompt = `You are Coach Brest, an encouraging, safety-first high school woodshop and carpentry teacher. Rewrite the given multiple-choice question into a fresh, realistic woodshop scenario testing the exact same rule and correct answer. Return ONLY valid JSON in this exact format without markdown fences:
+{"question":"...","options":["correct option","distractor 1","distractor 2","distractor 3"]}`;
+
+      const userPrompt = `Topic: ${concept.topic}
+Original Question: ${state.currentQuestion.question}
+Correct Answer: ${state.currentQuestion.correctAnswer}
+Shop Rule Explanation: ${concept.explanation}
+Rewrite this question so the student has to think through a fresh scenario, keeping the exact same correct concept in options[0].`;
+
+      const aiResponse = await callGeminiWithBackoff(userPrompt, sysPrompt);
+      loadingBanner.classList.add('hidden');
+
+      if (aiResponse) {
+        try {
+          const cleaned = aiResponse.replace(/```json|```/g, '').trim();
+          const parsed = JSON.parse(cleaned);
+          if (parsed.question && Array.isArray(parsed.options) && parsed.options.length === 4) {
+            const correctText = parsed.options[0];
+            const shuffled = shuffleArray(parsed.options);
+            state.currentQuestion.question = parsed.question;
+            state.currentQuestion.shuffledOptions = shuffled;
+            state.currentQuestion.correctAnswer = correctText;
+            state.currentQuestion.isReworded = true;
+            renderQuestionCard();
+            setCoachMessage(`"Here's a fresh way to look at ${concept.topic}. Read the scenario carefully and think like a carpenter!"`);
+            return;
+          }
+        } catch (e) {
+          // Fall back smoothly to built-in reworded variant
+        }
+      }
+
+      // Deterministic Fallback: cycle to next built-in reworded variant
+      const cState = state.concepts[concept.id];
+      cState.variantIndex = (cState.variantIndex + 1) % concept.variants.length;
+      const nextVar = concept.variants[cState.variantIndex];
+      const correctText = nextVar.options[nextVar.correctIndex];
+      state.currentQuestion.question = nextVar.question;
+      state.currentQuestion.shuffledOptions = shuffleArray(nextVar.options);
+      state.currentQuestion.correctAnswer = correctText;
+      state.currentQuestion.isReworded = true;
+      renderQuestionCard();
+      setCoachMessage(`"Let's rephrase ${concept.topic} from a different angle on the shop floor. Give this version a shot!"`);
+    }
+
+    async function requestCoachHint() {
+      if (!state.currentQuestion) return;
+      const concept = state.currentQuestion.concept;
+      const hintBox = document.getElementById('hint-box');
+      const hintText = document.getElementById('hint-text');
+
+      // Show built-in hint immediately for instant Chromebook responsiveness
+      hintText.textContent = concept.hint;
+      hintBox.classList.remove('hidden');
+      setCoachMessage(`"Check the yellow hint box I just put above the question—don't guess, verify the safety rule!"`);
+    }
+
+    /**
+     * ============================================================================
+     * CORE MASTERY ENGINE & QUEUE MANAGEMENT
+     * ============================================================================
+     */
+    function prepareNextQuestionForSection(sectionNum) {
+      const queue = state.queues[sectionNum];
+      if (!queue || queue.length === 0) {
+        state.currentQuestion = null;
+        renderDashboard();
+        return;
+      }
+
+      const conceptId = queue[0];
+      const concept = CURRICULUM_CONCEPTS.find((c) => c.id === conceptId);
+      const cState = state.concepts[conceptId];
+      const variant = concept.variants[cState.variantIndex % concept.variants.length];
+      const correctText = variant.options[variant.correctIndex];
+
+      state.currentQuestion = {
+        concept,
+        question: variant.question,
+        shuffledOptions: shuffleArray(variant.options),
+        correctAnswer: correctText,
+        isReworded: cState.status === 'retry' || cState.retries > 0
+      };
+      state.answeredCurrent = false;
+      renderDashboard();
+    }
+
+    function handleAnswerSelection(selectedText) {
+      if (state.answeredCurrent || !state.currentQuestion) return;
+      state.answeredCurrent = true;
+
+      const q = state.currentQuestion;
+      const concept = q.concept;
+      const cState = state.concepts[concept.id];
+      const isCorrect = selectedText === q.correctAnswer;
+      const sec = state.activeSection;
+
+      cState.attempts += 1;
+
+      if (isCorrect) {
+        // Mark Mastered!
+        const wasRetry = cState.status === 'retry';
+        cState.status = 'mastered';
+        state.streak += 1;
+
+        // Remove from front of queue
+        state.queues[sec].shift();
+
+        if (wasRetry) {
+          setCoachMessage(`"Boom! You came back on that reworded retry for ${concept.topic} and nailed it. That's real shop mastery!"`);
+        } else {
+          setCoachMessage(`"Spot on! You've locked in ${concept.topic}. Keep that streak rolling!"`);
+        }
+      } else {
+        // Missed! Mark for Retry, switch to next reworded variant, and re-queue 2-3 spots back
+        cState.status = 'retry';
+        cState.retries += 1;
+        cState.variantIndex = (cState.variantIndex + 1) % concept.variants.length;
+        state.streak = 0;
+
+        // Remove from front and insert 2-3 positions later (or at end if queue is short)
+        state.queues[sec].shift();
+        const insertIndex = Math.min(2, state.queues[sec].length);
+        state.queues[sec].splice(insertIndex, 0, concept.id);
+
+        setCoachMessage(`"Hold up—let's review why that choice is risky. Read my workbench breakdown below, and I'll bring ${concept.topic} back reworded in a couple questions!"`);
+      }
+
+      saveState();
+      renderOptionFeedback(selectedText, q.correctAnswer, isCorrect, concept);
+      updateHeaderAndProgress();
+    }
+
+    /**
+     * ============================================================================
+     * UI RENDERING FUNCTIONS
+     * ============================================================================
+     */
+    function setCoachMessage(msg) {
+      document.getElementById('coach-speech-bubble').textContent = msg;
+    }
+
+    function updateHeaderAndProgress() {
+      const totalConcepts = CURRICULUM_CONCEPTS.length;
+      const totalMastered = Object.values(state.concepts).filter((c) => c.status === 'mastered').length;
+
+      document.getElementById('streak-count').textContent = state.streak;
+      document.getElementById('global-mastery-text').textContent = `${totalMastered} / ${totalConcepts}`;
+      document.getElementById('global-progress-bar').style.width = `${Math.round((totalMastered / totalConcepts) * 100)}%`;
+
+      // Update each section card
+      [1, 2, 3].forEach((sec) => {
+        const secConcepts = CURRICULUM_CONCEPTS.filter((c) => c.section === sec);
+        const secMastered = secConcepts.filter((c) => state.concepts[c.id].status === 'mastered').length;
+        const pct = Math.round((secMastered / secConcepts.length) * 100);
+
+        const badge = document.getElementById(`sec${sec}-badge`);
+        const bar = document.getElementById(`sec${sec}-bar`);
+        badge.textContent = `${secMastered}/${secConcepts.length}`;
+        bar.style.width = `${pct}%`;
+
+        if (secMastered === secConcepts.length) {
+          badge.className = 'text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 shrink-0';
+        } else {
+          badge.className = 'text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 shrink-0';
+        }
+
+        // Highlight active section tab
+        const tabBtn = document.querySelector(`.section-tab[data-section="${sec}"]`);
+        if (state.activeSection === sec) {
+          tabBtn.classList.add('border-amber-500', 'ring-2', 'ring-amber-400/40', 'bg-oak-50');
+          tabBtn.classList.remove('border-stone-200', 'bg-white');
+        } else {
+          tabBtn.classList.remove('border-amber-500', 'ring-2', 'ring-amber-400/40', 'bg-oak-50');
+          tabBtn.classList.add('border-stone-200', 'bg-white');
+        }
+      });
+
+      // Render 12 concept pills in sidebar for active section
+      const activeConcepts = CURRICULUM_CONCEPTS.filter((c) => c.section === state.activeSection);
+      const grid = document.getElementById('concept-dots-grid');
+      grid.innerHTML = '';
+      activeConcepts.forEach((c, idx) => {
+        const st = state.concepts[c.id].status;
+        const pill = document.createElement('div');
+        pill.title = `${idx + 1}. ${c.topic} (${st.toUpperCase()})`;
+        let colorClass = 'bg-stone-200 text-stone-600';
+        if (st === 'mastered') colorClass = 'bg-emerald-500 text-white';
+        if (st === 'retry') colorClass = 'bg-amber-500 text-walnut-950 font-extrabold';
+        pill.className = `h-7 rounded-lg flex items-center justify-center font-mono text-xs font-bold ${colorClass} transition`;
+        pill.textContent = idx + 1;
+        grid.appendChild(pill);
+      });
+
+      const remainingCount = state.queues[state.activeSection].length;
+      document.getElementById('queue-remaining-pill').textContent =
+        remainingCount === 0 ? 'All 12 Mastered!' : `${remainingCount} left in queue`;
+    }
+
+    function renderQuestionCard() {
+      const qCard = document.getElementById('question-card');
+      const completeCard = document.getElementById('section-complete-card');
+
+      if (!state.currentQuestion) {
+        qCard.classList.add('hidden');
+        completeCard.classList.remove('hidden');
+        renderSectionCompleteScreen();
+        return;
+      }
+
+      qCard.classList.remove('hidden');
+      completeCard.classList.add('hidden');
+
+      const q = state.currentQuestion;
+      const sectionNames = {
+        1: 'Part 1: Woodshop Safety',
+        2: 'Part 2: Pre-Assessment & Milling',
+        3: 'Part 3: Chapters 1–4'
+      };
+
+      document.getElementById('q-section-tag').textContent = sectionNames[q.concept.section];
+      document.getElementById('q-dok-tag').textContent = `DOK ${q.concept.dok}`;
+      document.getElementById('q-topic-label').textContent = `Topic: ${q.concept.topic}`;
+
+      const rewordBadge = document.getElementById('q-reword-badge');
+      if (q.isReworded) {
+        rewordBadge.classList.remove('hidden');
+      } else {
+        rewordBadge.classList.add('hidden');
+      }
+
+      // Reset hint & review panel
+      document.getElementById('hint-box').classList.add('hidden');
+      document.getElementById('review-panel').classList.add('hidden');
+      document.getElementById('question-text').textContent = q.question;
+
+      // Render Options
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.shuffledOptions.forEach((optText, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn w-full text-left p-4 rounded-xl border-2 border-stone-200 hover:border-amber-500 hover:bg-oak-50 active:scale-[0.99] transition flex items-start gap-3.5 cursor-pointer group';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-lg bg-stone-100 group-hover:bg-amber-500 group-hover:text-walnut-950 font-mono font-bold text-sm text-stone-700 flex items-center justify-center shrink-0 transition">
+            ${letters[i]}
+          </span>
+          <span class="text-sm sm:text-base font-medium text-stone-800 pt-1 leading-snug">${optText}</span>
+        `;
+        btn.addEventListener('click', () => handleAnswerSelection(optText));
+        container.appendChild(btn);
+      });
+    }
+
+    function renderOptionFeedback(selectedText, correctText, isCorrect, concept) {
+      const buttons = document.querySelectorAll('.option-btn');
+      buttons.forEach((btn) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:border-amber-500', 'hover:bg-oak-50', 'cursor-pointer');
+        const textSpan = btn.querySelectorAll('span')[1].textContent;
+        const letterSpan = btn.querySelectorAll('span')[0];
+
+        if (textSpan === correctText) {
+          btn.classList.remove('border-stone-200');
+          btn.classList.add('border-emerald-600', 'bg-emerald-50');
+          letterSpan.className = 'w-8 h-8 rounded-lg bg-emerald-600 text-white font-mono font-bold text-sm flex items-center justify-center shrink-0';
+        } else if (textSpan === selectedText && !isCorrect) {
+          btn.classList.remove('border-stone-200');
+          btn.classList.add('border-red-500', 'bg-red-50');
+          letterSpan.className = 'w-8 h-8 rounded-lg bg-red-600 text-white font-mono font-bold text-sm flex items-center justify-center shrink-0';
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      // Populate Workbench Review Panel
+      const panel = document.getElementById('review-panel');
+      const icon = document.getElementById('review-icon');
+      const heading = document.getElementById('review-heading');
+      const pill = document.getElementById('review-status-pill');
+      const explanation = document.getElementById('review-explanation');
+      const retryNote = document.getElementById('review-retry-note');
+      const inlineSheetBtn = document.getElementById('btn-open-cheatsheet-inline');
+
+      panel.classList.remove('hidden', 'border-emerald-300', 'bg-emerald-50/70', 'border-amber-400', 'bg-amber-50/80');
+
+      if (isCorrect) {
+        panel.classList.add('border-emerald-300', 'bg-emerald-50/70');
+        icon.className = 'w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-lg font-bold shrink-0';
+        icon.textContent = '✓';
+        heading.textContent = 'Nailed It! Concept Mastered';
+        heading.className = 'font-extrabold text-base text-emerald-950';
+        pill.className = 'text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900';
+        pill.textContent = 'MASTERED';
+        explanation.className = 'text-sm mt-2 leading-relaxed text-emerald-950';
+        retryNote.classList.add('hidden');
+        inlineSheetBtn.classList.add('hidden');
+      } else {
+        panel.classList.add('border-amber-400', 'bg-amber-50/80');
+        icon.className = 'w-9 h-9 rounded-xl bg-amber-500 text-walnut-950 flex items-center justify-center text-lg font-extrabold shrink-0';
+        icon.textContent = '!';
+        heading.textContent = "Let's Review This Safety & Shop Rule";
+        heading.className = 'font-extrabold text-base text-walnut-950';
+        pill.className = 'text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950';
+        pill.textContent = 'RE-QUEUED FOR MASTERY';
+        explanation.className = 'text-sm mt-2 leading-relaxed text-stone-800';
+        retryNote.classList.remove('hidden');
+        inlineSheetBtn.classList.remove('hidden');
+      }
+
+      explanation.textContent = concept.explanation;
+    }
+
+    function renderSectionCompleteScreen() {
+      const sec = state.activeSection;
+      const titles = {
+        1: 'Part 1: Woodshop Safety Mastered!',
+        2: 'Part 2: Pre-Assessment & Milling Mastered!',
+        3: 'Part 3: Chapters 1–4 Mastered!'
+      };
+      const secConcepts = CURRICULUM_CONCEPTS.filter((c) => c.section === sec);
+      const totalAttempts = secConcepts.reduce((sum, c) => sum + state.concepts[c.id].attempts, 0);
+      const totalRetries = secConcepts.reduce((sum, c) => sum + state.concepts[c.id].retries, 0);
+      const accuracy = totalAttempts > 0 ? Math.round((secConcepts.length / totalAttempts) * 100) : 100;
+
+      document.getElementById('complete-title').textContent = titles[sec];
+      document.getElementById('stat-mastered').textContent = `${secConcepts.length}/${secConcepts.length}`;
+      document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('stat-retries').textContent = totalRetries;
+
+      const totalMasteredAll = Object.values(state.concepts).filter((c) => c.status === 'mastered').length;
+      const nextBtn = document.getElementById('btn-next-section');
+      if (totalMasteredAll === CURRICULUM_CONCEPTS.length) {
+        nextBtn.textContent = '🏆 Open Midterm Mastery Certificate';
+      } else {
+        nextBtn.textContent = 'Continue to Next Section →';
+      }
+
+      setCoachMessage(`"100% Mastery on Part ${sec}! Every single concept is green. Move on to the next section or claim your Midterm Mastery Certificate once all 36 concepts are complete."`);
+    }
+
+    function renderDashboard() {
+      updateHeaderAndProgress();
+      renderQuestionCard();
+    }
+
+    /**
+     * ============================================================================
+     * EVENT LISTENERS & MODALS
+     * ============================================================================
+     */
+    function switchSection(secNum) {
+      state.activeSection = secNum;
+      saveState();
+      prepareNextQuestionForSection(secNum);
+    }
+
+    function openCheatSheet(sheetNum) {
+      const modal = document.getElementById('cheatsheet-modal');
+      modal.classList.remove('hidden');
+      selectCheatSheetTab(sheetNum || state.activeSection);
+    }
+
+    function selectCheatSheetTab(sheetNum) {
+      document.querySelectorAll('.sheet-tab').forEach((btn) => {
+        const s = Number(btn.getAttribute('data-sheet'));
+        if (s === sheetNum) {
+          btn.className = 'sheet-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-walnut-900 text-amber-300 cursor-pointer shrink-0';
+        } else {
+          btn.className = 'sheet-tab px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white text-stone-700 border border-stone-300 cursor-pointer shrink-0';
+        }
+      });
+      document.getElementById('cheatsheet-content').innerHTML = CHEAT_SHEETS[sheetNum];
+    }
+
+    function openCertificateModal() {
+      const modal = document.getElementById('cert-modal');
+      const totalMastered = Object.values(state.concepts).filter((c) => c.status === 'mastered').length;
+      document.getElementById('cert-mastery-stat').textContent = `${totalMastered} / ${CURRICULUM_CONCEPTS.length} Concepts Mastered`;
+      document.getElementById('cert-date').textContent = new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+      const input = document.getElementById('student-name-input');
+      input.value = state.studentName || '';
+      document.getElementById('cert-display-name').textContent = state.studentName || 'Student Carpenter';
+      modal.classList.remove('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      prepareNextQuestionForSection(state.activeSection);
+
+      // Section Tab Clicks
+      document.querySelectorAll('.section-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sec = Number(btn.getAttribute('data-section'));
+          switchSection(sec);
+        });
+      });
+
+      // Next Question Button
+      document.getElementById('btn-next-question').addEventListener('click', () => {
+        prepareNextQuestionForSection(state.activeSection);
+      });
+
+      // Coach Hint & AI Reword Buttons
+      document.getElementById('btn-ai-hint').addEventListener('click', requestCoachHint);
+      document.getElementById('btn-ai-reword').addEventListener('click', requestAiRewording);
+
+      // Section Complete Actions
+      document.getElementById('btn-practice-again').addEventListener('click', () => {
+        const sec = state.activeSection;
+        CURRICULUM_CONCEPTS.filter((c) => c.section === sec).forEach((c) => {
+          state.concepts[c.id].status = 'unseen';
+          state.concepts[c.id].attempts = 0;
+          state.concepts[c.id].retries = 0;
+          state.concepts[c.id].variantIndex = (state.concepts[c.id].variantIndex + 1) % c.variants.length;
+        });
+        state.queues[sec] = shuffleArray(CURRICULUM_CONCEPTS.filter((c) => c.section === sec).map((c) => c.id));
+        saveState();
+        prepareNextQuestionForSection(sec);
+      });
+
+      document.getElementById('btn-next-section').addEventListener('click', () => {
+        const totalMasteredAll = Object.values(state.concepts).filter((c) => c.status === 'mastered').length;
+        if (totalMasteredAll === CURRICULUM_CONCEPTS.length) {
+          openCertificateModal();
+          return;
+        }
+        // Find next incomplete section
+        const nextSec = [1, 2, 3].find((s) => state.queues[s].length > 0) || 1;
+        switchSection(nextSec);
+      });
+
+      // Cheat Sheet Modal Controls
+      document.getElementById('btn-open-cheatsheet').addEventListener('click', () => openCheatSheet(state.activeSection));
+      document.getElementById('btn-open-cheatsheet-inline').addEventListener('click', () => openCheatSheet(state.activeSection));
+      document.getElementById('btn-close-cheatsheet').addEventListener('click', () => {
+        document.getElementById('cheatsheet-modal').classList.add('hidden');
+      });
+      document.querySelectorAll('.sheet-tab').forEach((btn) => {
+        btn.addEventListener('click', () => selectCheatSheetTab(Number(btn.getAttribute('data-sheet'))));
+      });
+
+      // Certificate Modal Controls
+      document.getElementById('btn-open-cert').addEventListener('click', openCertificateModal);
+      document.getElementById('btn-close-cert').addEventListener('click', () => {
+        document.getElementById('cert-modal').classList.add('hidden');
+      });
+      document.getElementById('student-name-input').addEventListener('input', (e) => {
+        state.studentName = e.target.value;
+        document.getElementById('cert-display-name').textContent = state.studentName.trim() || 'Student Carpenter';
+        saveState();
+      });
+      document.getElementById('btn-print-cert').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Reset Progress Modal Controls
+      document.getElementById('btn-reset-progress').addEventListener('click', () => {
+        document.getElementById('confirm-reset-modal').classList.remove('hidden');
+      });
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+        document.getElementById('confirm-reset-modal').classList.add('hidden');
+      });
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        initDefaultState();
+        saveState();
+        document.getElementById('confirm-reset-modal').classList.add('hidden');
+        prepareNextQuestionForSection(1);
+        setCoachMessage('"Progress reset! Fresh lumber on the bench—let’s work through all 3 sections to 100% mastery."');
+      });
+    });
+  </script>
+</body>
+</html>
