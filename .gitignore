@@ -29,8 +29,6 @@ canvas-lti-private-jwk.local.json
 # local course / SCORM asset blobs (kept on disk, not in Postgres)
 /data/uploads/*
 !/data/uploads/.gitkeep
-/data/shop-dashboard.json
-/data/shop-dashboard.json.*.tmp
 
 # debug
 npm-debug.log*

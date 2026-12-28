@@ -56,40 +56,10 @@ falls back to the device voice when natural audio is unavailable.
 
 ## Administration
 
-### Wood shop TV dashboard
+### Shop weather
 
-Open `/shop-display` on a TV in portrait orientation (9:16), then choose
-**Fullscreen**. Edit its content at `/shop-editor`, a standalone editor separate
-from training administration. The old `/admin/shop-dashboard` URL redirects there.
-Upload JPG, PNG, or WebP project photos, add titles,
-reorder slides, and set their rotation interval. Edit the school branding,
-clock timezone, weather forecast, objectives, safety tip, and announcements.
-The preview shows unsaved edits; **Save to TV** writes settings and photo data
-to one JSON record in PostgreSQL. Open displays poll every 15 seconds and retain their last
-content during connection failures. The reference's weather panel embeds
-`/shop-weather`, a dedicated webpage for Hubbard, Ohio
-44425 using National Weather Service data. It shows this hour's forecast and
-three upcoming daytime forecasts, refreshing every 15 minutes. No API key,
-external widget account, or embed configuration is required. On service errors,
-the page retains the last forecast and labels it as disconnected while retrying.
-
-The bottom of the display shares space between the shop notes and a Ring account
-panel. Ring may block sign-in pages from loading in an embedded frame or require
-you to sign in again; use **Open Ring in a new tab** in that case. This panel
-opens Ring's account dashboard and does not provide a direct camera-stream
-integration.
-
-The board uses the site's existing `DATABASE_URL`. The Vercel build automatically
-creates the `ShopDashboard` table if missing, without modifying other tables.
-For local setup run `npm run db:shop-dashboard` and `npx prisma generate` after
-installing dependencies. Before the first save, the board uses built-in defaults.
-Settings survive deployments and are shared across editor and TV devices.
-The former local `data/shop-dashboard.json` file is no longer used or overwritten;
-existing file contents are not automatically imported.
-The board is publicly readable; only publish content suitable for public display.
-Editor saves use the existing admin authorization policy. This repository
-currently has `ADMIN_AUTH_DISABLED = true` in `lib/admin-auth.ts`; enable the
-existing authentication before exposing editing controls to untrusted users.
+`/shop-weather` shows the National Weather Service forecast for Hubbard, Ohio 44425,
+refreshing every 15 minutes. It needs no database or API key.
 
 The administration area is available at `/admin/login`. After signing in, an
 administrator can create training programs, manage AI classroom courses, generate

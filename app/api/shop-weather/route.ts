@@ -1,7 +1,7 @@
 import { readForecastPeriods } from "@/lib/shop-weather";
 
 export const revalidate = 900;
-const headers = { "User-Agent": "HubbardWoodShopDashboard (https://safety-training-platform-eight.vercel.app)", Accept: "application/geo+json" };
+const headers = { "User-Agent": "HubbardShopWeather (https://safety-training-platform-eight.vercel.app)", Accept: "application/geo+json" };
 async function nws(url: string) {
   // Only follow forecast links hosted by the National Weather Service.
   if (new URL(url).origin !== "https://api.weather.gov") throw new Error("Invalid forecast source.");
