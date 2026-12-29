@@ -1,5 +1,6 @@
-import { openPresentation } from "node-pptx-png";
-import type { SizePreset } from "node-pptx-png";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { convertPptxToPng } from "pptx-glimpse";
 import { MAX_FILE_BYTES, MAX_SLIDES, parsePptxBuffer } from "@/lib/ppt-ingest-core";
 
 export type RenderedPptxSlide = {
@@ -19,60 +20,57 @@ function assertPptxBytes(buffer: Uint8Array) {
   return slideCount;
 }
 
-/**
- * Render every slide in a PPTX to images using the native Node renderer (Skia).
- * Much higher fidelity than browser-side conversion.
- */
+const PRESET_WIDTHS = { preview: 960, hd: 1920 } as const;
+
+// Servers have no reliable system fonts (and some Windows fonts crash the parser), so always
+// draw text with this one bundled font. Slides keep their layout but not their exact typeface.
+const SLIDE_FONT_PATH = path.join(
+  process.cwd(),
+  "node_modules/pdfjs-dist/standard_fonts/LiberationSans-Regular.ttf",
+);
+let slideFont: Promise<Buffer> | null = null;
+
+async function encodeSlide(png: Uint8Array, format: "png" | "jpeg" | "webp") {
+  if (format === "png") return png;
+  const { createCanvas, loadImage } = await import("@napi-rs/canvas");
+  const image = await loadImage(Buffer.from(png));
+  const canvas = createCanvas(image.width, image.height);
+  const context = canvas.getContext("2d");
+  // JPEG has no transparency, so flatten onto white.
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, image.width, image.height);
+  context.drawImage(image, 0, 0);
+  return new Uint8Array(
+    format === "jpeg" ? await canvas.encode("jpeg", 90) : await canvas.encode("webp", 90),
+  );
+}
+
+/** Render every slide in a PPTX to images on the server (pptx-glimpse, WebAssembly). */
 export async function renderPptxSlides(
   buffer: Uint8Array,
-  options?: { preset?: SizePreset; format?: "png" | "jpeg" | "webp" },
+  options?: { preset?: keyof typeof PRESET_WIDTHS; format?: "png" | "jpeg" | "webp" },
 ): Promise<RenderedPptxSlide[]> {
   const slideCount = assertPptxBytes(buffer);
-  const preset = options?.preset ?? "hd";
   const format = options?.format ?? "png";
 
-  const doc = await openPresentation(Buffer.from(buffer), { logLevel: "warn" });
-  const rendered: RenderedPptxSlide[] = [];
-  const failures: number[] = [];
+  slideFont ??= readFile(SLIDE_FONT_PATH);
+  const report = await convertPptxToPng(buffer, {
+    width: PRESET_WIDTHS[options?.preset ?? "hd"],
+    fonts: [{ name: "Liberation Sans", data: await slideFont }],
+    skipSystemFonts: true,
+  });
 
-  try {
-    for await (const slide of doc.slides({
-      preset,
-      format,
-      jpegQuality: format === "jpeg" ? 90 : undefined,
-      pngOptimization: format === "png" ? "web" : undefined,
-    })) {
-      if (!slide.success || !slide.imageData?.byteLength) {
-        failures.push(slide.slideNumber);
-        continue;
-      }
-
-      rendered.push({
-        index: slide.slideIndex,
-        bytes: new Uint8Array(slide.imageData),
-        mimeType:
-          format === "jpeg"
-            ? "image/jpeg"
-            : format === "webp"
-              ? "image/webp"
-              : "image/png",
-      });
-    }
-  } finally {
-    doc.close();
-  }
-
-  if (failures.length) {
+  if (report.slides.length !== slideCount) {
     throw new Error(
-      `Could not render slide${failures.length === 1 ? "" : "s"} ${failures.join(", ")} from the PowerPoint.`,
+      `Expected ${slideCount} rendered slides but received ${report.slides.length}.`,
     );
   }
 
-  if (rendered.length !== slideCount) {
-    throw new Error(
-      `Expected ${slideCount} rendered slides but received ${rendered.length}.`,
-    );
-  }
-
-  return rendered;
+  return Promise.all(
+    report.slides.map(async (slide, index) => ({
+      index,
+      bytes: await encodeSlide(slide.png, format),
+      mimeType: `image/${format}`,
+    })),
+  );
 }

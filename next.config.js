@@ -14,7 +14,14 @@ function canvasFrameAncestors() {
 }
 
 const nextConfig = {
-  serverExternalPackages: ["@napi-rs/canvas", "pdfjs-dist", "node-pptx-png", "skia-canvas", "ffmpeg-static", "pg"],
+  serverExternalPackages: ["@napi-rs/canvas", "pdfjs-dist", "pptx-glimpse", "@resvg/resvg-wasm", "ffmpeg-static", "pg"],
+  // pptx-glimpse loads these at runtime, so they must be copied into the deployed functions.
+  outputFileTracingIncludes: {
+    "/api/classroom/**": [
+      "./node_modules/pdfjs-dist/standard_fonts/LiberationSans-Regular.ttf",
+      "./node_modules/@resvg/resvg-wasm/index_bg.wasm",
+    ],
+  },
   experimental: {
     // Chunked SCORM uploads use ~1 MB parts; one-shot / server-action ceiling matches package cap.
     proxyClientMaxBodySize: "200mb",
