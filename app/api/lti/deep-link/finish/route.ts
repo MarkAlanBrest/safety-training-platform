@@ -5,29 +5,11 @@ import { readCookie } from "@/lib/admin-session";
 import { getLtiConfig } from "@/lib/canvas/config";
 import { embedStudentAlertsOnCourseHome } from "@/lib/canvas/course-home-embed-result";
 import { getCanvasStudentSession } from "@/lib/canvas/session";
-import { saveCourseAlertConfig } from "@/lib/course-alerts/store";
 import { buildDeepLinkingHtml, buildDeepLinkingResponse } from "@/lib/lti/deep-linking";
 import { decodeDeepLinkSession, LTI_DEEP_LINK_COOKIE } from "@/lib/lti/deep-link-session";
 
 type FinishBody = {
   courseId?: string;
-  courseName?: string | null;
-  missingWorkDays?: number;
-  lowGradeThreshold?: number;
-  assignmentLowGradePercent?: number;
-  loginInactivityDays?: number;
-  dueSoonHours?: number;
-  bannerMessage?: string | null;
-  missingMessage?: string | null;
-  assignmentLowGradeMessage?: string | null;
-  loginInactivityMessage?: string | null;
-  overallLowGradeMessage?: string | null;
-  dueSoonMessage?: string | null;
-  showMissing?: boolean;
-  showLowGrades?: boolean;
-  showAssignmentLowGrades?: boolean;
-  showLoginInactivity?: boolean;
-  showDueSoon?: boolean;
 };
 
 // A thrown route handler returns an empty 500, which the setup form cannot parse.
@@ -37,7 +19,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("Student Alerts deep-link finish failed", error);
     return NextResponse.json(
-      { error: "Could not save alert settings. Please try again or contact the site admin." },
+      { error: "Could not turn on alerts. Please try again or contact the site admin." },
       { status: 500 },
     );
   }
@@ -73,35 +55,10 @@ async function finishDeepLink(request: Request) {
     return NextResponse.json({ error: "The course did not match the instructor session." }, { status: 403 });
   }
 
-  await saveCourseAlertConfig(
-    courseId,
-    {
-      courseName: body.courseName || deepLink.courseName || session.courseName,
-      missingWorkDays: body.missingWorkDays,
-      lowGradeThreshold: body.lowGradeThreshold,
-      assignmentLowGradePercent: body.assignmentLowGradePercent,
-      loginInactivityDays: body.loginInactivityDays,
-      dueSoonHours: body.dueSoonHours,
-      bannerMessage: body.bannerMessage,
-      missingMessage: body.missingMessage,
-      assignmentLowGradeMessage: body.assignmentLowGradeMessage,
-      loginInactivityMessage: body.loginInactivityMessage,
-      overallLowGradeMessage: body.overallLowGradeMessage,
-      dueSoonMessage: body.dueSoonMessage,
-      showMissing: body.showMissing,
-      showLowGrades: body.showLowGrades,
-      showAssignmentLowGrades: body.showAssignmentLowGrades,
-      showLoginInactivity: body.showLoginInactivity,
-      showDueSoon: body.showDueSoon,
-      homeEmbedEnabled: true,
-    },
-    session.name,
-  );
-
   const homeEmbed = await embedStudentAlertsOnCourseHome(courseId);
   if (!homeEmbed.ok) {
     return NextResponse.json(
-      { error: `Settings were saved, but Canvas Home could not be updated: ${homeEmbed.reason}` },
+      { error: `Canvas Home could not be updated: ${homeEmbed.reason}` },
       { status: 502 },
     );
   }

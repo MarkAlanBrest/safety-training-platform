@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { CourseAlertsShell } from "@/components/canvas/CourseAlertsShell";
 import { CANVAS_SESSION_COOKIE, decodeCanvasStudentSession } from "@/lib/canvas/session";
-import { getCourseAlertConfig } from "@/lib/course-alerts/store";
 import { parseLaunchHandoff } from "@/lib/lti/launch-handoff";
 import "../course-alerts.css";
 
@@ -34,16 +33,15 @@ export default async function CourseAlertsPage({ searchParams }: Props) {
   const courseName = handoff?.courseName || cookieSession?.courseName || null;
   const studentName = handoff?.name || cookieSession?.name || null;
   const hasIdentity = Boolean(cookieSession || handoff);
-  const initialConfig = courseId ? await getCourseAlertConfig(courseId) : null;
 
   return (
     <main className="course-alerts-page">
       {courseId ? (
         <CourseAlertsShell
           courseId={courseId}
-          initialCourseName={courseName || initialConfig?.courseName || null}
+          initialCourseName={courseName}
           initialStudentName={studentName}
-          initialBannerMessage={initialConfig?.bannerMessage || null}
+          initialBannerMessage={null}
           handoffToken={params.handoff || null}
         />
       ) : (

@@ -3,9 +3,9 @@ export const runtime = "nodejs";
 import { NextResponse } from "next/server";
 import { buildCourseScopedAlerts } from "@/lib/canvas/course-alerts-feed";
 import { createStudentCanvasClient, getCanvasStudentSession } from "@/lib/canvas/session";
-import { getCourseAlertConfig, isCourseHomeAlertsEnabled } from "@/lib/course-alerts/store";
-import { prisma } from "@/lib/prisma";
+import { DEFAULT_COURSE_ALERT_CONFIG } from "@/lib/course-alerts/config";
 
+/** Everything here comes live from Canvas: no database. */
 export async function GET(request: Request) {
   const session = getCanvasStudentSession(request);
   if (!session) {
@@ -26,63 +26,23 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "The course did not match this Canvas launch." }, { status: 403 });
   }
 
-  const config = await getCourseAlertConfig(canvasCourseId);
-  if (!(await isCourseHomeAlertsEnabled(canvasCourseId))) {
-    return NextResponse.json({
-      courseId: canvasCourseId,
-      courseName: config.courseName || session.courseName,
-      studentName: session.name,
-      config,
-      bannerMessage: null,
-      alerts: [],
-      teacherMessages: [],
-      fetchedAt: new Date().toISOString(),
-    });
-  }
-  const canvasUserId = String(session.userId);
-  const now = new Date();
-
-  const [summary, signup, messages] = await Promise.all([
-    (async () => {
-      try {
-        const client = createStudentCanvasClient(session);
-        const user = await client.getUser();
-        return await buildCourseScopedAlerts(client, user, canvasCourseId, config);
-      } catch {
-        return { user: null, alerts: [], fetchedAt: new Date().toISOString() };
-      }
-    })(),
-    prisma.courseAlertSignup.findUnique({
-      where: {
-        canvasCourseId_canvasUserId: {
-          canvasCourseId,
-          canvasUserId,
-        },
-      },
-    }),
-    prisma.courseAlertMessage.findMany({
-      where: {
-        canvasCourseId,
-        canvasUserId,
-        active: true,
-        OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
-      },
-      orderBy: { createdAt: "desc" },
-    }),
-  ]);
+  const summary = await (async () => {
+    try {
+      const client = createStudentCanvasClient(session);
+      const user = await client.getUser();
+      return await buildCourseScopedAlerts(client, user, canvasCourseId, DEFAULT_COURSE_ALERT_CONFIG);
+    } catch {
+      return { user: null, alerts: [], fetchedAt: new Date().toISOString() };
+    }
+  })();
 
   return NextResponse.json({
     courseId: canvasCourseId,
-    courseName: signup?.courseName || config.courseName || session.courseName,
-    studentName: signup?.studentName || session.name,
-    config,
-    bannerMessage: config.bannerMessage,
+    courseName: session.courseName,
+    studentName: session.name,
+    bannerMessage: null,
     alerts: summary.alerts,
-    teacherMessages: messages.map((message) => ({
-      id: message.id,
-      message: message.message,
-      createdAt: message.createdAt.toISOString(),
-    })),
+    teacherMessages: [],
     fetchedAt: summary.fetchedAt,
   });
 }

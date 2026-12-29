@@ -59,11 +59,7 @@ export function CourseHomeBanner({ courseId, handoffToken = null }: Props) {
     document.body.classList.add("course-alerts-embed-root");
     void loadAlerts();
     const stopWatching = watchEmbedHeight();
-    const timer = window.setInterval(() => {
-      void loadAlerts();
-    }, 60_000);
     return () => {
-      window.clearInterval(timer);
       stopWatching();
       document.documentElement.classList.remove("course-alerts-embed-root");
       document.body.classList.remove("course-alerts-embed-root");

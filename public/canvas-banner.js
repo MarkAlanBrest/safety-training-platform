@@ -165,15 +165,8 @@
       var courseId = getCourseHomeId();
       if (courseId && wasDismissed(courseId)) return;
 
-      var courseConfigPromise = courseId && appOrigin
-        ? fetch(appOrigin + "/api/course-alerts/public-config?courseId=" + encodeURIComponent(courseId))
-            .then(function (response) {
-              return response.ok ? response.json() : null;
-            })
-            .catch(function () {
-              return null;
-            })
-        : Promise.resolve(null);
+      // Course Alerts keeps no per-course settings: use the defaults above.
+      var courseConfigPromise = Promise.resolve(null);
 
       return courseConfigPromise.then(function (courseConfig) {
         var lowGradeThreshold =

@@ -87,14 +87,6 @@ export function CourseAlertsViewer({
   }, [handoffToken, loadAlerts, loadStatus]);
 
   useEffect(() => {
-    if (!connected) return;
-    const timer = window.setInterval(() => {
-      void loadAlerts();
-    }, 60_000);
-    return () => window.clearInterval(timer);
-  }, [connected, loadAlerts]);
-
-  useEffect(() => {
     if (connected !== true) return;
     if (bannerMessage || teacherMessages.length > 0 || autoAlerts.length > 0) {
       setPopupOpen(true);

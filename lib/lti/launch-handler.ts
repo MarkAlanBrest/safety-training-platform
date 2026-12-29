@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { after } from "next/server";
 import { getConfiguredLtiClientId, getLtiConfig } from "@/lib/canvas/config";
-import { recordCourseAlertSignup } from "@/lib/course-alerts/db";
 import {
   canvasSessionCookieOptions,
   encodeCanvasStudentSession,
@@ -140,15 +139,6 @@ export async function handleLtiLaunchPost(
   const { appOrigin } = getLtiConfig();
   const deepLinking = readDeepLinkingSettings(identity.payload);
   const isInstructor = isInstructorLtiLaunch(identity.payload);
-
-  if (identity.courseId && !isInstructor) {
-    await recordCourseAlertSignup({
-      canvasCourseId: identity.courseId,
-      canvasUserId: String(identity.userId),
-      studentName: identity.name,
-      courseName: identity.courseName,
-    });
-  }
 
   if (deepLinking) {
     if (!isInstructor) {

@@ -1,4 +1,5 @@
 import type {
+  CanvasAnnouncement,
   CanvasAssignment,
   CanvasEnrollment,
   CanvasMissingSubmission,
@@ -153,6 +154,14 @@ export function createCanvasClient(options: CanvasClientOptions) {
       return canvasFetchAll<CanvasAssignment>(`${userRoot}/courses/${courseId}/assignments`, {
         include: ["submission"],
         order_by: "due_at",
+      });
+    },
+    /** Course announcements posted on or after `since`, newest first. */
+    async getRecentAnnouncements(courseId: string | number, since: Date) {
+      return canvasFetchAll<CanvasAnnouncement>("/announcements", {
+        "context_codes[]": [`course_${courseId}`],
+        start_date: since.toISOString().slice(0, 10),
+        active_only: true,
       });
     },
     async getCourseTeachers(courseId: string | number) {

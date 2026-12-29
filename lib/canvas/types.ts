@@ -88,6 +88,13 @@ export type CanvasAssignment = {
 
 export type AlertSeverity = "critical" | "warning" | "info";
 
+export type CanvasAnnouncement = {
+  id: number;
+  title: string;
+  html_url?: string | null;
+  posted_at?: string | null;
+};
+
 export type CanvasAlertItem = {
   name: string;
   url: string;
@@ -102,7 +109,7 @@ export type CanvasAlert = {
   courseId: number;
   dueAt: string | null;
   link: string;
-  kind: "missing" | "due_soon" | "low_grade" | "assignment_low_grade" | "login" | "late";
+  kind: "announcement" | "missing" | "due_soon" | "low_grade" | "assignment_low_grade" | "login" | "late";
   score?: number | null;
   grade?: string | null;
   items?: CanvasAlertItem[];

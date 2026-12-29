@@ -11,6 +11,8 @@ import {
 
 type CanvasClient = ReturnType<typeof createCanvasClient>;
 
+const ANNOUNCEMENT_DAYS = 7;
+
 function hoursUntil(dateString: string | null | undefined) {
   if (!dateString) return null;
   const due = new Date(dateString).getTime();
@@ -62,11 +64,13 @@ export async function buildCourseScopedAlerts(
   }
 
   const studentName = getStudentDisplayName(user.short_name || user.name);
-  const [enrollments, missing, assignments, teachers] = await Promise.all([
+  const announcementsSince = new Date(Date.now() - ANNOUNCEMENT_DAYS * 24 * 60 * 60 * 1000);
+  const [enrollments, missing, assignments, teachers, announcements] = await Promise.all([
     client.getStudentEnrollments(),
     client.getMissingSubmissions().catch(() => []),
     client.getCourseAssignments(courseId).catch(() => []),
     client.getCourseTeachers(courseId).catch(() => []),
+    client.getRecentAnnouncements(courseId, announcementsSince).catch(() => []),
   ]);
 
   const enrollment = findEnrollment(enrollments, courseId);
@@ -85,6 +89,29 @@ export async function buildCourseScopedAlerts(
     score: "",
     assignments: "",
   };
+
+  // "Your teacher sent a message": recent Canvas announcements in this course.
+  if (announcements.length) {
+    const recent = announcements.slice(0, 3);
+    alerts.push({
+      id: `announcement-${courseId}-${recent[0].id}`,
+      severity: "warning",
+      title: "New message from your teacher",
+      message:
+        recent.length === 1
+          ? `${studentName}, ${teacherName} posted an announcement:`
+          : `${studentName}, ${teacherName} posted ${recent.length} announcements:`,
+      courseName,
+      courseId,
+      dueAt: null,
+      link: `${client.baseUrl}/courses/${courseId}/announcements`,
+      kind: "announcement",
+      items: recent.map((announcement) => ({
+        name: announcement.title || "Announcement",
+        url: announcement.html_url || `${client.baseUrl}/courses/${courseId}/discussion_topics/${announcement.id}`,
+      })),
+    });
+  }
 
   const lowGradeAssignmentIds = new Set<number>();
   if (config.showAssignmentLowGrades) {
